@@ -70,10 +70,10 @@ Ziel: Ein kompletter Auftrag lässt sich in einem Arbeitstag durchspielen.
 
 ## Etappe 3 – Mitarbeiter & Automatisierung
 
-- [ ] Mitarbeiter einstellen (Azubi, Geselle, Meister) mit Gehalt und Fähigkeiten
-- [ ] Mitarbeiter übernehmen Stationen selbstständig (einfache NPCs, die zwischen Stationen laufen)
-- [ ] Automatisierung: z. B. Fräsmaschine mit Rohlingwechsler, Auftragseingang mit Auto-Zuweisung
-- [ ] Labor vergrößern (zusätzliche Räume freischalten)
+- [x] Mitarbeiter einstellen (Azubi, Geselle, Meister) mit Gehalt und Fähigkeiten
+- [x] Mitarbeiter übernehmen Stationen selbstständig (einfache NPCs, die zwischen Stationen laufen)
+- [x] Automatisierung: z. B. Fräsmaschine mit Rohlingwechsler, Auftragseingang mit Auto-Zuweisung
+- [x] Labor vergrößern (zusätzliche Räume freischalten)
 
 ## Etappe 4 – Mehr Zahntechnik
 

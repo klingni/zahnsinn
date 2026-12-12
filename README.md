@@ -12,6 +12,8 @@ Humorvoll, aber fachlich korrekt – und nebenbei erfährst du, was in einem ech
 
 Morgens gehen Aufträge ein, Eilaufträge rufen am Vormittag an. Jede Krone läuft durch sieben Stationen – vom Scan bis zum Versand. Abends gibt es die Tagesstatistik (Umsatz, Material, Miete, Strom, Ruf) und danach den Ausbau-Shop. Gespeichert wird automatisch zu Beginn jedes Tages, auch im Browser.
 
+Im Shop lassen sich auch Mitarbeiter einstellen (Azubi, Geselle, Meister). Sie arbeiten selbstständig, tragen die Arbeitskisten von Station zu Station und erledigen Eilaufträge zuerst. Später automatisieren Rohlingwechsler und Auftrags-Autopilot das Labor, und ein Anbau schafft Platz für weitere Arbeitsplätze.
+
 ## Steuerung
 
 | Taste | Aktion |

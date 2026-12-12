@@ -28,8 +28,12 @@ signal reputation_changed(new_value: int)
 
 # --- Spieler & UI ---
 signal held_workpiece_changed(workpiece: Workpiece)
-signal interaction_prompt_changed(prompt: String, has_info: bool)
+## Was der Spieler gerade anschaut. Leerer Titel = nichts Interaktives im Blick.
+signal interaction_prompt_changed(title: String, prompt: String, has_info: bool)
+## Infotext „So ist das in echt“ ein-/ausblenden. Leerer Titel = ausblenden.
 signal info_requested(title: String, text: String)
+## Der Spieler möchte die Auftragsliste sehen (Taste oder Auftragstafel).
+signal order_board_requested
 ## Eine Meldung für den Spieler (z. B. Anruf einer Praxis).
 signal notification_posted(text: String)
 ## Eine Station möchte, dass der Spieler einen Rohling auswählt.

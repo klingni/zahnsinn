@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/items/dropped_workpiece.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/items/workpiece_visual.tscn" id="2_visual"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="3_interactable"]
+
+[sub_resource type="BoxShape3D" id="shape_box"]
+size = Vector3(0.24, 0.12, 0.18)
+
+[node name="DroppedWorkpiece" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("shape_box")
+
+[node name="WorkpieceVisual" parent="." instance=ExtResource("2_visual")]
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("3_interactable")

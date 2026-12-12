@@ -101,3 +101,57 @@ INFO_CLOSE,[I] Schließen
 STATUS_WAITING_FOR_INTAKE,Wartet auf Annahme
 ITEM_TITLE,Arbeitskiste #%d – %s
 ORDER_BOARD_LINE,#%d  %s\n      Zahn %d · Farbe %s · bis %s · %s
+MATERIAL_ZIRCONIA_A35_14_NAME,"Zirkonzauber Multilayer A3,5, 14 mm"
+MATERIAL_ZIRCONIA_B2_14_NAME,"Zirkonzauber Multilayer B2, 14 mm"
+UPGRADE_BLANK_STORAGE_NAME,Rohling-Lager
+UPGRADE_BLANK_STORAGE_DESC,"Ronden auf Vorrat, jetzt auch in A3,5 und B2. Endlich passt der Rohling auch zu selteneren Zahnfarben."
+UPGRADE_SINTER_CAPACITY_NAME,Zweite Sinterschale
+UPGRADE_SINTER_CAPACITY_DESC,Eine stapelbare Sinterschale für den Sinter-Klaus: vier Plätze mehr pro Brand.
+UPGRADE_SINTER_SPEED_NAME,Speed-Sinterprogramm
+UPGRADE_SINTER_SPEED_DESC,Ein Speed-Sinterprogramm für geeignetes Zirkon: Der Brand dauert 40 % kürzer.
+UPGRADE_SECOND_MILL_NAME,Zweite Fräsmaschine „Fräsident II“
+UPGRADE_SECOND_MILL_DESC,Ein zweiter Fräsident an der Wand neben dem CAD-Platz – zwei Kronen gleichzeitig fräsen.
+PRACTICE_STRAHLEMANN_NAME,Privatpraxis Dr. Strahlemann
+PRACTICE_STRAHLEMANN_QUOTE_1,Unsere Patienten erwarten Perfektion. Und Cappuccino im Wartezimmer.
+PRACTICE_STRAHLEMANN_QUOTE_2,"Bitte die schönste Krone, die Sie je gemacht haben. Wie immer."
+PRACTICE_BOHRMANN_COMPLAINT_1,Die Krone hat eine Farbe wie ein Zahn nach drei Kannen Kaffee. Bitte noch mal.
+PRACTICE_BOHRMANN_COMPLAINT_2,"Der Patient sagt, die Krone passt farblich zu seinem Auto. Das ist kein Kompliment."
+PRACTICE_BOHRMANN_LATE_1,Der Patient sitzt seit einer Stunde im Wartezimmer und liest schon die Zeitschriften von 2019.
+PRACTICE_BOHRMANN_LATE_2,Wir haben das Provisorium jetzt zweimal neu befestigt. Wo bleibt die Krone?
+PRACTICE_KARIES_COMPLAINT_1,Farblich ist die Krone … sagen wir: mutig. Wir hätten gern eine Neuanfertigung.
+PRACTICE_KARIES_COMPLAINT_2,Der Nachbarzahn hat sich beschwert. Bitte neu machen.
+PRACTICE_KARIES_LATE_1,Wir haben den Patienten jetzt dreimal zum Zähneputzen geschickt. Wo bleibt die Krone?
+PRACTICE_KARIES_LATE_2,Unser Kalender sagt: Krone heute. Ihr Kalender sagt anscheinend etwas anderes.
+PRACTICE_LUECKENLOS_COMPLAINT_1,"Lückenlos war die Krone, unauffällig leider nicht. Bitte neu anfertigen."
+PRACTICE_LUECKENLOS_COMPLAINT_2,Unsere Qualitätskontrolle hat Alarm geschlagen. Unsere Qualitätskontrolle ist die Empfangsdame.
+PRACTICE_LUECKENLOS_LATE_1,Jetzt ist eine Lücke im Terminplan. Und im Mund des Patienten auch.
+PRACTICE_LUECKENLOS_LATE_2,Lückenlos heißt bei uns auch: pünktlich. Nur so als Hinweis.
+PRACTICE_STRAHLEMANN_COMPLAINT_1,"Ich habe den Farbunterschied sogar ohne Lupenbrille gesehen. Neuanfertigung, bitte."
+PRACTICE_STRAHLEMANN_COMPLAINT_2,Mein Patient hat einen Spiegel. Und Ansprüche. Bitte noch einmal.
+PRACTICE_STRAHLEMANN_LATE_1,Mein Patient hatte schon zwei Espressi und eine Nackenmassage. Nur die Krone fehlt noch.
+PRACTICE_STRAHLEMANN_LATE_2,Bei uns wartet man nicht. Eigentlich.
+MSG_RUSH_RECEIVED,EILAUFTRAG! %s ruft an – fertig bis %s Uhr: „%s“
+MSG_COMPLAINT,Reklamation! %s ruft an: „%s“ – Auftrag #%d muss neu angefertigt werden.
+MSG_DEADLINE_MISSED,%s ruft an: „%s“ (Auftrag #%d ist überfällig)
+MSG_REMAKE_RECEIVED,Neuanfertigung #%d für %s angelegt – diesmal kostenlos.
+MSG_UPGRADE_BOUGHT,%s gekauft!
+ORDER_TAG_RUSH,[EIL] 
+ORDER_TAG_REMAKE,[Neuanfertigung] 
+DAYEND_COMPLAINTS,Reklamationen
+DAYEND_RENT,Miete
+DAYEND_ELECTRICITY,Strom
+DAYEND_CONTINUE,Weiter zum Ausbau
+SHOP_TITLE,Ausbau – Feierabend-Shopping
+SHOP_MONEY,Kontostand: %d €
+SHOP_BUY,Kaufen (%d €)
+SHOP_OWNED,Gekauft
+SHOP_TOO_EXPENSIVE,Zu teuer (%d €)
+SHOP_NEXT_DAY,Nächster Tag
+MENU_CONTINUE,Weiterspielen (Tag %d)
+MENU_NEW_GAME,Neues Spiel
+MENU_NEW_GAME_HINT,Ein vorhandener Spielstand wird beim nächsten Feierabend überschrieben.
+MENU_QUIT,Beenden
+PAUSE_MAIN_MENU,Zum Hauptmenü
+PAUSE_SAVE_HINT,Gespeichert wird automatisch nach jedem Feierabend. Der laufende Tag geht beim Verlassen verloren.
+START_DAY_TITLE,Tag %d
+MSG_SAVE_FAILED,Speichern fehlgeschlagen!

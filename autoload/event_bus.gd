@@ -21,10 +21,18 @@ signal order_completed(order_id: int, payment: int, reputation_delta: int, is_la
 signal workpiece_state_changed(workpiece: Workpiece)
 signal workpiece_shipped(workpiece: Workpiece)
 signal material_used(material: MaterialData)
+## Liefertermin verstrichen: Anruf der Praxis und Rufverlust.
+signal order_deadline_missed(order_id: int, reputation_delta: int)
+## Reklamation: Die Praxis verlangt eine kostenlose Neuanfertigung.
+signal order_complaint(order_id: int, reputation_delta: int)
 
 # --- Wirtschaft ---
 signal money_changed(new_amount: int)
 signal reputation_changed(new_value: int)
+## Eine Maschine hat Strom verbraucht (Kosten in Euro, Bruchteile möglich).
+signal power_consumed(euros: float)
+## Ein Ausbau wurde gekauft oder ein Spielstand geladen.
+signal upgrades_changed
 
 # --- Spieler & UI ---
 signal held_workpiece_changed(workpiece: Workpiece)

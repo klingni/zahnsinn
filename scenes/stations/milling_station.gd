@@ -3,15 +3,13 @@ extends Station
 ## CAM + Fräsmaschine: Vor dem Fräsen wählt der Spieler einen Rohling.
 ## Passt dessen Farbe nicht zum Auftrag, sinkt die Qualität.
 
-const CONTENT: ContentData = preload("res://data/content.tres")
-
 
 func _begin_insert(player: Player) -> void:
 	var workpiece: Workpiece = player.held
 	var order: Order = OrderManager.get_order(workpiece.order_id)
 	var shade: String = order.shade if order != null else ""
 	EventBus.material_selection_requested.emit(
-		CONTENT.materials, shade, _on_material_selected.bind(player, workpiece, shade)
+		GameState.get_available_materials(), shade, _on_material_selected.bind(player, workpiece, shade)
 	)
 
 

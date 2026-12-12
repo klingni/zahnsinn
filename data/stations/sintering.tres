@@ -12,3 +12,4 @@ input_state = 4
 output_state = 5
 machine_minutes = 150.0
 capacity = 4
+power_cost_per_hour = 3.0

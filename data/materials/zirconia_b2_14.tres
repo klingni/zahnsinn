@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_gkw8n"]
+
+[resource]
+script = ExtResource("1_gkw8n")
+id = &"zirconia_b2_14"
+display_name = "MATERIAL_ZIRCONIA_B2_14_NAME"
+shade = "B2"
+cost_per_unit = 18
+preview_color = Color(0.93, 0.88, 0.7, 1)

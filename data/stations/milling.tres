@@ -12,3 +12,4 @@ input_state = 2
 output_state = 3
 manual_minutes = 5.0
 machine_minutes = 30.0
+power_cost_per_hour = 1.0

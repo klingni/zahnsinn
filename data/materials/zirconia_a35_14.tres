@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_3c701"]
+
+[resource]
+script = ExtResource("1_3c701")
+id = &"zirconia_a35_14"
+display_name = "MATERIAL_ZIRCONIA_A35_14_NAME"
+shade = "A3,5"
+cost_per_unit = 18
+preview_color = Color(0.87, 0.77, 0.58, 1)

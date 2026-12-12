@@ -15,4 +15,11 @@ script = ExtResource("1_3h7ga")
 id = &"zirconia_crown"
 display_name = "ORDER_ZIRCONIA_CROWN_NAME"
 base_price = 180
+shade_weights = Dictionary[String, int]({
+"A1": 10,
+"A2": 35,
+"A3": 30,
+"A3,5": 15,
+"B2": 10
+})
 steps = Array[ExtResource("2_s7jcj")]([ExtResource("3_02p0l"), ExtResource("4_3ibsl"), ExtResource("5_qlkxa"), ExtResource("6_rtaa8"), ExtResource("7_1bdgp"), ExtResource("8_wjwfl"), ExtResource("9_ihnnb")])

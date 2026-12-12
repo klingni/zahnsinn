@@ -7,6 +7,10 @@ extends Resource
 @export var display_name: String = ""
 ## Grundpreis in Euro, den die Praxis bezahlt.
 @export_range(0, 10000, 1, "suffix:€") var base_price: int = 0
+## Aufpreis für Eilaufträge in Prozent.
+@export_range(0, 200, 5, "suffix:%") var rush_surcharge_percent: int = 50
+## Wie häufig Praxen welche Zahnfarbe bestellen (relative Gewichte).
+@export var shade_weights: Dictionary[String, int] = {}
 ## Arbeitsschritte in Reihenfolge. Ausgang eines Schritts = Eingang des nächsten.
 @export var steps: Array[StationData] = []
 

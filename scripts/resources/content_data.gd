@@ -5,12 +5,56 @@ extends Resource
 @export var order_types: Array[OrderTypeData] = []
 @export var materials: Array[MaterialData] = []
 @export var practices: Array[PracticeData] = []
+@export var upgrades: Array[UpgradeData] = []
+## Miete pro Arbeitstag in Euro.
+@export_range(0, 10000, 1, "suffix:€") var rent_per_day: int = 0
 
 
-## Alle Zahnfarben, für die es einen passenden Rohling gibt.
+## Rohlinge, die mit den gekauften Ausbauten verfügbar sind.
+func get_available_materials(owned_upgrade_ids: Array[StringName]) -> Array[MaterialData]:
+	var locked: Array[MaterialData] = []
+	for upgrade: UpgradeData in upgrades:
+		if not owned_upgrade_ids.has(upgrade.id):
+			locked.append_array(upgrade.unlocks_materials)
+	var result: Array[MaterialData] = []
+	for material: MaterialData in materials:
+		if not locked.has(material):
+			result.append(material)
+	return result
+
+
+## Alle Zahnfarben, für die es (irgendeinen) Rohling gibt.
 func get_available_shades() -> PackedStringArray:
 	var shades: PackedStringArray = PackedStringArray()
 	for material: MaterialData in materials:
 		if not shades.has(material.shade):
 			shades.append(material.shade)
 	return shades
+
+
+func find_order_type(type_id: StringName) -> OrderTypeData:
+	for item: OrderTypeData in order_types:
+		if item.id == type_id:
+			return item
+	return null
+
+
+func find_material(material_id: StringName) -> MaterialData:
+	for item: MaterialData in materials:
+		if item.id == material_id:
+			return item
+	return null
+
+
+func find_practice(practice_id: StringName) -> PracticeData:
+	for item: PracticeData in practices:
+		if item.id == practice_id:
+			return item
+	return null
+
+
+func find_upgrade(upgrade_id: StringName) -> UpgradeData:
+	for item: UpgradeData in upgrades:
+		if item.id == upgrade_id:
+			return item
+	return null

@@ -7,3 +7,5 @@ script = ExtResource("1_2rq6s")
 id = &"bohrmann"
 display_name = "PRACTICE_BOHRMANN_NAME"
 quotes = PackedStringArray("PRACTICE_BOHRMANN_QUOTE_1", "PRACTICE_BOHRMANN_QUOTE_2")
+complaint_quotes = PackedStringArray("PRACTICE_BOHRMANN_COMPLAINT_1", "PRACTICE_BOHRMANN_COMPLAINT_2")
+late_quotes = PackedStringArray("PRACTICE_BOHRMANN_LATE_1", "PRACTICE_BOHRMANN_LATE_2")

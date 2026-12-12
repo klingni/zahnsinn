@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PracticeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/practice_data.gd" id="1_5e8mx"]
+
+[resource]
+script = ExtResource("1_5e8mx")
+id = &"strahlemann"
+display_name = "PRACTICE_STRAHLEMANN_NAME"
+price_factor = 1.3
+min_reputation = 65
+quotes = PackedStringArray("PRACTICE_STRAHLEMANN_QUOTE_1", "PRACTICE_STRAHLEMANN_QUOTE_2")
+complaint_quotes = PackedStringArray("PRACTICE_STRAHLEMANN_COMPLAINT_1", "PRACTICE_STRAHLEMANN_COMPLAINT_2")
+late_quotes = PackedStringArray("PRACTICE_STRAHLEMANN_LATE_1", "PRACTICE_STRAHLEMANN_LATE_2")

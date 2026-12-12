@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="1_a6aap"]
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="2_ao6sv"]
+
+[resource]
+script = ExtResource("1_a6aap")
+id = &"second_mill"
+display_name = "UPGRADE_SECOND_MILL_NAME"
+description = "UPGRADE_SECOND_MILL_DESC"
+price = 3500

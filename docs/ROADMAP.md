@@ -11,7 +11,7 @@ Grundsatz: Jede Etappe endet mit einem spielbaren Stand, der auf Windows, Linux 
 - [x] Projekteinstellungen: statische Typisierung erzwingen (Warnungen für untypisierte Deklarationen), Eingabe-Aktionen (`move_*`, `interact`, `drop`, `pause`, `open_orders`)
 - [x] Autoloads als leere Gerüste: `EventBus`, `TimeManager`, `GameState`, `OrderManager`, `SaveManager`
 - [x] Export-Presets: Windows, Linux, Web (single-threaded, PWA aktiviert)
-- [x] GitHub Action: Web-Build exportieren und auf GitHub Pages veröffentlichen _(lokal fertig; Live-Test steht aus: Push + Pages-Quelle „GitHub Actions“)_
+- [x] GitHub Action: Web-Build exportieren und auf GitHub Pages veröffentlichen
 - [x] GUT als Test-Framework einbinden, ein Beispieltest läuft headless
 - [x] `README.md` (Was ist das, wie starten, Link zur Web-Version) und `CREDITS.md`
 

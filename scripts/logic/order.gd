@@ -3,6 +3,7 @@ extends RefCounted
 ## Ein konkreter Auftrag einer Praxis.
 
 enum Status {
+	SCHEDULED, ## Geplant, aber noch nicht eingegangen (z. B. Eilauftrag am Vormittag)
 	WAITING, ## Eingegangen, noch nicht angenommen
 	IN_PROGRESS, ## Angenommen, Werkstück im Labor unterwegs
 	SHIPPED, ## Versendet
@@ -15,15 +16,25 @@ var practice: PracticeData
 var tooth: int = 0
 ## Gewünschte Zahnfarbe, z. B. „A2“.
 var shade: String = ""
-## Liefertermin als absolute Spielminute (siehe `GameClock.to_absolute_minute`).
+## Eingang als absolute Spielminute (siehe `GameClock.to_absolute_minute`).
+var arrival: int = 0
+## Liefertermin als absolute Spielminute.
 var deadline: int = 0
 var status: Status = Status.WAITING
+## Eilauftrag mit Aufpreis und Liefertermin am selben Tag.
+var is_rush: bool = false
+## Kostenlose Neuanfertigung nach einer Reklamation.
+var is_remake: bool = false
+## Liefertermin verstrichen (Anruf und Rufverlust wurden schon ausgelöst).
+var deadline_missed: bool = false
+## Versendet, aber die Praxis wird reklamieren (Anruf am nächsten Morgen).
+var complaint_pending: bool = false
 ## Aktueller Zustand des Werkstücks (für die Auftragstafel).
 var workpiece_state: Workpiece.State = Workpiece.State.NONE
 
 
 func is_open() -> bool:
-	return status != Status.SHIPPED
+	return status == Status.WAITING or status == Status.IN_PROGRESS
 
 
 func is_late_at(absolute_minute: int) -> bool:

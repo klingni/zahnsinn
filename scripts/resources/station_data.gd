@@ -19,6 +19,8 @@ extends Resource
 @export_range(0.0, 600.0, 1.0, "suffix:min") var machine_minutes: float = 0.0
 ## Anzahl gleichzeitig bearbeitbarer Werkstücke (z. B. Plätze im Sinterofen).
 @export_range(1, 20) var capacity: int = 1
+## Stromkosten pro Stunde, solange die Maschine läuft.
+@export_range(0.0, 50.0, 0.1, "suffix:€/h") var power_cost_per_hour: float = 0.0
 
 
 func get_total_minutes() -> float:

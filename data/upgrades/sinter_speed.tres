@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="1_1s40f"]
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="2_je2q3"]
+
+[resource]
+script = ExtResource("1_1s40f")
+id = &"sinter_speed"
+display_name = "UPGRADE_SINTER_SPEED_NAME"
+description = "UPGRADE_SINTER_SPEED_DESC"
+price = 2500
+target_station = &"sintering"
+machine_speed_factor = 0.6

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="1_r8ixv"]
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="2_td20q"]
+[ext_resource type="Resource" path="res://data/materials/zirconia_a35_14.tres" id="3_3ll04"]
+[ext_resource type="Resource" path="res://data/materials/zirconia_b2_14.tres" id="4_ecqqv"]
+
+[resource]
+script = ExtResource("1_r8ixv")
+id = &"blank_storage"
+display_name = "UPGRADE_BLANK_STORAGE_NAME"
+description = "UPGRADE_BLANK_STORAGE_DESC"
+price = 600
+unlocks_materials = Array[ExtResource("2_td20q")]([ExtResource("3_3ll04"), ExtResource("4_ecqqv")])

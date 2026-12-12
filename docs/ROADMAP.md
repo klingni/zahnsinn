@@ -6,14 +6,14 @@ Grundsatz: Jede Etappe endet mit einem spielbaren Stand, der auf Windows, Linux 
 
 ## Etappe 0 – Projektgrundlage
 
-- [ ] Godot-4-Projekt „Zahnsinn“ (Standard-Build, GDScript) anlegen, Renderer auf `Compatibility`
-- [ ] Ordnerstruktur laut `CLAUDE.md`, `.gitignore` und `.gitattributes` für Godot
-- [ ] Projekteinstellungen: statische Typisierung erzwingen (Warnungen für untypisierte Deklarationen), Eingabe-Aktionen (`move_*`, `interact`, `drop`, `pause`, `open_orders`)
-- [ ] Autoloads als leere Gerüste: `EventBus`, `TimeManager`, `GameState`, `OrderManager`, `SaveManager`
-- [ ] Export-Presets: Windows, Linux, Web (single-threaded, PWA aktiviert)
-- [ ] GitHub Action: Web-Build exportieren und auf GitHub Pages veröffentlichen
-- [ ] GUT als Test-Framework einbinden, ein Beispieltest läuft headless
-- [ ] `README.md` (Was ist das, wie starten, Link zur Web-Version) und `CREDITS.md`
+- [x] Godot-4-Projekt „Zahnsinn“ (Standard-Build, GDScript) anlegen, Renderer auf `Compatibility`
+- [x] Ordnerstruktur laut `CLAUDE.md`, `.gitignore` und `.gitattributes` für Godot
+- [x] Projekteinstellungen: statische Typisierung erzwingen (Warnungen für untypisierte Deklarationen), Eingabe-Aktionen (`move_*`, `interact`, `drop`, `pause`, `open_orders`)
+- [x] Autoloads als leere Gerüste: `EventBus`, `TimeManager`, `GameState`, `OrderManager`, `SaveManager`
+- [x] Export-Presets: Windows, Linux, Web (single-threaded, PWA aktiviert)
+- [x] GitHub Action: Web-Build exportieren und auf GitHub Pages veröffentlichen _(lokal fertig; Live-Test steht aus: Push + Pages-Quelle „GitHub Actions“)_
+- [x] GUT als Test-Framework einbinden, ein Beispieltest läuft headless
+- [x] `README.md` (Was ist das, wie starten, Link zur Web-Version) und `CREDITS.md`
 
 **Fertig, wenn:** Ein leerer Raum mit Boden startet lokal und ist über GitHub Pages im Browser erreichbar.
 

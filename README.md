@@ -8,6 +8,10 @@ Humorvoll, aber fachlich korrekt – und nebenbei erfährst du, was in einem ech
 
 > Das Spiel ist in einer frühen Entwicklungsphase. Den aktuellen Stand zeigt die [Roadmap](docs/ROADMAP.md).
 
+## Spielablauf
+
+Morgens gehen Aufträge ein, Eilaufträge rufen am Vormittag an. Jede Krone läuft durch sieben Stationen – vom Scan bis zum Versand. Abends gibt es die Tagesstatistik (Umsatz, Material, Miete, Strom, Ruf) und danach den Ausbau-Shop. Gespeichert wird automatisch zu Beginn jedes Tages, auch im Browser.
+
 ## Steuerung
 
 | Taste | Aktion |
@@ -55,7 +59,7 @@ Bei jedem Push auf `main` baut eine GitHub Action den Web-Export und veröffentl
 ## Projektstruktur
 
 ```
-autoload/     Globale Singletons (EventBus, TimeManager, GameState, …)
+autoload/     Globale Singletons (EventBus, TimeManager, GameState, OrderManager, SaveManager)
 data/         Inhalte als .tres-Ressourcen
 scenes/       Spieler, Stationen, Werkstücke, Labor, UI
 scripts/      Custom-Resource-Klassen und Komponenten

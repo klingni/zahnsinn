@@ -60,13 +60,13 @@ Ziel: Ein kompletter Auftrag lässt sich in einem Arbeitstag durchspielen.
 
 ## Etappe 2 – Wirtschaft & Ausbau
 
-- [ ] Mehrere Aufträge parallel, Deadlines, Eilaufträge mit Aufpreis
-- [ ] Ruf beeinflusst Anzahl/Qualität neuer Aufträge
-- [ ] Reklamationen bei schlechter Qualität oder verpasster Deadline (mit Humor-Anruf)
-- [ ] Ausbau-Shop am Abend: zweite Fräsmaschine, schnellerer Sinterofen, größere Ofenkapazität, Rohling-Lager
-- [ ] Laufende Kosten (Miete, Strom, Material)
-- [ ] Speichern/Laden (auch im Browser)
-- [ ] Hauptmenü
+- [x] Mehrere Aufträge parallel, Deadlines, Eilaufträge mit Aufpreis
+- [x] Ruf beeinflusst Anzahl/Qualität neuer Aufträge
+- [x] Reklamationen bei schlechter Qualität oder verpasster Deadline (mit Humor-Anruf)
+- [x] Ausbau-Shop am Abend: zweite Fräsmaschine, schnellerer Sinterofen, größere Ofenkapazität, Rohling-Lager
+- [x] Laufende Kosten (Miete, Strom, Material)
+- [x] Speichern/Laden (auch im Browser)
+- [x] Hauptmenü
 
 ## Etappe 3 – Mitarbeiter & Automatisierung
 

@@ -51,6 +51,7 @@ func advance(minutes: float, operator_present: bool) -> void:
 	if minutes <= 0.0:
 		return
 	var operator_free: bool = operator_present
+	var newly_finished: Array[StationJob] = []
 	for job: StationJob in jobs:
 		if job.finished:
 			continue
@@ -59,7 +60,10 @@ func advance(minutes: float, operator_present: bool) -> void:
 		if was_manual and operator_free:
 			operator_free = false
 		if job.finished:
-			_finish(job)
+			newly_finished.append(job)
+	# Erst nach der Schleife melden, damit Empfänger `jobs` gefahrlos ändern können.
+	for job: StationJob in newly_finished:
+		_finish(job)
 
 
 func has_finished_job() -> bool:

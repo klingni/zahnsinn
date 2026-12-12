@@ -1,4 +1,13 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/stations/intake_station.tscn" id="1_intake_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/cad_station.tscn" id="2_cad_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/milling_station.tscn" id="3_milling_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/finishing_station.tscn" id="4_finishing_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/sinter_furnace.tscn" id="5_sinter_furnace"]
+[ext_resource type="PackedScene" path="res://scenes/stations/glazing_station.tscn" id="6_glazing_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/shipping_station.tscn" id="7_shipping_station"]
+[ext_resource type="PackedScene" path="res://scenes/lab/order_board.tscn" id="20_board"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.42, 0.47, 0.52, 1)
@@ -15,18 +24,31 @@ albedo_color = Color(0.93, 0.92, 0.87, 1)
 
 [sub_resource type="BoxMesh" id="mesh_wall_long"]
 material = SubResource("mat_wall")
-size = Vector3(14, 3, 0.2)
+size = Vector3(14.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_wall_long"]
+size = Vector3(14.4, 3, 0.2)
 
 [sub_resource type="BoxMesh" id="mesh_wall_short"]
 material = SubResource("mat_wall")
 size = Vector3(0.2, 3, 10)
+
+[sub_resource type="BoxShape3D" id="shape_wall_short"]
+size = Vector3(0.2, 3, 10)
+
+[sub_resource type="StandardMaterial3D" id="mat_door"]
+albedo_color = Color(0.55, 0.38, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="mesh_door"]
+material = SubResource("mat_door")
+size = Vector3(1.1, 2.1, 0.05)
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
 background_color = Color(0.55, 0.7, 0.8, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.85, 0.87, 0.9, 1)
-ambient_light_energy = 0.6
+ambient_light_energy = 0.7
 
 [node name="Lab" type="Node3D"]
 
@@ -35,7 +57,7 @@ environment = SubResource("env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 6, 0)
-light_energy = 0.9
+light_energy = 0.8
 shadow_enabled = true
 
 [node name="Floor" type="StaticBody3D" parent="."]
@@ -47,14 +69,71 @@ mesh = SubResource("mesh_floor")
 [node name="Collision" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("shape_floor")
 
-[node name="WallNorth" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
+[node name="WallNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallNorth"]
 mesh = SubResource("mesh_wall_long")
 
-[node name="WallEast" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, 0)
+[node name="Collision" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("shape_wall_long")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallSouth"]
+mesh = SubResource("mesh_wall_long")
+
+[node name="Collision" type="CollisionShape3D" parent="WallSouth"]
+shape = SubResource("shape_wall_long")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallEast"]
 mesh = SubResource("mesh_wall_short")
 
-[node name="WallWest" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, 0)
+[node name="Collision" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("shape_wall_short")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallWest"]
 mesh = SubResource("mesh_wall_short")
+
+[node name="Collision" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("shape_wall_short")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 4.98)
+mesh = SubResource("mesh_door")
+
+[node name="Stations" type="Node3D" parent="."]
+
+[node name="IntakeStation" parent="Stations" instance=ExtResource("1_intake_station")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.5, 0, 3)
+
+[node name="CadStation" parent="Stations" instance=ExtResource("2_cad_station")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.5, 0, 0)
+
+[node name="MillingStation" parent="Stations" instance=ExtResource("3_milling_station")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -4.5)
+
+[node name="FinishingStation" parent="Stations" instance=ExtResource("4_finishing_station")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -4.55)
+
+[node name="SinterFurnace" parent="Stations" instance=ExtResource("5_sinter_furnace")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -4.5)
+
+[node name="GlazingStation" parent="Stations" instance=ExtResource("6_glazing_station")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, -1.5)
+
+[node name="ShippingStation" parent="Stations" instance=ExtResource("7_shipping_station")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, 2)
+
+[node name="OrderBoard" parent="." instance=ExtResource("20_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.65, -4.97)
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)

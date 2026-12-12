@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EmployeeTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/employee_type_data.gd" id="1_emp"]
+
+[resource]
+script = ExtResource("1_emp")
+id = &"apprentice"
+display_name = "EMPLOYEE_APPRENTICE_NAME"
+description = "EMPLOYEE_APPRENTICE_DESC"
+salary_per_day = 45
+allowed_stations = Array[StringName]([&"intake", &"finishing", &"sintering"])
+work_speed = 0.67
+quality_penalty_per_craft_step = 6
+color = Color(0.55, 0.8, 0.45, 1)
+name_pool = PackedStringArray("Jonas", "Lea", "Finn", "Emma", "Paul", "Mia")

@@ -40,6 +40,14 @@ static func get_material_penalty(order_shade: String, material: MaterialData) ->
 	return 0
 
 
+## Erster Rohling in der bestellten Zahnfarbe (oder null, wenn keiner passt).
+static func find_matching_material(materials: Array[MaterialData], order_shade: String) -> MaterialData:
+	for material: MaterialData in materials:
+		if material.shade == order_shade:
+			return material
+	return null
+
+
 ## Bezahlung durch die Praxis: Grundpreis × Praxisfaktor, plus Eilzuschlag.
 ## Neuanfertigungen nach Reklamation sind kostenlos.
 static func calculate_payment(order_type: OrderTypeData, practice: PracticeData, is_rush: bool, is_remake: bool) -> int:

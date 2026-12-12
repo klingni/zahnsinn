@@ -15,9 +15,18 @@ static func apply_to_station(base: StationData, owned: Array[UpgradeData]) -> St
 	var result: StationData = base.duplicate() as StationData
 	for upgrade: UpgradeData in matching:
 		result.machine_minutes *= upgrade.machine_speed_factor
+		result.manual_minutes *= upgrade.manual_time_factor
 		result.capacity += upgrade.capacity_bonus
+		result.sequential = result.sequential or upgrade.enables_sequential
+		result.auto_select_material = result.auto_select_material or upgrade.enables_auto_material
+		result.auto_accept_orders = result.auto_accept_orders or upgrade.enables_auto_accept
 	return result
 
 
+## Ist die Voraussetzung (z. B. der Nebenraum) erfüllt?
+static func is_unlocked(upgrade: UpgradeData, owned_ids: Array[StringName]) -> bool:
+	return upgrade.requires == null or owned_ids.has(upgrade.requires.id)
+
+
 static func can_buy(upgrade: UpgradeData, money: int, owned_ids: Array[StringName]) -> bool:
-	return not owned_ids.has(upgrade.id) and money >= upgrade.price
+	return not owned_ids.has(upgrade.id) and money >= upgrade.price and is_unlocked(upgrade, owned_ids)

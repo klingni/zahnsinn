@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="1_upg"]
+
+
+[resource]
+script = ExtResource("1_upg")
+id = &"mill_magazine"
+display_name = "UPGRADE_MILL_MAGAZINE_NAME"
+description = "UPGRADE_MILL_MAGAZINE_DESC"
+price = 4000
+target_station = &"milling"
+capacity_bonus = 5
+manual_time_factor = 0.0
+enables_sequential = true
+enables_auto_material = true
+

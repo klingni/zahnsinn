@@ -19,11 +19,23 @@
 [ext_resource type="Resource" path="res://data/upgrades/sinter_capacity.tres" id="17_432ba"]
 [ext_resource type="Resource" path="res://data/upgrades/sinter_speed.tres" id="18_o7v6r"]
 [ext_resource type="Resource" path="res://data/upgrades/second_mill.tres" id="19_6palx"]
+[ext_resource type="Resource" path="res://data/upgrades/mill_magazine.tres" id="20_magazine"]
+[ext_resource type="Resource" path="res://data/upgrades/auto_intake.tres" id="21_autointake"]
+[ext_resource type="Resource" path="res://data/upgrades/annex.tres" id="22_annex"]
+[ext_resource type="Resource" path="res://data/upgrades/annex_cad.tres" id="23_annexcad"]
+[ext_resource type="Resource" path="res://data/upgrades/annex_finishing.tres" id="24_annexfin"]
+[ext_resource type="Resource" path="res://data/upgrades/annex_glazing.tres" id="25_annexglz"]
+[ext_resource type="Script" path="res://scripts/resources/employee_type_data.gd" id="26_emptype"]
+[ext_resource type="Resource" path="res://data/employees/apprentice.tres" id="27_apprentice"]
+[ext_resource type="Resource" path="res://data/employees/journeyman.tres" id="28_journeyman"]
+[ext_resource type="Resource" path="res://data/employees/master.tres" id="29_master"]
 
 [resource]
 script = ExtResource("11_lvnhj")
 order_types = Array[ExtResource("5_n2avo")]([ExtResource("6_kasfc")])
 materials = Array[ExtResource("1_n47e8")]([ExtResource("2_eev1l"), ExtResource("3_0o62o"), ExtResource("4_mghms"), ExtResource("5_4gjb7"), ExtResource("6_acf6y")])
 practices = Array[ExtResource("7_bn64r")]([ExtResource("8_tyhnd"), ExtResource("9_4gjb7"), ExtResource("10_acf6y"), ExtResource("13_lvnhj")])
-upgrades = Array[ExtResource("15_d1hif")]([ExtResource("16_u3p84"), ExtResource("17_432ba"), ExtResource("18_o7v6r"), ExtResource("19_6palx")])
+upgrades = Array[ExtResource("15_d1hif")]([ExtResource("16_u3p84"), ExtResource("17_432ba"), ExtResource("18_o7v6r"), ExtResource("19_6palx"), ExtResource("20_magazine"), ExtResource("21_autointake"), ExtResource("22_annex"), ExtResource("23_annexcad"), ExtResource("24_annexfin"), ExtResource("25_annexglz")])
+employee_types = Array[ExtResource("26_emptype")]([ExtResource("27_apprentice"), ExtResource("28_journeyman"), ExtResource("29_master")])
+max_staff = 6
 rent_per_day = 150

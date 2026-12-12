@@ -11,3 +11,4 @@ info_text = "STATION_FINISHING_INFO"
 input_state = 3
 output_state = 4
 manual_minutes = 10.0
+is_craft_step = true

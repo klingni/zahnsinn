@@ -137,7 +137,7 @@ func _get_first_finished_job() -> StationJob:
 func _on_time_advanced(minutes: float) -> void:
 	if processor.jobs.is_empty():
 		return
-	var machine_minutes: float = processor.advance(minutes, _operator_present)
+	var machine_minutes: float = processor.advance(minutes, 1.0 if _operator_present else 0.0)
 	if machine_minutes > 0.0 and processor.data.power_cost_per_hour > 0.0:
 		EventBus.power_consumed.emit(machine_minutes / MINUTES_PER_HOUR * processor.data.power_cost_per_hour)
 	_refresh_display()

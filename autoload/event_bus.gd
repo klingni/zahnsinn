@@ -32,6 +32,8 @@ signal reputation_changed(new_value: int)
 ## Eine Maschine hat Strom verbraucht (Kosten in Euro, Bruchteile möglich).
 signal power_consumed(euros: float)
 ## Ein Ausbau wurde gekauft oder ein Spielstand geladen.
+## Mitarbeiter eingestellt, entlassen oder geladen.
+signal staff_changed
 signal upgrades_changed
 
 # --- Spieler & UI ---

@@ -46,3 +46,30 @@ func test_can_buy() -> void:
 	assert_true(UpgradeRules.can_buy(SINTER_SPEED, SINTER_SPEED.price, none))
 	assert_false(UpgradeRules.can_buy(SINTER_SPEED, SINTER_SPEED.price - 1, none), "Zu wenig Geld")
 	assert_false(UpgradeRules.can_buy(SINTER_SPEED, 100000, owned), "Schon gekauft")
+
+
+func test_magazine_turns_mill_into_automatic_sequential_machine() -> void:
+	var milling: StationData = load("res://data/stations/milling.tres") as StationData
+	var owned: Array[UpgradeData] = [CONTENT.find_upgrade(&"mill_magazine")]
+	var result: StationData = UpgradeRules.apply_to_station(milling, owned)
+	assert_eq(result.manual_minutes, 0.0)
+	assert_true(result.sequential)
+	assert_true(result.auto_select_material)
+	assert_eq(result.capacity, 6)
+
+
+func test_auto_intake_accepts_orders_by_itself() -> void:
+	var intake: StationData = load("res://data/stations/intake.tres") as StationData
+	var owned: Array[UpgradeData] = [CONTENT.find_upgrade(&"auto_intake")]
+	var result: StationData = UpgradeRules.apply_to_station(intake, owned)
+	assert_true(result.auto_accept_orders)
+	assert_eq(result.manual_minutes, 0.0)
+	assert_eq(result.capacity, 4)
+
+
+func test_annex_places_require_annex() -> void:
+	var annex_cad: UpgradeData = CONTENT.find_upgrade(&"annex_cad")
+	var none: Array[StringName] = []
+	assert_false(UpgradeRules.can_buy(annex_cad, 100000, none), "Erst den Nebenraum kaufen")
+	var with_annex: Array[StringName] = [&"annex"]
+	assert_true(UpgradeRules.can_buy(annex_cad, 100000, with_annex))

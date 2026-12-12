@@ -6,6 +6,9 @@ extends Resource
 @export var materials: Array[MaterialData] = []
 @export var practices: Array[PracticeData] = []
 @export var upgrades: Array[UpgradeData] = []
+@export var employee_types: Array[EmployeeTypeData] = []
+## Höchstzahl gleichzeitig angestellter Mitarbeiter.
+@export_range(0, 20) var max_staff: int = 0
 ## Miete pro Arbeitstag in Euro.
 @export_range(0, 10000, 1, "suffix:€") var rent_per_day: int = 0
 
@@ -56,5 +59,12 @@ func find_practice(practice_id: StringName) -> PracticeData:
 func find_upgrade(upgrade_id: StringName) -> UpgradeData:
 	for item: UpgradeData in upgrades:
 		if item.id == upgrade_id:
+			return item
+	return null
+
+
+func find_employee_type(type_id: StringName) -> EmployeeTypeData:
+	for item: EmployeeTypeData in employee_types:
+		if item.id == type_id:
 			return item
 	return null

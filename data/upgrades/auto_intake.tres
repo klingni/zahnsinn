@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="1_upg"]
+
+
+[resource]
+script = ExtResource("1_upg")
+id = &"auto_intake"
+display_name = "UPGRADE_AUTO_INTAKE_NAME"
+description = "UPGRADE_AUTO_INTAKE_DESC"
+price = 1500
+target_station = &"intake"
+capacity_bonus = 3
+manual_time_factor = 0.0
+enables_auto_accept = true
+

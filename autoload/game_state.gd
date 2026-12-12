@@ -1,6 +1,6 @@
 extends Node
-## Hält den globalen Spielstand: Geld, Ruf, aktueller Tag, gekaufte Ausbauten
-## und die Kennzahlen des laufenden Tages.
+## Hält den globalen Spielstand: Geld, Ruf, aktueller Tag, gekaufte Ausbauten,
+## Mitarbeiter und die Kennzahlen des laufenden Tages.
 ##
 ## Bucht Einnahmen und Kosten, indem es auf Signale des `EventBus` hört.
 
@@ -14,6 +14,8 @@ var reputation: int = START_REPUTATION
 var day: int = FIRST_DAY
 var day_stats: DayStats = DayStats.new(FIRST_DAY, START_REPUTATION)
 var owned_upgrade_ids: Array[StringName] = []
+var staff: Array[StaffMember] = []
+var _next_staff_id: int = 1
 
 
 func _ready() -> void:
@@ -33,9 +35,12 @@ func reset() -> void:
 	day = FIRST_DAY
 	day_stats = DayStats.new(FIRST_DAY, START_REPUTATION)
 	owned_upgrade_ids.clear()
+	staff.clear()
+	_next_staff_id = 1
 	EventBus.money_changed.emit(money)
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.upgrades_changed.emit()
+	EventBus.staff_changed.emit()
 
 
 func advance_day() -> void:
@@ -85,13 +90,67 @@ func get_available_materials() -> Array[MaterialData]:
 	return CONTENT.get_available_materials(owned_upgrade_ids)
 
 
+func is_upgrade_unlocked(upgrade: UpgradeData) -> bool:
+	return UpgradeRules.is_unlocked(upgrade, owned_upgrade_ids)
+
+
+# --- Personal ---
+
+func can_hire() -> bool:
+	return staff.size() < CONTENT.max_staff
+
+
+## Stellt einen Mitarbeiter ein. Bezahlt wird am Ende jedes Arbeitstags.
+func hire(employee_type: EmployeeTypeData) -> StaffMember:
+	if not can_hire():
+		return null
+	var member: StaffMember = StaffMember.new(_next_staff_id, employee_type, _pick_name(employee_type))
+	_next_staff_id += 1
+	staff.append(member)
+	EventBus.staff_changed.emit()
+	return member
+
+
+func fire(member: StaffMember) -> void:
+	if staff.has(member):
+		staff.erase(member)
+		EventBus.staff_changed.emit()
+
+
+func get_daily_salaries() -> int:
+	var total: int = 0
+	for member: StaffMember in staff:
+		total += member.employee_type.salary_per_day
+	return total
+
+
+## Ein Vorname aus dem Pool, der im Labor noch nicht vergeben ist.
+func _pick_name(employee_type: EmployeeTypeData) -> String:
+	var taken: PackedStringArray = PackedStringArray()
+	for member: StaffMember in staff:
+		taken.append(member.display_name)
+	var free_names: PackedStringArray = PackedStringArray()
+	for candidate: String in employee_type.name_pool:
+		if not taken.has(candidate):
+			free_names.append(candidate)
+	if free_names.is_empty():
+		return tr(employee_type.display_name) + " " + str(_next_staff_id)
+	return free_names[randi() % free_names.size()]
+
+
 # --- Speichern ---
 
 func to_dict() -> Dictionary:
 	var upgrade_names: Array[String] = []
 	for upgrade_id: StringName in owned_upgrade_ids:
 		upgrade_names.append(String(upgrade_id))
-	return {"money": money, "reputation": reputation, "day": day, "upgrades": upgrade_names}
+	var staff_data: Array[Dictionary] = []
+	for member: StaffMember in staff:
+		staff_data.append(member.to_dict())
+	return {
+		"money": money, "reputation": reputation, "day": day, "upgrades": upgrade_names,
+		"staff": staff_data, "next_staff_id": _next_staff_id,
+	}
 
 
 func from_dict(data: Dictionary) -> void:
@@ -105,9 +164,20 @@ func from_dict(data: Dictionary) -> void:
 		var upgrade_id: StringName = StringName(str(upgrade_name))
 		if CONTENT.find_upgrade(upgrade_id) != null and not owned_upgrade_ids.has(upgrade_id):
 			owned_upgrade_ids.append(upgrade_id)
+	staff.clear()
+	_next_staff_id = 1
+	for entry: Variant in data.get("staff", []) as Array:
+		if not entry is Dictionary:
+			continue
+		var member: StaffMember = StaffMember.from_dict(entry as Dictionary, CONTENT)
+		if member != null:
+			staff.append(member)
+			_next_staff_id = maxi(_next_staff_id, member.id + 1)
+	_next_staff_id = maxi(_next_staff_id, int(data.get("next_staff_id", 1)))
 	EventBus.money_changed.emit(money)
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.upgrades_changed.emit()
+	EventBus.staff_changed.emit()
 
 
 # --- Buchungen ---
@@ -120,7 +190,8 @@ func _on_day_started(p_day: int) -> void:
 ## Laufende Kosten werden am Tagesende abgerechnet.
 func _on_day_ended(_day: int) -> void:
 	day_stats.rent = CONTENT.rent_per_day
-	add_money(-(day_stats.rent + day_stats.get_electricity_costs()))
+	day_stats.salaries = get_daily_salaries()
+	add_money(-(day_stats.rent + day_stats.salaries + day_stats.get_electricity_costs()))
 
 
 func _on_order_completed(_order_id: int, payment: int, reputation_delta: int, is_late: bool) -> void:

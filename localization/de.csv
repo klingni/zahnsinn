@@ -155,3 +155,35 @@ PAUSE_MAIN_MENU,Zum Hauptmenü
 PAUSE_SAVE_HINT,Gespeichert wird automatisch nach jedem Feierabend. Der laufende Tag geht beim Verlassen verloren.
 START_DAY_TITLE,Tag %d
 MSG_SAVE_FAILED,Speichern fehlgeschlagen!
+EMPLOYEE_APPRENTICE_NAME,Azubi
+EMPLOYEE_APPRENTICE_DESC,"Lernt noch, ist aber motiviert: nimmt Aufträge an, arbeitet aus und belädt den Sinterofen. Braucht anderthalbmal so lange – und fragt viel."
+EMPLOYEE_JOURNEYMAN_NAME,Geselle
+EMPLOYEE_JOURNEYMAN_DESC,Kann alle Stationen in normalem Tempo. Solide Arbeit – Kaffee schwarz.
+EMPLOYEE_MASTER_NAME,Meister
+EMPLOYEE_MASTER_DESC,"Kann alles, 25 % schneller als du, und die Kronen sitzen wie angegossen. Hat schon gefräst, als es noch Wachs war."
+UPGRADE_MILL_MAGAZINE_NAME,Rohlingwechsler „Ronden-Karussell“
+UPGRADE_MILL_MAGAZINE_DESC,"Magazin für jede Fräsmaschine: bis zu sechs Arbeiten einlegen, der passende Rohling wird automatisch gewählt und nacheinander gefräst – ganz ohne Einspannen."
+UPGRADE_AUTO_INTAKE_NAME,Auftrags-Autopilot
+UPGRADE_AUTO_INTAKE_DESC,"Lädt neue Scans automatisch herunter und legt bis zu vier Arbeitskisten bereit – auch wenn gerade niemand am PC sitzt."
+UPGRADE_ANNEX_NAME,Anbau „Nebenraum“
+UPGRADE_ANNEX_DESC,"Durchbruch in der Südwand: ein zweiter Raum für zusätzliche Arbeitsplätze. Der Staub ist im Preis inbegriffen."
+UPGRADE_ANNEX_CAD_NAME,Zweiter CAD-Platz
+UPGRADE_ANNEX_CAD_DESC,"Noch ein KronCAD-Pro-Rechner im Nebenraum, damit zwei Leute gleichzeitig konstruieren können."
+UPGRADE_ANNEX_FINISHING_NAME,Zweiter Ausarbeitungsplatz
+UPGRADE_ANNEX_FINISHING_DESC,"Werkbank mit Absaugung im Nebenraum. Weißlinge versäubern im Doppelpack."
+UPGRADE_ANNEX_GLAZING_NAME,Zweiter Malplatz mit Keramikofen
+UPGRADE_ANNEX_GLAZING_DESC,"Malplatz samt eigenem Glanzbrandofen im Nebenraum."
+SHOP_TAB_EQUIPMENT,Ausstattung
+SHOP_TAB_STAFF,Personal
+SHOP_REQUIRES,Erst mit: %s
+SHOP_HIRE,Einstellen (%d €/Tag)
+SHOP_FIRE,Kündigen
+SHOP_STAFF_FULL,Labor voll (max. %d)
+SHOP_STAFF_HEADER,"Dein Team (Gehälter: %d € pro Tag)"
+SHOP_STAFF_EMPTY,Noch arbeitest du allein. Mitarbeiter arbeiten selbstständig und tragen die Arbeitskisten selbst von Station zu Station.
+SHOP_STAFF_LINE,%s (%s) – %d €/Tag
+SHOP_HIRE_HEADER,Bewerbungen
+MSG_STAFF_HIRED,%s fängt morgen bei dir an!
+MSG_STAFF_FIRED,%s räumt den Spind.
+DAYEND_SALARIES,Gehälter
+STAFF_LABEL,%s (%s)

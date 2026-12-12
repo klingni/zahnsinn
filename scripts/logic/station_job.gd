@@ -6,6 +6,8 @@ var workpiece: Workpiece
 var manual_minutes_done: float = 0.0
 var machine_minutes_done: float = 0.0
 var finished: bool = false
+## ID des Mitarbeiters, der dieses Werkstück abholen will (0 = niemand).
+var reserved_by: int = 0
 
 var _data: StationData
 
@@ -38,17 +40,20 @@ func get_progress() -> float:
 
 
 ## Verbraucht bis zu `minutes` Spielminuten. Gibt die übrig gebliebenen Minuten zurück.
-## Die Handarbeits-Phase läuft nur mit Bediener.
-func advance(minutes: float, operator_present: bool) -> float:
+## Die Handarbeits-Phase läuft nur mit Bediener; `operator_speed` ist dessen
+## Arbeitstempo (1.0 = Spieler, 0.0 = niemand da).
+func advance(minutes: float, operator_speed: float = 0.0) -> float:
 	var remaining: float = minutes
 	if is_in_manual_phase():
-		if not operator_present:
+		if operator_speed <= 0.0:
 			return remaining
-		var manual_step: float = minf(remaining, _data.manual_minutes - manual_minutes_done)
-		manual_minutes_done += manual_step
-		remaining -= manual_step
-		if is_in_manual_phase():
-			return remaining
+		var work_needed: float = _data.manual_minutes - manual_minutes_done
+		var work_possible: float = remaining * operator_speed
+		if work_possible < work_needed:
+			manual_minutes_done += work_possible
+			return 0.0
+		manual_minutes_done = _data.manual_minutes
+		remaining -= work_needed / operator_speed
 	var machine_step: float = minf(remaining, _data.machine_minutes - machine_minutes_done)
 	machine_minutes_done += machine_step
 	remaining -= machine_step

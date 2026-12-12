@@ -9,6 +9,7 @@ var complaints: int = 0
 var revenue: int = 0
 var material_costs: int = 0
 var rent: int = 0
+var salaries: int = 0
 ## Stromkosten laufen in Bruchteilen von Euro auf und werden am Tagesende gerundet.
 var electricity_costs: float = 0.0
 var reputation_start: int = 0
@@ -26,7 +27,7 @@ func get_electricity_costs() -> int:
 
 
 func get_total_costs() -> int:
-	return material_costs + rent + get_electricity_costs()
+	return material_costs + rent + salaries + get_electricity_costs()
 
 
 func get_profit() -> int:

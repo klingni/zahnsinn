@@ -14,3 +14,4 @@ manual_minutes = 15.0
 machine_minutes = 30.0
 capacity = 2
 power_cost_per_hour = 1.5
+is_craft_step = true

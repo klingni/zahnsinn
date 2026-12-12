@@ -21,6 +21,17 @@ extends Resource
 @export_range(1, 20) var capacity: int = 1
 ## Stromkosten pro Stunde, solange die Maschine läuft.
 @export_range(0.0, 50.0, 0.1, "suffix:€/h") var power_cost_per_hour: float = 0.0
+## Handwerklicher Schritt (CAD, Ausarbeiten, Malen): Hier hängt die
+## Qualität davon ab, wer ihn ausführt.
+@export var is_craft_step: bool = false
+
+@export_group("Automatisierung")
+## Werkstücke werden nacheinander statt gleichzeitig bearbeitet (Magazin).
+@export var sequential: bool = false
+## Die Maschine wählt den passenden Rohling selbst.
+@export var auto_select_material: bool = false
+## Neue Aufträge werden automatisch angenommen.
+@export var auto_accept_orders: bool = false
 
 
 func get_total_minutes() -> float:

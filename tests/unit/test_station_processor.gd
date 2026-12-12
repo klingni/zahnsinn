@@ -22,9 +22,9 @@ func test_accepts_only_matching_input_state() -> void:
 func test_manual_work_needs_operator() -> void:
 	var p: StationProcessor = StationProcessor.new(CAD)
 	p.insert(_make_workpiece(Workpiece.State.SCAN))
-	p.advance(CAD.manual_minutes * 2.0, false)
+	p.advance(CAD.manual_minutes * 2.0, 0.0)
 	assert_false(p.has_finished_job(), "Ohne Bediener keine Handarbeit")
-	p.advance(CAD.manual_minutes, true)
+	p.advance(CAD.manual_minutes, 1.0)
 	assert_true(p.has_finished_job())
 	var w: Workpiece = p.take_finished()
 	assert_eq(w.state, Workpiece.State.DESIGN)
@@ -33,10 +33,10 @@ func test_manual_work_needs_operator() -> void:
 func test_machine_runs_without_operator() -> void:
 	var p: StationProcessor = StationProcessor.new(MILLING)
 	p.insert(_make_workpiece(Workpiece.State.DESIGN))
-	p.advance(MILLING.manual_minutes, true)
+	p.advance(MILLING.manual_minutes, 1.0)
 	assert_false(p.has_finished_job())
 	assert_false(p.is_operator_needed(), "Nach der CAM-Vorbereitung fräst die Maschine allein")
-	p.advance(MILLING.machine_minutes, false)
+	p.advance(MILLING.machine_minutes, 0.0)
 	assert_true(p.has_finished_job())
 	assert_eq(p.take_finished().state, Workpiece.State.MILLED)
 
@@ -44,14 +44,14 @@ func test_machine_runs_without_operator() -> void:
 func test_leftover_minutes_flow_into_machine_phase() -> void:
 	var p: StationProcessor = StationProcessor.new(MILLING)
 	p.insert(_make_workpiece(Workpiece.State.DESIGN))
-	p.advance(MILLING.get_total_minutes(), true)
+	p.advance(MILLING.get_total_minutes(), 1.0)
 	assert_true(p.has_finished_job())
 
 
 func test_progress() -> void:
 	var p: StationProcessor = StationProcessor.new(SINTERING)
 	var job: StationJob = p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
-	p.advance(SINTERING.machine_minutes / 2.0, false)
+	p.advance(SINTERING.machine_minutes / 2.0, 0.0)
 	assert_almost_eq(job.get_progress(), 0.5, 0.001)
 
 
@@ -69,7 +69,7 @@ func test_operator_works_on_one_job_at_a_time() -> void:
 	var p: StationProcessor = StationProcessor.new(data)
 	var first: StationJob = p.insert(_make_workpiece(Workpiece.State.SCAN, 1))
 	var second: StationJob = p.insert(_make_workpiece(Workpiece.State.SCAN, 2))
-	p.advance(data.manual_minutes, true)
+	p.advance(data.manual_minutes, 1.0)
 	assert_true(first.finished)
 	assert_false(second.finished)
 
@@ -78,14 +78,14 @@ func test_job_finished_signal() -> void:
 	var p: StationProcessor = StationProcessor.new(SINTERING)
 	watch_signals(p)
 	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
-	p.advance(SINTERING.machine_minutes, false)
+	p.advance(SINTERING.machine_minutes, 0.0)
 	assert_signal_emitted(p, "job_finished")
 
 
 func test_take_finished_frees_slot() -> void:
 	var p: StationProcessor = StationProcessor.new(CAD)
 	p.insert(_make_workpiece(Workpiece.State.SCAN))
-	p.advance(CAD.manual_minutes, true)
+	p.advance(CAD.manual_minutes, 1.0)
 	p.take_finished()
 	assert_true(p.has_free_slot())
 	assert_null(p.take_finished())
@@ -95,19 +95,19 @@ func test_machine_minutes_reported_once_per_batch() -> void:
 	var p: StationProcessor = StationProcessor.new(SINTERING)
 	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 1))
 	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 2))
-	assert_almost_eq(p.advance(10.0, false), 10.0, 0.001, "Ofen läuft einmal, nicht pro Krone")
+	assert_almost_eq(p.advance(10.0, 0.0), 10.0, 0.001, "Ofen läuft einmal, nicht pro Krone")
 
 
 func test_no_machine_minutes_during_manual_work() -> void:
 	var p: StationProcessor = StationProcessor.new(CAD)
 	p.insert(_make_workpiece(Workpiece.State.SCAN))
-	assert_eq(p.advance(5.0, true), 0.0)
+	assert_eq(p.advance(5.0, 1.0), 0.0)
 
 
 func test_faster_data_finishes_running_job() -> void:
 	var p: StationProcessor = StationProcessor.new(SINTERING)
 	var job: StationJob = p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
-	p.advance(100.0, false)
+	p.advance(100.0, 0.0)
 	var faster: StationData = SINTERING.duplicate() as StationData
 	faster.machine_minutes = 90.0
 	p.set_data(faster)
@@ -119,5 +119,59 @@ func test_restore_job_keeps_progress() -> void:
 	var p: StationProcessor = StationProcessor.new(MILLING)
 	var job: StationJob = p.restore_job(_make_workpiece(Workpiece.State.DESIGN), 5.0, 10.0, false)
 	assert_false(job.is_in_manual_phase())
-	p.advance(MILLING.machine_minutes - 10.0, false)
+	p.advance(MILLING.machine_minutes - 10.0, 0.0)
 	assert_true(p.has_finished_job())
+
+
+func test_slower_operator_needs_more_time() -> void:
+	var p: StationProcessor = StationProcessor.new(CAD)
+	p.insert(_make_workpiece(Workpiece.State.SCAN))
+	p.advance(CAD.manual_minutes, 0.5)
+	assert_false(p.has_finished_job(), "Halbes Tempo: erst zur Hälfte fertig")
+	p.advance(CAD.manual_minutes, 0.5)
+	assert_true(p.has_finished_job())
+
+
+func test_faster_operator_leaves_time_for_machine() -> void:
+	var p: StationProcessor = StationProcessor.new(MILLING)
+	p.insert(_make_workpiece(Workpiece.State.DESIGN))
+	# Doppeltes Tempo: Einspannen in der halben Zeit, Rest läuft schon an der Maschine
+	p.advance(MILLING.manual_minutes, 2.0)
+	assert_almost_eq(p.jobs[0].machine_minutes_done, MILLING.manual_minutes / 2.0, 0.001)
+
+
+func test_manual_phase_completed_signal() -> void:
+	var p: StationProcessor = StationProcessor.new(MILLING)
+	p.insert(_make_workpiece(Workpiece.State.DESIGN))
+	watch_signals(p)
+	p.advance(MILLING.manual_minutes, 1.0)
+	assert_signal_emit_count(p, "manual_phase_completed", 1)
+	p.advance(MILLING.machine_minutes, 1.0)
+	assert_signal_emit_count(p, "manual_phase_completed", 1)
+
+
+func test_sequential_processes_one_after_another() -> void:
+	var data: StationData = MILLING.duplicate() as StationData
+	data.manual_minutes = 0.0
+	data.capacity = 3
+	data.sequential = true
+	var p: StationProcessor = StationProcessor.new(data)
+	for i: int in 3:
+		p.insert(_make_workpiece(Workpiece.State.DESIGN, i + 1))
+	var machine: float = p.advance(data.machine_minutes * 1.5, 0.0)
+	assert_almost_eq(machine, data.machine_minutes * 1.5, 0.001, "Strom läuft durchgehend")
+	assert_true(p.jobs[0].finished)
+	assert_almost_eq(p.jobs[1].get_progress(), 0.5, 0.001)
+	assert_eq(p.jobs[2].get_progress(), 0.0, "Drittes wartet im Magazin")
+
+
+func test_take_job_takes_specific_workpiece() -> void:
+	var data: StationData = SINTERING.duplicate() as StationData
+	var p: StationProcessor = StationProcessor.new(data)
+	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 1))
+	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 2))
+	p.advance(data.machine_minutes, 0.0)
+	var second: StationJob = p.jobs[1]
+	assert_eq(p.take_job(second).order_id, 2)
+	assert_null(p.take_job(second), "Schon entnommen")
+	assert_eq(p.jobs.size(), 1)

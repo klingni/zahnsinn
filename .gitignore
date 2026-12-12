@@ -6,7 +6,8 @@
 *.translation
 
 # Export-Ausgaben
-/build/
+/build/*
+!/build/.gdignore
 /export/
 
 # Betriebssystem / Editoren

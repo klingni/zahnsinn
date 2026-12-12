@@ -1,0 +1,68 @@
+# Zahnsinn – Die Dentallabor-Simulation
+
+Ein First-Person-**Labor-Tycoon** in Low-Poly-Optik: Du arbeitest als Zahntechniker in einem kleinen Dentallabor, bearbeitest Aufträge von Zahnarztpraxen, verdienst Geld und baust dein Labor Schritt für Schritt aus.
+
+Humorvoll, aber fachlich korrekt – und nebenbei erfährst du, was in einem echten Dentallabor passiert.
+
+▶ **Im Browser spielen:** https://klingni.github.io/zahnsinn/
+
+> Das Spiel ist in einer frühen Entwicklungsphase. Den aktuellen Stand zeigt die [Roadmap](docs/ROADMAP.md).
+
+## Steuerung
+
+| Taste | Aktion |
+|-------|--------|
+| `W` `A` `S` `D` / Pfeiltasten | Laufen |
+| Maus | Umsehen |
+| `E` / linke Maustaste | Benutzen |
+| `Q` | Werkstück ablegen |
+| `Tab` | Auftragstafel |
+| `Esc` / `P` | Pause |
+
+## Entwicklung
+
+### Voraussetzungen
+
+- [Godot 4.8](https://godotengine.org/download) (Standard-Version, **nicht** .NET)
+- Für Exporte: die passenden Export-Templates (im Editor unter *Editor → Export-Vorlagen verwalten*)
+
+### Starten
+
+```bash
+godot --path .            # Spiel starten
+godot --editor --path .   # Editor öffnen
+```
+
+### Tests
+
+Die Tests nutzen [GUT](https://github.com/bitwes/Gut) und liegen unter `tests/`.
+
+```bash
+godot --headless -s addons/gut/gut_cmdln.gd -gexit
+```
+
+### Exportieren
+
+Export-Presets für Web, Linux und Windows sind in `export_presets.cfg` angelegt. Die Ausgaben landen unter `build/`.
+
+```bash
+godot --headless --export-release "Web" build/web/index.html
+```
+
+Bei jedem Push auf `main` baut eine GitHub Action den Web-Export und veröffentlicht ihn auf GitHub Pages (Repository-Einstellungen → *Pages* → Quelle: *GitHub Actions*).
+
+## Projektstruktur
+
+```
+autoload/     Globale Singletons (EventBus, TimeManager, GameState, …)
+data/         Inhalte als .tres-Ressourcen
+scenes/       Spieler, Stationen, Werkstücke, Labor, UI
+scripts/      Custom-Resource-Klassen und Komponenten
+localization/ Übersetzungen (CSV)
+tests/        GUT-Tests
+docs/         Roadmap
+```
+
+## Lizenz & Credits
+
+Verwendete Fremd-Assets und Bibliotheken stehen in [CREDITS.md](CREDITS.md).

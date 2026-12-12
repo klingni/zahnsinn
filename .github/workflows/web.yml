@@ -1,4 +1,4 @@
-# Baut den Web-Export (single-threaded, PWA) und veröffentlicht ihn auf GitHub Pages.
+# Führt die GUT-Tests aus, baut den Web-Export (single-threaded, PWA) und veröffentlicht ihn auf GitHub Pages.
 # Voraussetzung: In den Repository-Einstellungen unter „Pages“ als Quelle „GitHub Actions“ wählen.
 name: Web-Build & GitHub Pages
 
@@ -58,6 +58,9 @@ jobs:
 
       - name: Projekt importieren
         run: ~/godot/godot --headless --import
+
+      - name: Tests mit GUT ausführen
+        run: ~/godot/godot --headless -s addons/gut/gut_cmdln.gd -gexit
 
       - name: Web exportieren
         run: |

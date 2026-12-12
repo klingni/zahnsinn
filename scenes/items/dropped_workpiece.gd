@@ -2,6 +2,8 @@ class_name DroppedWorkpiece
 extends StaticBody3D
 ## Ein abgelegtes Werkstück, das der Spieler wieder aufnehmen kann.
 
+const GROUP: StringName = &"dropped_workpieces"
+
 var workpiece: Workpiece
 
 @onready var _visual: WorkpieceVisual = $WorkpieceVisual
@@ -9,6 +11,7 @@ var workpiece: Workpiece
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_interactable.display_name = tr("ITEM_TITLE") % [workpiece.order_id, tr(Workpiece.get_state_key(workpiece.state))]
 	_interactable.prompt_provider = _get_prompt
 	_interactable.interaction_handler = _interact

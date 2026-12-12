@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="Script" path="res://scenes/main.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/game.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/lab/lab.tscn" id="2_lab"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_screen.tscn" id="10_shop"]
 
-[node name="Main" type="Node"]
+[node name="Game" type="Node"]
 process_mode = 3
 script = ExtResource("1_script")
 

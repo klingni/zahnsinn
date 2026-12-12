@@ -3,18 +3,21 @@ extends Control
 ## Start- und Pausenmenü: Weiter, Zeitfaktor, Beenden.
 
 signal resume_requested
+signal main_menu_requested
 
 @onready var _title: Label = %Title
 @onready var _subtitle: Label = %Subtitle
 @onready var _resume_button: Button = %ResumeButton
 @onready var _time_scale: OptionButton = %TimeScaleOption
 @onready var _quit_button: Button = %QuitButton
+@onready var _main_menu_button: Button = %MainMenuButton
 
 
 func _ready() -> void:
 	visible = false
 	_resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	_quit_button.pressed.connect(func() -> void: get_tree().quit())
+	_main_menu_button.pressed.connect(func() -> void: main_menu_requested.emit())
 	# Im Browser gibt es nichts zu beenden.
 	_quit_button.visible = not OS.has_feature("web")
 	for scale: float in TimeManager.TIME_SCALES:
@@ -22,8 +25,8 @@ func _ready() -> void:
 	_time_scale.item_selected.connect(_on_time_scale_selected)
 
 
-func open(is_start_screen: bool) -> void:
-	_title.text = tr("START_TITLE") if is_start_screen else tr("PAUSE_TITLE")
+func open(is_start_screen: bool, day: int) -> void:
+	_title.text = tr("START_DAY_TITLE") % day if is_start_screen else tr("PAUSE_TITLE")
 	_subtitle.visible = is_start_screen
 	_resume_button.text = tr("START_BUTTON") if is_start_screen else tr("PAUSE_RESUME")
 	_time_scale.selected = maxi(TimeManager.TIME_SCALES.find(TimeManager.get_time_scale()), 0)

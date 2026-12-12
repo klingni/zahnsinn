@@ -1,8 +1,9 @@
 extends Node
-## Hauptszene: verbindet Labor, Spieler und UI und steuert den Spielablauf
-## (Startbildschirm, Pause, Tagesende, Mausfang).
+## Spielszene: verbindet Labor, Spieler und UI und steuert den Spielablauf
+## (Tagesstart, Pause, Tagesende, Shop, Speichern, Mausfang).
 
-const LOCALE: String = "de"
+const CONTENT: ContentData = preload("res://data/content.tres")
+const MAIN_MENU_SCENE: String = "res://scenes/main_menu.tscn"
 
 var _modal_count: int = 0
 var _day_running: bool = false
@@ -18,11 +19,13 @@ var _was_captured: bool = false
 
 
 func _ready() -> void:
-	TranslationServer.set_locale(LOCALE)
+	GameLocale.apply()
 	_player.global_transform = _spawn.global_transform
+	WorldPersistence.apply(get_tree(), _player, SaveManager.take_pending_world(), CONTENT)
 	EventBus.modal_ui_changed.connect(_on_modal_ui_changed)
 	EventBus.day_ended.connect(_on_day_ended)
 	_pause_menu.resume_requested.connect(_resume)
+	_pause_menu.main_menu_requested.connect(_go_to_main_menu)
 	_day_end_screen.continue_requested.connect(_shop_screen.open)
 	_shop_screen.next_day_requested.connect(_on_next_day_requested)
 	_pause(true)
@@ -68,9 +71,10 @@ func _watch_mouse_capture() -> void:
 		_pause(false)
 
 
+## `is_start_screen`: Bildschirm „Tag N – Arbeitstag beginnen“ statt Pause.
 func _pause(is_start_screen: bool) -> void:
 	get_tree().paused = true
-	_pause_menu.open(is_start_screen)
+	_pause_menu.open(is_start_screen, GameState.day)
 	_apply_input_state()
 
 
@@ -99,6 +103,16 @@ func _on_day_ended(_day: int) -> void:
 	_day_end_screen.open(GameState.day_stats)
 
 
+## Nach dem Shop: Tag weiterzählen, automatisch speichern, neuen Tag starten.
 func _on_next_day_requested() -> void:
 	GameState.advance_day()
+	if not SaveManager.save_game(WorldPersistence.collect(get_tree(), _player)):
+		EventBus.notification_posted.emit(tr("MSG_SAVE_FAILED"))
 	TimeManager.start_day(GameState.day)
+
+
+func _go_to_main_menu() -> void:
+	TimeManager.stop_day()
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

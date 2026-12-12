@@ -28,6 +28,11 @@ func start_day(day: int) -> void:
 	EventBus.day_started.emit(day)
 
 
+## Uhr anhalten, ohne das Tagesende auszulösen (z. B. beim Verlassen ins Hauptmenü).
+func stop_day() -> void:
+	clock.stop()
+
+
 func set_time_scale(minutes_per_real_second: float) -> void:
 	clock.minutes_per_real_second = minutes_per_real_second
 

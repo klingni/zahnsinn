@@ -108,13 +108,19 @@ func drop_held() -> void:
 		drop_position = _ray.get_collision_point() + Vector3.UP * drop_surface_offset
 	else:
 		drop_position = global_position - global_basis.z * drop_distance
-	var item: DroppedWorkpiece = DROPPED_WORKPIECE_SCENE.instantiate() as DroppedWorkpiece
 	var workpiece: Workpiece = take_held()
+	spawn_dropped_workpiece(workpiece, drop_position, rotation.y)
+	EventBus.notification_posted.emit(tr("MSG_DROPPED") % workpiece.order_id)
+
+
+## Legt ein Werkstück als aufhebbares Objekt in die Welt (auch beim Laden).
+func spawn_dropped_workpiece(workpiece: Workpiece, at: Vector3, rotation_y: float) -> DroppedWorkpiece:
+	var item: DroppedWorkpiece = DROPPED_WORKPIECE_SCENE.instantiate() as DroppedWorkpiece
 	item.workpiece = workpiece
 	get_parent().add_child(item)
-	item.global_position = drop_position
-	item.rotation.y = rotation.y
-	EventBus.notification_posted.emit(tr("MSG_DROPPED") % workpiece.order_id)
+	item.global_position = at
+	item.rotation.y = rotation_y
+	return item
 
 
 func _update_prompt(force: bool) -> void:

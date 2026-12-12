@@ -1,7 +1,7 @@
 extends GutTest
 ## Spielt mit der echten Hauptszene eine Zirkonkrone vom Auftrag bis zum Versand durch.
 
-const MAIN_SCENE: PackedScene = preload("res://scenes/main.tscn")
+const MAIN_SCENE: PackedScene = preload("res://scenes/game.tscn")
 const CONTENT: ContentData = preload("res://data/content.tres")
 
 var _main: Node

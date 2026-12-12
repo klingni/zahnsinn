@@ -78,6 +78,17 @@ layout_mode = 2
 horizontal_alignment = 2
 text = "0"
 
+[node name="ComplaintsLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_COMPLAINTS"
+
+[node name="ComplaintsValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
 [node name="RevenueLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -95,6 +106,28 @@ size_flags_horizontal = 3
 text = "DAYEND_MATERIAL"
 
 [node name="MaterialValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RentLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_RENT"
+
+[node name="RentValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="ElectricityLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_ELECTRICITY"
+
+[node name="ElectricityValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 2
@@ -122,8 +155,8 @@ layout_mode = 2
 horizontal_alignment = 2
 text = "0"
 
-[node name="NextButton" type="Button" parent="Center/Panel/Margin/Content"]
+[node name="ContinueButton" type="Button" parent="Center/Panel/Margin/Content"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "DAYEND_NEXT"
+text = "DAYEND_CONTINUE"

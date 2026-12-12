@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scenes/main.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/lab/lab.tscn" id="2_lab"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/material_menu.tscn" id="7_material"]
 [ext_resource type="PackedScene" path="res://scenes/ui/day_end_screen.tscn" id="8_dayend"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_screen.tscn" id="10_shop"]
 
 [node name="Main" type="Node"]
 process_mode = 3
@@ -36,6 +37,9 @@ process_mode = 1
 process_mode = 1
 
 [node name="DayEndScreen" parent="UI" instance=ExtResource("8_dayend")]
+process_mode = 1
+
+[node name="ShopScreen" parent="UI" instance=ExtResource("10_shop")]
 process_mode = 1
 
 [node name="PauseMenu" parent="UI" instance=ExtResource("9_pause")]

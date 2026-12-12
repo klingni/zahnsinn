@@ -14,6 +14,7 @@ var _was_captured: bool = false
 @onready var _spawn: Marker3D = $Lab/PlayerSpawn
 @onready var _pause_menu: PauseMenu = $UI/PauseMenu
 @onready var _day_end_screen: DayEndScreen = $UI/DayEndScreen
+@onready var _shop_screen: ShopScreen = $UI/ShopScreen
 
 
 func _ready() -> void:
@@ -22,7 +23,8 @@ func _ready() -> void:
 	EventBus.modal_ui_changed.connect(_on_modal_ui_changed)
 	EventBus.day_ended.connect(_on_day_ended)
 	_pause_menu.resume_requested.connect(_resume)
-	_day_end_screen.next_day_requested.connect(_on_next_day_requested)
+	_day_end_screen.continue_requested.connect(_shop_screen.open)
+	_shop_screen.next_day_requested.connect(_on_next_day_requested)
 	_pause(true)
 
 

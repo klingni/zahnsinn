@@ -1,38 +1,44 @@
 class_name DayEndScreen
 extends Control
-## Tagesabschluss-Statistik mit „Nächster Tag“.
+## Tagesabschluss-Statistik, danach geht es weiter zum Ausbau-Shop.
 
-signal next_day_requested
+signal continue_requested
 
 @onready var _title: Label = %Title
 @onready var _completed: Label = %CompletedValue
 @onready var _late: Label = %LateValue
+@onready var _complaints: Label = %ComplaintsValue
 @onready var _revenue: Label = %RevenueValue
 @onready var _material: Label = %MaterialValue
+@onready var _rent: Label = %RentValue
+@onready var _electricity: Label = %ElectricityValue
 @onready var _profit: Label = %ProfitValue
 @onready var _reputation: Label = %ReputationValue
-@onready var _next_button: Button = %NextButton
+@onready var _continue_button: Button = %ContinueButton
 
 
 func _ready() -> void:
 	visible = false
-	_next_button.pressed.connect(_on_next_pressed)
+	_continue_button.pressed.connect(_on_continue_pressed)
 
 
 func open(stats: DayStats) -> void:
 	_title.text = tr("DAYEND_TITLE") % stats.day
 	_completed.text = str(stats.orders_completed)
 	_late.text = str(stats.orders_late)
+	_complaints.text = str(stats.complaints)
 	_revenue.text = tr("VALUE_MONEY") % stats.revenue
 	_material.text = tr("VALUE_MONEY") % -stats.material_costs
+	_rent.text = tr("VALUE_MONEY") % -stats.rent
+	_electricity.text = tr("VALUE_MONEY") % -stats.get_electricity_costs()
 	_profit.text = tr("VALUE_MONEY") % stats.get_profit()
 	_reputation.text = tr("VALUE_SIGNED") % stats.get_reputation_delta()
 	visible = true
 	EventBus.modal_ui_changed.emit(true)
-	_next_button.grab_focus()
+	_continue_button.grab_focus()
 
 
-func _on_next_pressed() -> void:
+func _on_continue_pressed() -> void:
 	visible = false
 	EventBus.modal_ui_changed.emit(false)
-	next_day_requested.emit()
+	continue_requested.emit()

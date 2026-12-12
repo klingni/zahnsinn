@@ -24,35 +24,35 @@ Grundsatz: Jede Etappe endet mit einem spielbaren Stand, der auf Windows, Linux 
 Ziel: Ein kompletter Auftrag lässt sich in einem Arbeitstag durchspielen.
 
 ### Spieler & Raum
-- [ ] First-Person-Controller (WASD, Maus-Look, `Esc` = Pause/Maus freigeben)
-- [ ] Laborraum als Platzhalter (Low-Poly-Boxen): Eingangs-PC, CAD-Platz, Fräsmaschine, Ausarbeitungsplatz, Sinterofen, Mal-/Glasurplatz mit Keramikofen, Kontroll-/Versandtisch, Auftragstafel an der Wand
-- [ ] Interaktionssystem: RayCast, `Interactable`-Komponente, HUD-Hinweis „[E] …“
-- [ ] Werkstück tragen/ablegen (ein Werkstück gleichzeitig)
+- [x] First-Person-Controller (WASD, Maus-Look, `Esc` = Pause/Maus freigeben)
+- [x] Laborraum als Platzhalter (Low-Poly-Boxen): Eingangs-PC, CAD-Platz, Fräsmaschine, Ausarbeitungsplatz, Sinterofen, Mal-/Glasurplatz mit Keramikofen, Kontroll-/Versandtisch, Auftragstafel an der Wand
+- [x] Interaktionssystem: RayCast, `Interactable`-Komponente, HUD-Hinweis „[E] …“
+- [x] Werkstück tragen/ablegen (ein Werkstück gleichzeitig)
 
 ### Daten
-- [ ] Custom Resources: `OrderTypeData`, `StationData`, `MaterialData`, `PracticeData`
-- [ ] `zirkonkrone.tres` mit den 7 Ablaufschritten aus `CLAUDE.md`
-- [ ] 2–3 Zirkonrohlinge (verschiedene Farben/Höhen) als `MaterialData`
-- [ ] 3 fiktive Zahnarztpraxen mit Namen und je 2 Humor-Sprüchen
+- [x] Custom Resources: `OrderTypeData`, `StationData`, `MaterialData`, `PracticeData`
+- [x] `zirkonkrone.tres` mit den 7 Ablaufschritten aus `CLAUDE.md`
+- [x] 2–3 Zirkonrohlinge (verschiedene Farben/Höhen) als `MaterialData`
+- [x] 3 fiktive Zahnarztpraxen mit Namen und je 2 Humor-Sprüchen
 
 ### Stationen (nur „benutzen“)
-- [ ] `Station`-Basisklasse: Eingangszustand prüfen, Bearbeitungszeit in Spielzeit, Ausgangszustand, 3D-Fortschrittsanzeige, Infotext „So ist das in echt“ per Taste einblendbar
-- [ ] Auftragseingang: Auftrag annehmen → Werkstück `SCAN` erscheint
-- [ ] CAD: kurze Bearbeitung → `DESIGN`
-- [ ] Fräsmaschine: Rohling auswählen (einfaches Menü), Fräsen läuft selbstständig → `MILLED`; falsche Rohlingsfarbe senkt die Qualität
-- [ ] Ausarbeitung → `FINISHED_GREEN`
-- [ ] Sinterofen: lange Laufzeit, mehrere Plätze → `SINTERED`
-- [ ] Malen/Glasieren + Glanzbrand → `GLAZED`
-- [ ] Kontrolle & Versand → `SHIPPED`, Geld + Ruf werden gutgeschrieben
+- [x] `Station`-Basisklasse: Eingangszustand prüfen, Bearbeitungszeit in Spielzeit, Ausgangszustand, 3D-Fortschrittsanzeige, Infotext „So ist das in echt“ per Taste einblendbar
+- [x] Auftragseingang: Auftrag annehmen → Werkstück `SCAN` erscheint
+- [x] CAD: kurze Bearbeitung → `DESIGN`
+- [x] Fräsmaschine: Rohling auswählen (einfaches Menü), Fräsen läuft selbstständig → `MILLED`; falsche Rohlingsfarbe senkt die Qualität
+- [x] Ausarbeitung → `FINISHED_GREEN`
+- [x] Sinterofen: lange Laufzeit, mehrere Plätze → `SINTERED`
+- [x] Malen/Glasieren + Glanzbrand → `GLAZED`
+- [x] Kontrolle & Versand → `SHIPPED`, Geld + Ruf werden gutgeschrieben
 
 ### Tag & Abschluss
-- [ ] `TimeManager`: Tag 07:00–16:00, Uhr im HUD, Zeitfaktor einstellbar
-- [ ] Morgens 1–2 Aufträge mit Deadline auf der Auftragstafel
-- [ ] Tagesende: Statistik-Bildschirm (erledigte Aufträge, Umsatz, Materialkosten, Ruf-Änderung) → „Nächster Tag“
-- [ ] Alle Texte über `tr()` und `localization/de.csv`
+- [x] `TimeManager`: Tag 07:00–16:00, Uhr im HUD, Zeitfaktor einstellbar
+- [x] Morgens 1–2 Aufträge mit Deadline auf der Auftragstafel
+- [x] Tagesende: Statistik-Bildschirm (erledigte Aufträge, Umsatz, Materialkosten, Ruf-Änderung) → „Nächster Tag“
+- [x] Alle Texte über `tr()` und `localization/de.csv`
 
 ### Tests
-- [ ] Unit-Tests für Zustandsübergänge des Werkstücks, Preis-/Qualitätsberechnung, Tageszeit
+- [x] Unit-Tests für Zustandsübergänge des Werkstücks, Preis-/Qualitätsberechnung, Tageszeit
 
 **Fertig, wenn:** Ich durchs Labor laufe, eine Zirkonkrone vom Scan bis zum Versand bringe, abends die Statistik sehe – lokal und im Browser.
 

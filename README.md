@@ -16,8 +16,9 @@ Humorvoll, aber fachlich korrekt – und nebenbei erfährst du, was in einem ech
 | Maus | Umsehen |
 | `E` / linke Maustaste | Benutzen |
 | `Q` | Werkstück ablegen |
+| `I` | Infotext „So ist das in echt“ zur Station |
 | `Tab` | Auftragstafel |
-| `Esc` / `P` | Pause |
+| `Esc` / `P` | Pause (dort auch der Zeitfaktor) |
 
 ## Entwicklung
 

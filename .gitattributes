@@ -1,0 +1,18 @@
+# Zeilenenden normalisieren (Godot schreibt LF)
+* text=auto eol=lf
+
+# Binärdateien
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.glb binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.res binary
+*.scn binary

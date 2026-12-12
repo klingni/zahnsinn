@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Platzhalter-Icon: stilisierter Backenzahn -->
+  <rect width="128" height="128" rx="24" fill="#2b6f8a"/>
+  <path d="M30 34c0-10 10-16 20-13 6 2 10 4 14 4s8-2 14-4c10-3 20 3 20 13 0 14-4 22-6 34-2 13-4 30-12 30-7 0-7-18-16-18s-9 18-16 18c-8 0-10-17-12-30-2-12-6-20-6-34z" fill="#f7f4ea" stroke="#1d4b5e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44 38c4 3 9 4 14 3" fill="none" stroke="#c9c3ae" stroke-width="4" stroke-linecap="round"/>
+</svg>

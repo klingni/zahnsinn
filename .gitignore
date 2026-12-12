@@ -1,0 +1,17 @@
+# Godot-4-spezifisch
+.godot/
+/android/
+
+# Aus CSV erzeugte Übersetzungen (werden beim Import neu erstellt)
+*.translation
+
+# Export-Ausgaben
+/build/
+/export/
+
+# Betriebssystem / Editoren
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/

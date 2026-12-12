@@ -6,13 +6,19 @@ extends StaticBody3D
 ## (Handarbeit nur mit Bediener in der `OperatorZone`, Maschinenzeit
 ## selbstständig) und zeigt den Fortschritt über einer 3D-Anzeige an.
 ##
+## Bediener sind der Spieler (in der `OperatorZone`) oder Mitarbeiter, die
+## sich mit `begin_staff_work` anmelden. Für die Mitarbeiter-Planung stellt
+## jede Station ein `WorkSite` bereit.
+##
 ## Erweiterungspunkte für spezielle Stationen (später auch Minispiele):
 ## `_begin_insert`, `_interact_empty_handed`, `_get_empty_hand_prompt`,
-## `_on_job_finished`.
+## `_on_job_finished`, `insert_by_staff`, `_get_site_kind`.
 
 const WORKPIECE_VISUAL_SCENE: PackedScene = preload("res://scenes/items/workpiece_visual.tscn")
 const GROUP: StringName = &"stations"
 const MINUTES_PER_HOUR: float = 60.0
+## Arbeitstempo des Spielers.
+const PLAYER_WORK_SPEED: float = 1.0
 
 ## Grundwerte der Station. Zur Laufzeit gelten die Werte in `processor.data`
 ## (mit angewendeten Ausbauten).
@@ -23,7 +29,10 @@ const MINUTES_PER_HOUR: float = 60.0
 @export var slot_spacing: float = 0.28
 
 var processor: StationProcessor
-var _operator_present: bool = false
+var work_site: WorkSite
+var _player_present: bool = false
+## Angemeldete Mitarbeiter: ID → [Arbeitstempo, Qualitätsabzug pro Handwerksschritt].
+var _staff_workers: Dictionary[int, Vector2] = {}
 var _slot_visuals: Array[WorkpieceVisual] = []
 var _base_collision_layer: int = 0
 
@@ -31,6 +40,7 @@ var _base_collision_layer: int = 0
 @onready var _display: ProgressDisplay3D = $Display
 @onready var _slot_anchor: Node3D = $SlotAnchor
 @onready var _operator_zone: Area3D = $OperatorZone
+@onready var _operator_spot: Node3D = $OperatorZone/Shape
 
 
 func _ready() -> void:
@@ -39,6 +49,9 @@ func _ready() -> void:
 	_base_collision_layer = collision_layer
 	processor = StationProcessor.new(data)
 	processor.job_finished.connect(_on_job_finished)
+	processor.manual_phase_completed.connect(_on_manual_phase_completed)
+	work_site = WorkSite.new(processor, _get_site_kind())
+	work_site.host = self
 	_interactable.display_name = data.display_name
 	_interactable.info_text = data.info_text
 	_interactable.prompt_provider = get_prompt
@@ -61,6 +74,8 @@ func _apply_upgrades() -> void:
 	visible = available
 	collision_layer = _base_collision_layer if available else 0
 	_operator_zone.monitoring = available
+	work_site.available = available
+	work_site.position = get_operator_position()
 	var effective: StationData = UpgradeRules.apply_to_station(data, GameState.get_owned_upgrades())
 	var capacity_changed: bool = effective.capacity != processor.data.capacity
 	processor.set_data(effective)
@@ -104,6 +119,70 @@ func insert_workpiece(workpiece: Workpiece) -> bool:
 	return true
 
 
+## Standpunkt des Bedieners vor der Station (auf dem Boden).
+func get_operator_position() -> Vector3:
+	var spot: Vector3 = _operator_spot.global_position
+	return Vector3(spot.x, 0.0, spot.z)
+
+
+# --- Mitarbeiter ---
+
+## Art der Station für die Mitarbeiter-Planung.
+func _get_site_kind() -> WorkSite.Kind:
+	return WorkSite.Kind.PROCESS
+
+
+## Ein Mitarbeiter legt ein Werkstück ein. Gibt false zurück, wenn es nicht geht.
+func insert_by_staff(workpiece: Workpiece) -> bool:
+	return insert_workpiece(workpiece)
+
+
+## Ein Mitarbeiter entnimmt ein bestimmtes fertiges Werkstück (oder null).
+func take_job_for_staff(job: StationJob) -> Workpiece:
+	var workpiece: Workpiece = processor.take_job(job)
+	if workpiece != null:
+		job.reserved_by = 0
+		_refresh()
+	return workpiece
+
+
+## Mitarbeiter beginnt an dieser Station zu arbeiten.
+func begin_staff_work(worker_id: int, work_speed: float, quality_penalty: int) -> void:
+	_staff_workers[worker_id] = Vector2(work_speed, quality_penalty)
+	_refresh_display()
+
+
+func end_staff_work(worker_id: int) -> void:
+	_staff_workers.erase(worker_id)
+	_refresh_display()
+
+
+## Tempo, mit dem gerade Handarbeit geleistet wird (0 = niemand da).
+func get_operator_speed() -> float:
+	var speed: float = PLAYER_WORK_SPEED if _player_present else 0.0
+	for worker: Vector2 in _staff_workers.values():
+		speed = maxf(speed, worker.x)
+	return speed
+
+
+func has_operator() -> bool:
+	return get_operator_speed() > 0.0
+
+
+## Handwerkliche Schritte von Mitarbeitern kosten je nach Qualifikation Qualität.
+## Arbeitet der Spieler mit, zählt seine Arbeit.
+func _on_manual_phase_completed(job: StationJob) -> void:
+	if not processor.data.is_craft_step or _player_present or _staff_workers.is_empty():
+		return
+	var penalty: int = 0
+	var best_speed: float = 0.0
+	for worker: Vector2 in _staff_workers.values():
+		if worker.x > best_speed:
+			best_speed = worker.x
+			penalty = int(worker.y)
+	job.workpiece.reduce_quality(penalty)
+
+
 ## Wird aufgerufen, wenn der Spieler ein passendes Werkstück einlegen möchte.
 ## Standard: sofort einlegen. Spezielle Stationen können z. B. erst ein Menü zeigen.
 func _begin_insert(player: Player) -> void:
@@ -137,7 +216,7 @@ func _get_first_finished_job() -> StationJob:
 func _on_time_advanced(minutes: float) -> void:
 	if processor.jobs.is_empty():
 		return
-	var machine_minutes: float = processor.advance(minutes, 1.0 if _operator_present else 0.0)
+	var machine_minutes: float = processor.advance(minutes, get_operator_speed())
 	if machine_minutes > 0.0 and processor.data.power_cost_per_hour > 0.0:
 		EventBus.power_consumed.emit(machine_minutes / MINUTES_PER_HOUR * processor.data.power_cost_per_hour)
 	_refresh_display()
@@ -145,12 +224,12 @@ func _on_time_advanced(minutes: float) -> void:
 
 func _on_operator_zone_body_entered(body: Node3D) -> void:
 	if body is Player:
-		_operator_present = true
+		_player_present = true
 
 
 func _on_operator_zone_body_exited(body: Node3D) -> void:
 	if body is Player:
-		_operator_present = false
+		_player_present = false
 
 
 ## Plätze (Werkstück-Modelle und Fortschrittsbalken) passend zur Kapazität anlegen.
@@ -189,7 +268,7 @@ func _refresh_display() -> void:
 		var order_id: int = job.workpiece.order_id
 		if job.finished:
 			_display.set_slot(i, ProgressDisplay3D.SlotState.DONE, 1.0, tr("SLOT_DONE") % order_id)
-		elif job.is_in_manual_phase() and not _operator_present:
+		elif job.is_in_manual_phase() and not has_operator():
 			_display.set_slot(
 				i, ProgressDisplay3D.SlotState.WAITING_FOR_OPERATOR, job.get_progress(),
 				tr("SLOT_WAITING") % order_id

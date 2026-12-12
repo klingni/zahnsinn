@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(640, 0)
+custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 
 [node name="Margin" type="MarginContainer" parent="Center/Panel"]
@@ -55,9 +55,34 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
 horizontal_alignment = 1
 
-[node name="UpgradeList" type="VBoxContainer" parent="Center/Panel/Margin/Content"]
+[node name="Tabs" type="TabContainer" parent="Center/Panel/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="SHOP_TAB_EQUIPMENT" type="ScrollContainer" parent="Center/Panel/Margin/Content/Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="UpgradeList" type="VBoxContainer" parent="Center/Panel/Margin/Content/Tabs/SHOP_TAB_EQUIPMENT"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="SHOP_TAB_STAFF" type="ScrollContainer" parent="Center/Panel/Margin/Content/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="StaffList" type="VBoxContainer" parent="Center/Panel/Margin/Content/Tabs/SHOP_TAB_STAFF"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 14
 
 [node name="NextDayButton" type="Button" parent="Center/Panel/Margin/Content"]

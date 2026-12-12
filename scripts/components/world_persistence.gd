@@ -1,7 +1,7 @@
 class_name WorldPersistence
 extends RefCounted
 ## Sammelt den speicherbaren Zustand der Spielwelt (Werkstücke in Stationen,
-## in der Hand und abgelegt) und stellt ihn wieder her.
+## in der Hand, abgelegt und bei Mitarbeitern) und stellt ihn wieder her.
 
 const KEY_STATIONS: String = "stations"
 const KEY_HELD: String = "held"
@@ -9,6 +9,7 @@ const KEY_DROPPED: String = "dropped"
 const KEY_WORKPIECE: String = "workpiece"
 const KEY_POSITION: String = "position"
 const KEY_ROTATION: String = "rotation_y"
+const KEY_STAFF: String = "staff"
 
 
 static func collect(tree: SceneTree, player: Player) -> Dictionary:
@@ -29,7 +30,11 @@ static func collect(tree: SceneTree, player: Player) -> Dictionary:
 	var held: Variant = null
 	if player.is_holding():
 		held = SaveCodec.workpiece_to_dict(player.held)
-	return {KEY_STATIONS: stations, KEY_HELD: held, KEY_DROPPED: dropped}
+	var staff: Array[Dictionary] = []
+	var coordinator: StaffCoordinator = tree.get_first_node_in_group(StaffCoordinator.GROUP) as StaffCoordinator
+	if coordinator != null:
+		staff = coordinator.get_save_data()
+	return {KEY_STATIONS: stations, KEY_HELD: held, KEY_DROPPED: dropped, KEY_STAFF: staff}
 
 
 static func apply(tree: SceneTree, player: Player, world: Dictionary, content: ContentData) -> void:
@@ -57,3 +62,6 @@ static func apply(tree: SceneTree, player: Player, world: Dictionary, content: C
 				SaveCodec.array_to_vector3(item_data.get(KEY_POSITION, []) as Array),
 				float(item_data.get(KEY_ROTATION, 0.0))
 			)
+	var coordinator: StaffCoordinator = tree.get_first_node_in_group(StaffCoordinator.GROUP) as StaffCoordinator
+	if coordinator != null:
+		coordinator.load_save_data(world.get(KEY_STAFF, []) as Array, content)

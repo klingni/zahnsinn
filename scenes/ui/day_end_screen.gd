@@ -11,6 +11,7 @@ signal continue_requested
 @onready var _revenue: Label = %RevenueValue
 @onready var _material: Label = %MaterialValue
 @onready var _rent: Label = %RentValue
+@onready var _salaries: Label = %SalariesValue
 @onready var _electricity: Label = %ElectricityValue
 @onready var _profit: Label = %ProfitValue
 @onready var _reputation: Label = %ReputationValue
@@ -30,6 +31,7 @@ func open(stats: DayStats) -> void:
 	_revenue.text = tr("VALUE_MONEY") % stats.revenue
 	_material.text = tr("VALUE_MONEY") % -stats.material_costs
 	_rent.text = tr("VALUE_MONEY") % -stats.rent
+	_salaries.text = tr("VALUE_MONEY") % -stats.salaries
 	_electricity.text = tr("VALUE_MONEY") % -stats.get_electricity_costs()
 	_profit.text = tr("VALUE_MONEY") % stats.get_profit()
 	_reputation.text = tr("VALUE_SIGNED") % stats.get_reputation_delta()

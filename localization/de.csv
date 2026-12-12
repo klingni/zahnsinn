@@ -175,7 +175,7 @@ UPGRADE_ANNEX_GLAZING_NAME,Zweiter Malplatz mit Keramikofen
 UPGRADE_ANNEX_GLAZING_DESC,"Malplatz samt eigenem Glanzbrandofen im Nebenraum."
 SHOP_TAB_EQUIPMENT,Ausstattung
 SHOP_TAB_STAFF,Personal
-SHOP_REQUIRES,Erst mit: %s
+SHOP_REQUIRES,Voraussetzung: %s
 SHOP_HIRE,Einstellen (%d €/Tag)
 SHOP_FIRE,Kündigen
 SHOP_STAFF_FULL,Labor voll (max. %d)
@@ -187,3 +187,5 @@ MSG_STAFF_HIRED,%s fängt morgen bei dir an!
 MSG_STAFF_FIRED,%s räumt den Spind.
 DAYEND_SALARIES,Gehälter
 STAFF_LABEL,%s (%s)
+LAB_ANNEX_SIGN,"Hier entsteht Ihr Nebenraum. Bitte wenden Sie sich an Ihren Kontostand."
+SHOP_LOCKED,Gesperrt

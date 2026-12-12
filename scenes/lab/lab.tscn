@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/stations/intake_station.tscn" id="1_intake_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/cad_station.tscn" id="2_cad_station"]
@@ -9,6 +9,12 @@
 [ext_resource type="PackedScene" path="res://scenes/stations/shipping_station.tscn" id="7_shipping_station"]
 [ext_resource type="PackedScene" path="res://scenes/lab/order_board.tscn" id="20_board"]
 [ext_resource type="Resource" path="res://data/upgrades/second_mill.tres" id="21_second_mill"]
+[ext_resource type="Script" path="res://scenes/lab/lab_navigation.gd" id="22_navigation"]
+[ext_resource type="Script" path="res://scripts/components/upgrade_gate.gd" id="23_gate"]
+[ext_resource type="Resource" path="res://data/upgrades/annex.tres" id="24_annex"]
+[ext_resource type="Resource" path="res://data/upgrades/annex_cad.tres" id="25_annex_cad"]
+[ext_resource type="Resource" path="res://data/upgrades/annex_finishing.tres" id="26_annex_finishing"]
+[ext_resource type="Resource" path="res://data/upgrades/annex_glazing.tres" id="27_annex_glazing"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.42, 0.47, 0.52, 1)
@@ -37,6 +43,69 @@ size = Vector3(0.2, 3, 10)
 [sub_resource type="BoxShape3D" id="shape_wall_short"]
 size = Vector3(0.2, 3, 10)
 
+[sub_resource type="BoxMesh" id="mesh_wall_south_west"]
+material = SubResource("mat_wall")
+size = Vector3(10.1, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_wall_south_west"]
+size = Vector3(10.1, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_wall_south_east"]
+material = SubResource("mat_wall")
+size = Vector3(2.7, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_wall_south_east"]
+size = Vector3(2.7, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_lintel"]
+material = SubResource("mat_wall")
+size = Vector3(1.6, 0.7, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_lintel"]
+size = Vector3(1.6, 0.7, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="mat_blocker"]
+albedo_color = Color(0.8, 0.78, 0.72, 1)
+
+[sub_resource type="BoxMesh" id="mesh_blocker"]
+material = SubResource("mat_blocker")
+size = Vector3(1.6, 2.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_blocker"]
+size = Vector3(1.6, 2.3, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_annex_floor"]
+material = SubResource("mat_floor")
+size = Vector3(6.8, 0.2, 5.8)
+
+[sub_resource type="BoxShape3D" id="shape_annex_floor"]
+size = Vector3(6.8, 0.2, 5.8)
+
+[sub_resource type="BoxMesh" id="mesh_annex_side"]
+material = SubResource("mat_wall")
+size = Vector3(0.2, 3, 5.6)
+
+[sub_resource type="BoxShape3D" id="shape_annex_side"]
+size = Vector3(0.2, 3, 5.6)
+
+[sub_resource type="BoxMesh" id="mesh_annex_back"]
+material = SubResource("mat_wall")
+size = Vector3(6.8, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_annex_back"]
+size = Vector3(6.8, 3, 0.2)
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation_source"
+cell_size = 0.1
+cell_height = 0.1
+agent_height = 1.7
+agent_radius = 0.3
+agent_max_climb = 0.2
+
 [sub_resource type="StandardMaterial3D" id="mat_door"]
 albedo_color = Color(0.55, 0.38, 0.25, 1)
 
@@ -61,7 +130,7 @@ transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.6
 light_energy = 0.8
 shadow_enabled = true
 
-[node name="Floor" type="StaticBody3D" parent="."]
+[node name="Floor" type="StaticBody3D" parent="." groups=["navigation_source"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Floor"]
@@ -70,7 +139,7 @@ mesh = SubResource("mesh_floor")
 [node name="Collision" type="CollisionShape3D" parent="Floor"]
 shape = SubResource("shape_floor")
 
-[node name="WallNorth" type="StaticBody3D" parent="."]
+[node name="WallNorth" type="StaticBody3D" parent="." groups=["navigation_source"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
 
 [node name="Mesh" type="MeshInstance3D" parent="WallNorth"]
@@ -79,16 +148,99 @@ mesh = SubResource("mesh_wall_long")
 [node name="Collision" type="CollisionShape3D" parent="WallNorth"]
 shape = SubResource("shape_wall_long")
 
-[node name="WallSouth" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5.1)
+[node name="WallSouthWest" type="StaticBody3D" parent="." groups=["navigation_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.5, 5.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="WallSouth"]
-mesh = SubResource("mesh_wall_long")
+[node name="Mesh" type="MeshInstance3D" parent="WallSouthWest"]
+mesh = SubResource("mesh_wall_south_west")
 
-[node name="Collision" type="CollisionShape3D" parent="WallSouth"]
-shape = SubResource("shape_wall_long")
+[node name="Collision" type="CollisionShape3D" parent="WallSouthWest"]
+shape = SubResource("shape_wall_south_west")
 
-[node name="WallEast" type="StaticBody3D" parent="."]
+[node name="WallSouthEast" type="StaticBody3D" parent="." groups=["navigation_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 1.5, 5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallSouthEast"]
+mesh = SubResource("mesh_wall_south_east")
+
+[node name="Collision" type="CollisionShape3D" parent="WallSouthEast"]
+shape = SubResource("shape_wall_south_east")
+
+[node name="Lintel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 2.65, 5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lintel"]
+mesh = SubResource("mesh_lintel")
+
+[node name="Collision" type="CollisionShape3D" parent="Lintel"]
+shape = SubResource("shape_lintel")
+
+[node name="AnnexBlocker" type="Node3D" parent="." groups=["navigation_source"]]
+script = ExtResource("23_gate")
+required_upgrade = ExtResource("24_annex")
+hide_when_owned = true
+
+[node name="Wall" type="StaticBody3D" parent="AnnexBlocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7, 1.15, 5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="AnnexBlocker/Wall"]
+mesh = SubResource("mesh_blocker")
+
+[node name="Collision" type="CollisionShape3D" parent="AnnexBlocker/Wall"]
+shape = SubResource("shape_blocker")
+
+[node name="Sign" type="Label3D" parent="AnnexBlocker"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.7, 1.5, 4.98)
+pixel_size = 0.003
+font_size = 36
+outline_size = 8
+modulate = Color(0.3, 0.3, 0.35, 1)
+outline_modulate = Color(1, 1, 1, 0)
+width = 420.0
+autowrap_mode = 3
+text = "LAB_ANNEX_SIGN"
+
+[node name="Annex" type="Node3D" parent="." groups=["navigation_source"]]
+script = ExtResource("23_gate")
+required_upgrade = ExtResource("24_annex")
+
+[node name="Floor" type="StaticBody3D" parent="Annex"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, -0.1, 7.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Annex/Floor"]
+mesh = SubResource("mesh_annex_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Annex/Floor"]
+shape = SubResource("shape_annex_floor")
+
+[node name="WallWest" type="StaticBody3D" parent="Annex"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 7.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Annex/WallWest"]
+mesh = SubResource("mesh_annex_side")
+
+[node name="Collision" type="CollisionShape3D" parent="Annex/WallWest"]
+shape = SubResource("shape_annex_side")
+
+[node name="WallEast" type="StaticBody3D" parent="Annex"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.5, 7.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Annex/WallEast"]
+mesh = SubResource("mesh_annex_side")
+
+[node name="Collision" type="CollisionShape3D" parent="Annex/WallEast"]
+shape = SubResource("shape_annex_side")
+
+[node name="WallSouth" type="StaticBody3D" parent="Annex"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.5, 10.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Annex/WallSouth"]
+mesh = SubResource("mesh_annex_back")
+
+[node name="Collision" type="CollisionShape3D" parent="Annex/WallSouth"]
+shape = SubResource("shape_annex_back")
+
+[node name="WallEast" type="StaticBody3D" parent="." groups=["navigation_source"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 1.5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="WallEast"]
@@ -97,7 +249,7 @@ mesh = SubResource("mesh_wall_short")
 [node name="Collision" type="CollisionShape3D" parent="WallEast"]
 shape = SubResource("shape_wall_short")
 
-[node name="WallWest" type="StaticBody3D" parent="."]
+[node name="WallWest" type="StaticBody3D" parent="." groups=["navigation_source"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 1.5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="WallWest"]
@@ -110,7 +262,7 @@ shape = SubResource("shape_wall_short")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 4.98)
 mesh = SubResource("mesh_door")
 
-[node name="Stations" type="Node3D" parent="."]
+[node name="Stations" type="Node3D" parent="." groups=["navigation_source"]]
 
 [node name="IntakeStation" parent="Stations" instance=ExtResource("1_intake_station")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.5, 0, 3)
@@ -137,8 +289,27 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, -1.5)
 [node name="ShippingStation" parent="Stations" instance=ExtResource("7_shipping_station")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, 2)
 
+[node name="CadStation2" parent="Stations" instance=ExtResource("2_cad_station")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.1, 0, 6.9)
+required_upgrade = ExtResource("25_annex_cad")
+
+[node name="FinishingStation2" parent="Stations" instance=ExtResource("4_finishing_station")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.1, 0, 9.3)
+required_upgrade = ExtResource("26_annex_finishing")
+
+[node name="GlazingStation2" parent="Stations" instance=ExtResource("6_glazing_station")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, 8.1)
+required_upgrade = ExtResource("27_annex_glazing")
+
 [node name="OrderBoard" parent="." instance=ExtResource("20_board")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.65, -4.97)
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="StaffSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 4.1)
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("navmesh")
+script = ExtResource("22_navigation")

@@ -19,6 +19,8 @@ var available: bool = true
 var position: Vector3 = Vector3.ZERO
 ## ID des Mitarbeiters, der hier gerade arbeitet oder gleich arbeiten wird (0 = frei).
 var reserved_by: int = 0
+## Zugehörige Station in der Szene (null in Tests).
+var host: Object = null
 
 
 func _init(p_processor: StationProcessor, p_kind: Kind = Kind.PROCESS) -> void:

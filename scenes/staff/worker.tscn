@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/staff/worker.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/items/workpiece_visual.tscn" id="2_visual"]
+
+[sub_resource type="CapsuleMesh" id="mesh_body"]
+radius = 0.25
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="mat_skin"]
+albedo_color = Color(0.96, 0.8, 0.66, 1)
+
+[sub_resource type="SphereMesh" id="mesh_head"]
+material = SubResource("mat_skin")
+radius = 0.17
+height = 0.34
+
+[sub_resource type="StandardMaterial3D" id="mat_mask"]
+albedo_color = Color(0.85, 0.93, 0.97, 1)
+
+[sub_resource type="BoxMesh" id="mesh_mask"]
+material = SubResource("mat_mask")
+size = Vector3(0.2, 0.1, 0.06)
+
+[node name="Worker" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("mesh_head")
+
+[node name="Mask" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.15)
+mesh = SubResource("mesh_mask")
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+billboard = 1
+pixel_size = 0.004
+font_size = 40
+outline_size = 10
+auto_translate_mode = 2
+
+[node name="CarryAnchor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.35)
+
+[node name="WorkpieceVisual" parent="CarryAnchor" instance=ExtResource("2_visual")]
+visible = false

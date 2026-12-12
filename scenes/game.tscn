@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/game.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/lab/lab.tscn" id="2_lab"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/day_end_screen.tscn" id="8_dayend"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_screen.tscn" id="10_shop"]
+[ext_resource type="Script" path="res://scenes/staff/staff_coordinator.gd" id="11_staff"]
 
 [node name="Game" type="Node"]
 process_mode = 3
@@ -20,6 +21,12 @@ process_mode = 1
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 process_mode = 1
+
+[node name="Staff" type="Node3D" parent="." node_paths=PackedStringArray("spawn_point", "player")]
+process_mode = 1
+script = ExtResource("11_staff")
+spawn_point = NodePath("../Lab/StaffSpawn")
+player = NodePath("../Player")
 
 [node name="Hud" parent="." instance=ExtResource("4_hud")]
 process_mode = 1

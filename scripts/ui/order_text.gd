@@ -3,7 +3,11 @@ extends RefCounted
 ## Formatiert Aufträge für Auftragstafel und Auftragsliste.
 
 
-static func format_line(order: Order, current_day: int, current_absolute_minute: int) -> String:
+## `line_key`: Übersetzungsschlüssel des Formats (einzeilig für die Liste,
+## zweizeilig für die Tafel an der Wand).
+static func format_line(
+	order: Order, current_day: int, current_absolute_minute: int, line_key: String = "ORDER_LINE"
+) -> String:
 	var status: String
 	if order.status == Order.Status.WAITING:
 		status = TranslationServer.translate("STATUS_WAITING_FOR_INTAKE")
@@ -11,7 +15,7 @@ static func format_line(order: Order, current_day: int, current_absolute_minute:
 		status = TranslationServer.translate(Workpiece.get_state_key(order.workpiece_state))
 	if order.is_late_at(current_absolute_minute):
 		status += " – " + TranslationServer.translate("ORDER_LATE")
-	return TranslationServer.translate("ORDER_LINE") % [
+	return TranslationServer.translate(line_key) % [
 		order.id,
 		TranslationServer.translate(order.practice.display_name),
 		order.tooth,
@@ -31,11 +35,13 @@ static func format_deadline(deadline: int, current_day: int) -> String:
 
 
 ## Alle offenen Aufträge als mehrzeiliger Text.
-static func format_open_orders() -> String:
+static func format_open_orders(line_key: String = "ORDER_LINE") -> String:
 	var orders: Array[Order] = OrderManager.get_open_orders()
 	if orders.is_empty():
 		return TranslationServer.translate("ORDERS_EMPTY")
 	var lines: PackedStringArray = PackedStringArray()
 	for order: Order in orders:
-		lines.append(format_line(order, TimeManager.get_day(), TimeManager.get_absolute_minute()))
+		lines.append(
+			format_line(order, TimeManager.get_day(), TimeManager.get_absolute_minute(), line_key)
+		)
 	return "\n".join(lines)

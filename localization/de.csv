@@ -100,3 +100,4 @@ INFO_TITLE,So ist das in echt: %s
 INFO_CLOSE,[I] Schließen
 STATUS_WAITING_FOR_INTAKE,Wartet auf Annahme
 ITEM_TITLE,Arbeitskiste #%d – %s
+ORDER_BOARD_LINE,#%d  %s\n      Zahn %d · Farbe %s · bis %s · %s

@@ -30,4 +30,4 @@ func _on_time_advanced(minutes: float) -> void:
 
 func _refresh() -> void:
 	_minutes_since_refresh = 0.0
-	_label.text = tr("ORDERS_TITLE") + "\n\n" + OrderText.format_open_orders()
+	_label.text = tr("ORDERS_TITLE") + "\n\n" + OrderText.format_open_orders("ORDER_BOARD_LINE")

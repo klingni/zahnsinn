@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/stations/intake_station.tscn" id="1_intake_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/cad_station.tscn" id="2_cad_station"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/stations/glazing_station.tscn" id="6_glazing_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/shipping_station.tscn" id="7_shipping_station"]
 [ext_resource type="PackedScene" path="res://scenes/lab/order_board.tscn" id="20_board"]
+[ext_resource type="Resource" path="res://data/upgrades/second_mill.tres" id="21_second_mill"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.42, 0.47, 0.52, 1)
@@ -119,6 +120,10 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.5, 0, 0)
 
 [node name="MillingStation" parent="Stations" instance=ExtResource("3_milling_station")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -4.5)
+
+[node name="MillingStation2" parent="Stations" instance=ExtResource("3_milling_station")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.45, 0, -2.6)
+required_upgrade = ExtResource("21_second_mill")
 
 [node name="FinishingStation" parent="Stations" instance=ExtResource("4_finishing_station")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -4.55)

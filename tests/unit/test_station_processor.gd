@@ -89,3 +89,35 @@ func test_take_finished_frees_slot() -> void:
 	p.take_finished()
 	assert_true(p.has_free_slot())
 	assert_null(p.take_finished())
+
+
+func test_machine_minutes_reported_once_per_batch() -> void:
+	var p: StationProcessor = StationProcessor.new(SINTERING)
+	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 1))
+	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 2))
+	assert_almost_eq(p.advance(10.0, false), 10.0, 0.001, "Ofen läuft einmal, nicht pro Krone")
+
+
+func test_no_machine_minutes_during_manual_work() -> void:
+	var p: StationProcessor = StationProcessor.new(CAD)
+	p.insert(_make_workpiece(Workpiece.State.SCAN))
+	assert_eq(p.advance(5.0, true), 0.0)
+
+
+func test_faster_data_finishes_running_job() -> void:
+	var p: StationProcessor = StationProcessor.new(SINTERING)
+	var job: StationJob = p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
+	p.advance(100.0, false)
+	var faster: StationData = SINTERING.duplicate() as StationData
+	faster.machine_minutes = 90.0
+	p.set_data(faster)
+	assert_true(job.finished, "Nach dem Speed-Upgrade ist die Krone schon fertig")
+	assert_eq(job.workpiece.state, Workpiece.State.SINTERED)
+
+
+func test_restore_job_keeps_progress() -> void:
+	var p: StationProcessor = StationProcessor.new(MILLING)
+	var job: StationJob = p.restore_job(_make_workpiece(Workpiece.State.DESIGN), 5.0, 10.0, false)
+	assert_false(job.is_in_manual_phase())
+	p.advance(MILLING.machine_minutes - 10.0, false)
+	assert_true(p.has_finished_job())

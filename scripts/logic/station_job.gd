@@ -15,6 +15,14 @@ func _init(p_workpiece: Workpiece, p_data: StationData) -> void:
 	_data = p_data
 
 
+## Stationswerte austauschen (z. B. nach einem Ausbau). Der bisherige
+## Fortschritt in Minuten bleibt erhalten.
+func set_data(p_data: StationData) -> void:
+	_data = p_data
+	if not finished and manual_minutes_done >= _data.manual_minutes and machine_minutes_done >= _data.machine_minutes:
+		finished = true
+
+
 func is_in_manual_phase() -> bool:
 	return not finished and manual_minutes_done < _data.manual_minutes
 

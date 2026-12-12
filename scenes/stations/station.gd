@@ -11,14 +11,21 @@ extends StaticBody3D
 ## `_on_job_finished`.
 
 const WORKPIECE_VISUAL_SCENE: PackedScene = preload("res://scenes/items/workpiece_visual.tscn")
+const GROUP: StringName = &"stations"
+const MINUTES_PER_HOUR: float = 60.0
 
+## Grundwerte der Station. Zur Laufzeit gelten die Werte in `processor.data`
+## (mit angewendeten Ausbauten).
 @export var data: StationData
+## Station erscheint erst, wenn dieser Ausbau gekauft wurde (leer = immer da).
+@export var required_upgrade: UpgradeData
 ## Abstand der Werkstück-Plätze entlang der lokalen X-Achse des `SlotAnchor`.
 @export var slot_spacing: float = 0.28
 
 var processor: StationProcessor
 var _operator_present: bool = false
 var _slot_visuals: Array[WorkpieceVisual] = []
+var _base_collision_layer: int = 0
 
 @onready var _interactable: Interactable = $Interactable
 @onready var _display: ProgressDisplay3D = $Display
@@ -28,6 +35,8 @@ var _slot_visuals: Array[WorkpieceVisual] = []
 
 func _ready() -> void:
 	assert(data != null, "Station %s hat keine StationData" % name)
+	add_to_group(GROUP)
+	_base_collision_layer = collision_layer
 	processor = StationProcessor.new(data)
 	processor.job_finished.connect(_on_job_finished)
 	_interactable.display_name = data.display_name
@@ -37,8 +46,26 @@ func _ready() -> void:
 	_operator_zone.body_entered.connect(_on_operator_zone_body_entered)
 	_operator_zone.body_exited.connect(_on_operator_zone_body_exited)
 	EventBus.time_advanced.connect(_on_time_advanced)
-	_display.setup(tr(data.display_name), data.capacity)
-	_create_slot_visuals()
+	EventBus.upgrades_changed.connect(_apply_upgrades)
+	_rebuild_slots()
+	_apply_upgrades()
+
+
+func is_available() -> bool:
+	return required_upgrade == null or GameState.has_upgrade(required_upgrade.id)
+
+
+## Werte der gekauften Ausbauten übernehmen und die Station ein-/ausblenden.
+func _apply_upgrades() -> void:
+	var available: bool = is_available()
+	visible = available
+	collision_layer = _base_collision_layer if available else 0
+	_operator_zone.monitoring = available
+	var effective: StationData = UpgradeRules.apply_to_station(data, GameState.get_owned_upgrades())
+	var capacity_changed: bool = effective.capacity != processor.data.capacity
+	processor.set_data(effective)
+	if capacity_changed:
+		_rebuild_slots()
 	_refresh()
 
 
@@ -110,7 +137,9 @@ func _get_first_finished_job() -> StationJob:
 func _on_time_advanced(minutes: float) -> void:
 	if processor.jobs.is_empty():
 		return
-	processor.advance(minutes, _operator_present)
+	var machine_minutes: float = processor.advance(minutes, _operator_present)
+	if machine_minutes > 0.0 and processor.data.power_cost_per_hour > 0.0:
+		EventBus.power_consumed.emit(machine_minutes / MINUTES_PER_HOUR * processor.data.power_cost_per_hour)
 	_refresh_display()
 
 
@@ -124,14 +153,20 @@ func _on_operator_zone_body_exited(body: Node3D) -> void:
 		_operator_present = false
 
 
-func _create_slot_visuals() -> void:
-	var offset: float = -slot_spacing * (data.capacity - 1) * 0.5
-	for i: int in data.capacity:
+## Plätze (Werkstück-Modelle und Fortschrittsbalken) passend zur Kapazität anlegen.
+func _rebuild_slots() -> void:
+	for visual: WorkpieceVisual in _slot_visuals:
+		visual.queue_free()
+	_slot_visuals.clear()
+	var capacity: int = processor.data.capacity
+	var offset: float = -slot_spacing * (capacity - 1) * 0.5
+	for i: int in capacity:
 		var visual: WorkpieceVisual = WORKPIECE_VISUAL_SCENE.instantiate() as WorkpieceVisual
 		visual.position = Vector3(offset + slot_spacing * i, 0.0, 0.0)
 		visual.visible = false
 		_slot_anchor.add_child(visual)
 		_slot_visuals.append(visual)
+	_display.setup(tr(data.display_name), capacity)
 
 
 func _refresh() -> void:
@@ -146,7 +181,7 @@ func _refresh() -> void:
 
 
 func _refresh_display() -> void:
-	for i: int in data.capacity:
+	for i: int in processor.data.capacity:
 		if i >= processor.jobs.size():
 			_display.set_slot(i, ProgressDisplay3D.SlotState.EMPTY, 0.0, "")
 			continue
@@ -164,3 +199,35 @@ func _refresh_display() -> void:
 				i, ProgressDisplay3D.SlotState.WORKING, job.get_progress(),
 				tr("SLOT_LINE") % [order_id, roundi(job.get_progress() * 100.0)]
 			)
+
+
+# --- Speichern ---
+
+func get_save_data() -> Dictionary:
+	var jobs: Array[Dictionary] = []
+	for job: StationJob in processor.jobs:
+		jobs.append({
+			"workpiece": SaveCodec.workpiece_to_dict(job.workpiece),
+			"manual_done": job.manual_minutes_done,
+			"machine_done": job.machine_minutes_done,
+			"finished": job.finished,
+		})
+	return {"jobs": jobs}
+
+
+func load_save_data(save_data: Dictionary, content: ContentData) -> void:
+	processor.jobs.clear()
+	for entry: Variant in save_data.get("jobs", []) as Array:
+		if not entry is Dictionary or processor.jobs.size() >= processor.data.capacity:
+			continue
+		var job_data: Dictionary = entry as Dictionary
+		var workpiece: Workpiece = SaveCodec.workpiece_from_dict(job_data.get("workpiece", {}) as Dictionary, content)
+		if workpiece == null:
+			continue
+		processor.restore_job(
+			workpiece,
+			float(job_data.get("manual_done", 0.0)),
+			float(job_data.get("machine_done", 0.0)),
+			bool(job_data.get("finished", false))
+		)
+	_refresh()

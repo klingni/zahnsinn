@@ -27,7 +27,14 @@ var _labels: Array[Label3D] = []
 var _fill_materials: Array[StandardMaterial3D] = []
 
 
+## Baut die Anzeige (neu) auf – auch nach einer Kapazitätsänderung.
 func setup(title: String, slot_count: int) -> void:
+	for child: Node in get_children():
+		child.queue_free()
+	_rows.clear()
+	_fills.clear()
+	_labels.clear()
+	_fill_materials.clear()
 	_title = _make_label(title, TITLE_FONT_SIZE)
 	_title.position = Vector3(0.0, ROW_HEIGHT, 0.0)
 	add_child(_title)

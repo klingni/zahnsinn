@@ -15,9 +15,14 @@ static func format_line(
 		status = TranslationServer.translate(Workpiece.get_state_key(order.workpiece_state))
 	if order.is_late_at(current_absolute_minute):
 		status += " – " + TranslationServer.translate("ORDER_LATE")
+	var tags: String = ""
+	if order.is_rush:
+		tags += TranslationServer.translate("ORDER_TAG_RUSH")
+	if order.is_remake:
+		tags += TranslationServer.translate("ORDER_TAG_REMAKE")
 	return TranslationServer.translate(line_key) % [
 		order.id,
-		TranslationServer.translate(order.practice.display_name),
+		tags + TranslationServer.translate(order.practice.display_name),
 		order.tooth,
 		order.shade,
 		format_deadline(order.deadline, current_day),

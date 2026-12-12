@@ -16,6 +16,17 @@ func _init(p_data: StationData) -> void:
 	data = p_data
 
 
+## Stationswerte austauschen (z. B. nach einem Ausbau). Werkstücke, die
+## dadurch sofort fertig sind, werden gemeldet.
+func set_data(p_data: StationData) -> void:
+	data = p_data
+	for job: StationJob in jobs:
+		var was_finished: bool = job.finished
+		job.set_data(data)
+		if job.finished and not was_finished:
+			_finish(job)
+
+
 func has_free_slot() -> bool:
 	return jobs.size() < data.capacity
 
@@ -47,16 +58,21 @@ func insert(workpiece: Workpiece) -> StationJob:
 
 ## Lässt `minutes` Spielminuten vergehen. Der Bediener kann immer nur an
 ## einem Werkstück gleichzeitig Handarbeit leisten.
-func advance(minutes: float, operator_present: bool) -> void:
+## Gibt zurück, wie viele Minuten die Maschine gelaufen ist (für Stromkosten;
+## ein Ofen mit mehreren Kronen läuft trotzdem nur einmal).
+func advance(minutes: float, operator_present: bool) -> float:
 	if minutes <= 0.0:
-		return
+		return 0.0
+	var machine_minutes: float = 0.0
 	var operator_free: bool = operator_present
 	var newly_finished: Array[StationJob] = []
 	for job: StationJob in jobs:
 		if job.finished:
 			continue
 		var was_manual: bool = job.is_in_manual_phase()
+		var machine_before: float = job.machine_minutes_done
 		job.advance(minutes, operator_free and was_manual)
+		machine_minutes = maxf(machine_minutes, job.machine_minutes_done - machine_before)
 		if was_manual and operator_free:
 			operator_free = false
 		if job.finished:
@@ -64,6 +80,7 @@ func advance(minutes: float, operator_present: bool) -> void:
 	# Erst nach der Schleife melden, damit Empfänger `jobs` gefahrlos ändern können.
 	for job: StationJob in newly_finished:
 		_finish(job)
+	return machine_minutes
 
 
 func has_finished_job() -> bool:
@@ -86,6 +103,16 @@ func take_finished() -> Workpiece:
 ## Entfernt einen Auftrag (z. B. wenn die Station das Werkstück selbst weitergibt).
 func remove_job(job: StationJob) -> void:
 	jobs.erase(job)
+
+
+## Legt ein geladenes Werkstück mit Fortschritt ein (ohne Eingangsprüfung).
+func restore_job(workpiece: Workpiece, manual_done: float, machine_done: float, finished: bool) -> StationJob:
+	var job: StationJob = StationJob.new(workpiece, data)
+	job.manual_minutes_done = manual_done
+	job.machine_minutes_done = machine_done
+	job.finished = finished
+	jobs.append(job)
+	return job
 
 
 func is_operator_needed() -> bool:

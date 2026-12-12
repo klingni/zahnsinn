@@ -8,16 +8,34 @@ extends Node
 
 @warning_ignore_start("unused_signal")
 
-# --- Tagesablauf ---
+# --- Zeit & Tagesablauf ---
 signal day_started(day: int)
 signal day_ended(day: int)
+## Pro Frame: so viele Spielminuten sind vergangen (0, wenn die Zeit steht).
+signal time_advanced(game_minutes: float)
 
-# --- Aufträge ---
+# --- Aufträge & Werkstücke ---
 signal order_received(order_id: int)
-signal order_completed(order_id: int)
+signal orders_changed
+signal order_completed(order_id: int, payment: int, reputation_delta: int, is_late: bool)
+signal workpiece_state_changed(workpiece: Workpiece)
+signal workpiece_shipped(workpiece: Workpiece)
+signal material_used(material: MaterialData)
 
 # --- Wirtschaft ---
 signal money_changed(new_amount: int)
 signal reputation_changed(new_value: int)
+
+# --- Spieler & UI ---
+signal held_workpiece_changed(workpiece: Workpiece)
+signal interaction_prompt_changed(prompt: String, has_info: bool)
+signal info_requested(title: String, text: String)
+## Eine Meldung für den Spieler (z. B. Anruf einer Praxis).
+signal notification_posted(text: String)
+## Eine Station möchte, dass der Spieler einen Rohling auswählt.
+## `on_selected` wird mit dem gewählten `MaterialData` oder `null` (Abbruch) aufgerufen.
+signal material_selection_requested(materials: Array[MaterialData], order_shade: String, on_selected: Callable)
+## Ein modales Menü wurde geöffnet/geschlossen (Maus freigeben, Spieler anhalten).
+signal modal_ui_changed(is_open: bool)
 
 @warning_ignore_restore("unused_signal")

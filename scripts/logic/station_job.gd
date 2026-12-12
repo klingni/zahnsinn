@@ -1,0 +1,49 @@
+class_name StationJob
+extends RefCounted
+## Ein Werkstück, das gerade an einer Station bearbeitet wird.
+
+var workpiece: Workpiece
+var manual_minutes_done: float = 0.0
+var machine_minutes_done: float = 0.0
+var finished: bool = false
+
+var _data: StationData
+
+
+func _init(p_workpiece: Workpiece, p_data: StationData) -> void:
+	workpiece = p_workpiece
+	_data = p_data
+
+
+func is_in_manual_phase() -> bool:
+	return not finished and manual_minutes_done < _data.manual_minutes
+
+
+## Fortschritt 0.0–1.0 über beide Phasen.
+func get_progress() -> float:
+	if finished:
+		return 1.0
+	var total: float = _data.get_total_minutes()
+	if total <= 0.0:
+		return 1.0
+	return clampf((manual_minutes_done + machine_minutes_done) / total, 0.0, 1.0)
+
+
+## Verbraucht bis zu `minutes` Spielminuten. Gibt die übrig gebliebenen Minuten zurück.
+## Die Handarbeits-Phase läuft nur mit Bediener.
+func advance(minutes: float, operator_present: bool) -> float:
+	var remaining: float = minutes
+	if is_in_manual_phase():
+		if not operator_present:
+			return remaining
+		var manual_step: float = minf(remaining, _data.manual_minutes - manual_minutes_done)
+		manual_minutes_done += manual_step
+		remaining -= manual_step
+		if is_in_manual_phase():
+			return remaining
+	var machine_step: float = minf(remaining, _data.machine_minutes - machine_minutes_done)
+	machine_minutes_done += machine_step
+	remaining -= machine_step
+	if machine_minutes_done >= _data.machine_minutes:
+		finished = true
+	return remaining

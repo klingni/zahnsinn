@@ -1,0 +1,97 @@
+class_name StationProcessor
+extends RefCounted
+## Reine Bearbeitungslogik einer Station – ohne Szene testbar.
+##
+## Verwaltet die Plätze (Kapazität), prüft Eingangszustände und lässt die
+## Bearbeitung in Spielzeit fortschreiten.
+
+## Wird ausgelöst, sobald ein Werkstück fertig bearbeitet ist (Ausgangszustand gesetzt).
+signal job_finished(job: StationJob)
+
+var data: StationData
+var jobs: Array[StationJob] = []
+
+
+func _init(p_data: StationData) -> void:
+	data = p_data
+
+
+func has_free_slot() -> bool:
+	return jobs.size() < data.capacity
+
+
+## Passt das Werkstück zu diesem Arbeitsschritt?
+func is_valid_input(workpiece: Workpiece) -> bool:
+	return (
+		workpiece != null
+		and workpiece.state == data.input_state
+		and workpiece.can_advance_to(data.output_state)
+	)
+
+
+func can_accept(workpiece: Workpiece) -> bool:
+	return has_free_slot() and is_valid_input(workpiece)
+
+
+## Legt ein Werkstück ein. Gibt den neuen Auftrag zurück oder null, wenn es nicht passt.
+func insert(workpiece: Workpiece) -> StationJob:
+	if not can_accept(workpiece):
+		return null
+	var job: StationJob = StationJob.new(workpiece, data)
+	jobs.append(job)
+	# Schritte ohne Bearbeitungszeit sind sofort fertig.
+	if data.get_total_minutes() <= 0.0:
+		_finish(job)
+	return job
+
+
+## Lässt `minutes` Spielminuten vergehen. Der Bediener kann immer nur an
+## einem Werkstück gleichzeitig Handarbeit leisten.
+func advance(minutes: float, operator_present: bool) -> void:
+	if minutes <= 0.0:
+		return
+	var operator_free: bool = operator_present
+	for job: StationJob in jobs:
+		if job.finished:
+			continue
+		var was_manual: bool = job.is_in_manual_phase()
+		job.advance(minutes, operator_free and was_manual)
+		if was_manual and operator_free:
+			operator_free = false
+		if job.finished:
+			_finish(job)
+
+
+func has_finished_job() -> bool:
+	for job: StationJob in jobs:
+		if job.finished:
+			return true
+	return false
+
+
+## Entnimmt das erste fertige Werkstück (oder null).
+func take_finished() -> Workpiece:
+	for i: int in jobs.size():
+		if jobs[i].finished:
+			var job: StationJob = jobs[i]
+			jobs.remove_at(i)
+			return job.workpiece
+	return null
+
+
+## Entfernt einen Auftrag (z. B. wenn die Station das Werkstück selbst weitergibt).
+func remove_job(job: StationJob) -> void:
+	jobs.erase(job)
+
+
+func is_operator_needed() -> bool:
+	for job: StationJob in jobs:
+		if job.is_in_manual_phase():
+			return true
+	return false
+
+
+func _finish(job: StationJob) -> void:
+	job.finished = true
+	job.workpiece.advance_to(data.output_state)
+	job_finished.emit(job)

@@ -1,0 +1,100 @@
+keys,de
+STATE_NONE,Angenommen
+STATE_SCAN,Scan
+STATE_DESIGN,Konstruiert
+STATE_MILLED,Gefräst
+STATE_FINISHED_GREEN,Ausgearbeitet (Weißling)
+STATE_SINTERED,Gesintert
+STATE_GLAZED,Glasiert
+STATE_SHIPPED,Versendet
+ORDER_ZIRCONIA_CROWN_NAME,Vollanatomische Zirkonkrone
+STATION_INTAKE_NAME,Auftragseingang
+STATION_INTAKE_ACTION,Neuen Auftrag annehmen
+STATION_INTAKE_INFO,"Die Zahnarztpraxis scannt die beschliffenen (präparierten) Zähne mit einem Intraoralscanner und schickt die Daten zusammen mit dem Auftrag – Zahn, Zahnfarbe, Material, Liefertermin – digital ins Labor. Der Zahntechniker prüft zuerst, ob Präparationsgrenze, Gegenkiefer und Biss sauber erfasst sind. Den Auftragszettel legt er in eine Arbeitskiste, die den Auftrag durchs ganze Labor begleitet."
+STATION_CAD_NAME,CAD-Arbeitsplatz „KronCAD Pro“
+STATION_CAD_ACTION,Krone konstruieren
+STATION_CAD_INFO,"Am Computer wird die Krone konstruiert: Präparationsgrenze festlegen, eine passende Zahnform aus der Bibliothek einsetzen und anpassen, Kontakte zu den Nachbarzähnen und zum Gegenkiefer einstellen. Dabei muss der Zahntechniker auf die Mindestwandstärken des Materials achten, sonst bricht die Krone später."
+STATION_MILLING_NAME,Fräsmaschine „Fräsident“
+STATION_MILLING_ACTION,Rohling wählen und fräsen
+STATION_MILLING_INFO,"In der CAM-Software wird die Krone in einer runden Zirkonscheibe (Ronde) platziert und mit kleinen Haltestegen versehen. Dann fräst die Maschine sie aus dem vorgesinterten, kreideweichen Zirkonoxid – deutlich größer als am Ende, denn Zirkon schrumpft beim Sintern um rund 20–25 %. Die Ronde wird passend zur Zahnfarbe gewählt; bei mehrschichtigen Ronden verläuft die Farbe wie beim natürlichen Zahn."
+STATION_FINISHING_NAME,Ausarbeitungsplatz
+STATION_FINISHING_ACTION,Krone heraustrennen und versäubern
+STATION_FINISHING_INFO,"Die Krone wird aus der Ronde herausgetrennt, die Ansätze der Haltestege werden vorsichtig verschliffen und die Oberfläche geglättet. Im ungesinterten Zustand – dem sogenannten Weißling – ist Zirkon weich wie Kreide. Ein falscher Handgriff, und die Krone ist hin."
+STATION_SINTERING_NAME,Sinterofen „Sinter-Klaus 2000“
+STATION_SINTERING_ACTION,Krone in den Sinterofen legen
+STATION_SINTERING_INFO,"Bei rund 1.450–1.550 °C wird das Zirkonoxid dicht gesintert. Erst dabei bekommt es seine enorme Festigkeit und schrumpft auf die endgültige Größe. Klassische Sinterprogramme dauern viele Stunden, Speed-Programme deutlich kürzer. Weil der Ofen mehrere Arbeiten gleichzeitig fasst, sammelt man gern ein paar Kronen, bevor man ihn startet."
+STATION_GLAZING_NAME,Mal- & Glasurplatz mit Keramikofen
+STATION_GLAZING_ACTION,Krone bemalen und glasieren
+STATION_GLAZING_INFO,"Mit Malfarben werden Fissuren, Höcker und Farbverläufe individuell charakterisiert, damit die Krone nicht wie ein Einheitszahn aussieht. Danach kommt eine dünne Glasur darauf, und im Keramikofen wird alles bei deutlich niedrigerer Temperatur als beim Sintern aufgebrannt (Glanzbrand). Danach glänzt die Krone wie ein natürlicher Zahn."
+STATION_SHIPPING_NAME,Kontrolle & Versand
+STATION_SHIPPING_ACTION,Krone prüfen und versenden
+STATION_SHIPPING_INFO,"Vor dem Versand wird die Krone kontrolliert: Passung, Kontaktpunkte, Biss, Farbe und Oberfläche. Dann wird sie gereinigt, sicher verpackt und mit Lieferschein an die Praxis geschickt. Weil jede Krone eine Sonderanfertigung ist, legt das Labor außerdem eine Konformitätserklärung nach Medizinprodukterecht bei."
+MATERIAL_ZIRCONIA_A1_14_NAME,"Zirkonzauber Multilayer A1, 14 mm"
+MATERIAL_ZIRCONIA_A2_18_NAME,"Zirkonzauber Multilayer A2, 18 mm"
+MATERIAL_ZIRCONIA_A3_14_NAME,"Zirkonzauber Multilayer A3, 14 mm"
+PRACTICE_BOHRMANN_NAME,Zahnarztpraxis Dr. Bohrmann
+PRACTICE_BOHRMANN_QUOTE_1,Kann die Krone heute noch kommen? Der Patient sitzt schon.
+PRACTICE_BOHRMANN_QUOTE_2,Der Scan ist ein bisschen verwackelt – aber Sie sind ja Profis.
+PRACTICE_KARIES_NAME,Praxis Dr. Karies & Kollegen
+PRACTICE_KARIES_QUOTE_1,Bitte farblich genau wie der Nachbarzahn. Ein Foto haben wir leider nicht gemacht.
+PRACTICE_KARIES_QUOTE_2,Der Patient wünscht sich Hollywood-Weiß. Bitte trotzdem die Farbe vom Auftrag nehmen.
+PRACTICE_LUECKENLOS_NAME,Dentalzentrum Lückenlos
+PRACTICE_LUECKENLOS_QUOTE_1,Bei uns bleibt keine Lücke offen – auch nicht im Terminkalender.
+PRACTICE_LUECKENLOS_QUOTE_2,Kurze Frage: Geht Zirkon auch express? Also so richtig express. Gestern.
+PROMPT_ACTION,[E] %s
+PROMPT_TAKE,[E] Auftrag #%d entnehmen
+PROMPT_PICK_UP,[E] Auftrag #%d aufnehmen
+PROMPT_VIEW_ORDERS,[E] Auftragstafel ansehen
+PROMPT_INFO,[I] So ist das in echt
+STATUS_WRONG_STEP,Passt hier nicht: Auftrag #%d ist „%s“
+STATUS_FULL,Alle Plätze belegt
+STATUS_HANDS_FULL,Hände voll – erst ablegen [Q]
+STATUS_NO_ORDERS,Keine neuen Aufträge
+STATUS_WORKING,In Arbeit …
+STATUS_IDLE,Bereit
+SLOT_LINE,#%d  %d %%
+SLOT_DONE,#%d  fertig
+SLOT_WAITING,#%d  wartet auf dich
+HUD_DAY,Tag %d
+HUD_MONEY,%d €
+HUD_REPUTATION,Ruf %d
+HUD_HAND_EMPTY,Hände frei
+HUD_HAND,In der Hand: Auftrag #%d – %s
+HUD_HAND_MATERIAL,Rohling %s
+HUD_QUALITY,Qualität %d
+MSG_ORDER_RECEIVED,Neuer Auftrag von %s: „%s“
+MSG_ORDER_SHIPPED,Auftrag #%d versendet: +%d € (Qualität %d)
+MSG_WRONG_SHADE,"Hmm … Rohling %s, bestellt war %s. Das wird man sehen."
+MSG_DROPPED,Auftrag #%d abgelegt
+ORDERS_TITLE,Auftragstafel
+ORDERS_EMPTY,Keine offenen Aufträge
+ORDER_LINE,"#%d  %s – Zahn %d, Farbe %s – bis %s – %s"
+ORDER_DEADLINE_TODAY,%s Uhr
+ORDER_DEADLINE_OTHER_DAY,"Tag %d, %s Uhr"
+ORDER_LATE,ÜBERFÄLLIG
+ORDERS_HINT,[Tab] Schließen
+MILLING_MENU_TITLE,Rohling wählen
+MILLING_MENU_HINT,"Auftrag #%d: Zahn %d, Zahnfarbe %s"
+MATERIAL_LINE,%s  (%d €)
+BUTTON_CANCEL,Abbrechen
+DAYEND_TITLE,Feierabend! Tag %d ist geschafft.
+DAYEND_COMPLETED,Erledigte Aufträge
+DAYEND_LATE,davon verspätet
+DAYEND_REVENUE,Umsatz
+DAYEND_MATERIAL,Materialkosten
+DAYEND_PROFIT,Ergebnis
+DAYEND_REPUTATION,Ruf-Änderung
+DAYEND_NEXT,Nächster Tag
+VALUE_MONEY,%d €
+VALUE_SIGNED,%+d
+PAUSE_TITLE,Pause
+START_TITLE,Zahnsinn
+START_SUBTITLE,Die Dentallabor-Simulation
+PAUSE_RESUME,Weiter
+START_BUTTON,Arbeitstag beginnen
+PAUSE_TIMESCALE,Zeitfaktor
+TIMESCALE_OPTION,%d Spielminuten pro Sekunde
+PAUSE_QUIT,Beenden
+PAUSE_CONTROLS,WASD laufen · Maus umsehen · E benutzen · Q ablegen · I Info · Tab Aufträge · Esc Pause
+INFO_TITLE,So ist das in echt: %s
+INFO_CLOSE,[I] Schließen

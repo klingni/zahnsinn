@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_ltrhv"]
+
+[resource]
+script = ExtResource("1_ltrhv")
+id = &"shipping"
+display_name = "STATION_SHIPPING_NAME"
+insert_action = "STATION_SHIPPING_ACTION"
+info_text = "STATION_SHIPPING_INFO"
+input_state = 6
+output_state = 7
+manual_minutes = 5.0

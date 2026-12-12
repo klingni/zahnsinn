@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_r1duv"]
+
+[resource]
+script = ExtResource("1_r1duv")
+id = &"zirconia_a2_18"
+display_name = "MATERIAL_ZIRCONIA_A2_18_NAME"
+shade = "A2"
+height_mm = 18
+cost_per_unit = 22
+preview_color = Color(0.94, 0.89, 0.76, 1)

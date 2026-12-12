@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ContentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_n47e8"]
+[ext_resource type="Resource" path="res://data/materials/zirconia_a1_14.tres" id="2_eev1l"]
+[ext_resource type="Resource" path="res://data/materials/zirconia_a2_18.tres" id="3_0o62o"]
+[ext_resource type="Resource" path="res://data/materials/zirconia_a3_14.tres" id="4_mghms"]
+[ext_resource type="Script" path="res://scripts/resources/order_type_data.gd" id="5_n2avo"]
+[ext_resource type="Resource" path="res://data/order_types/zirconia_crown.tres" id="6_kasfc"]
+[ext_resource type="Script" path="res://scripts/resources/practice_data.gd" id="7_bn64r"]
+[ext_resource type="Resource" path="res://data/practices/bohrmann.tres" id="8_tyhnd"]
+[ext_resource type="Resource" path="res://data/practices/karies.tres" id="9_4gjb7"]
+[ext_resource type="Resource" path="res://data/practices/lueckenlos.tres" id="10_acf6y"]
+[ext_resource type="Script" path="res://scripts/resources/content_data.gd" id="11_lvnhj"]
+
+[resource]
+script = ExtResource("11_lvnhj")
+order_types = Array[ExtResource("5_n2avo")]([ExtResource("6_kasfc")])
+materials = Array[ExtResource("1_n47e8")]([ExtResource("2_eev1l"), ExtResource("3_0o62o"), ExtResource("4_mghms")])
+practices = Array[ExtResource("7_bn64r")]([ExtResource("8_tyhnd"), ExtResource("9_4gjb7"), ExtResource("10_acf6y")])

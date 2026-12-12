@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_aanll"]
+
+[resource]
+script = ExtResource("1_aanll")
+id = &"finishing"
+display_name = "STATION_FINISHING_NAME"
+insert_action = "STATION_FINISHING_ACTION"
+info_text = "STATION_FINISHING_INFO"
+input_state = 3
+output_state = 4
+manual_minutes = 10.0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_tj7jd"]
+
+[resource]
+script = ExtResource("1_tj7jd")
+id = &"glazing"
+display_name = "STATION_GLAZING_NAME"
+insert_action = "STATION_GLAZING_ACTION"
+info_text = "STATION_GLAZING_INFO"
+input_state = 5
+output_state = 6
+manual_minutes = 15.0
+machine_minutes = 30.0
+capacity = 2

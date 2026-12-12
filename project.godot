@@ -72,10 +72,25 @@ pause={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":4194305), Object(InputEventKey,"physical_keycode":80)]
 }
+show_info={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":73)]
+}
 open_orders={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":4194306)]
 }
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/de.de.translation")
+locale/fallback="de"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="interactable"
 
 [physics]
 

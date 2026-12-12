@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/order_type_data.gd" id="1_3h7ga"]
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="2_s7jcj"]
+[ext_resource type="Resource" path="res://data/stations/intake.tres" id="3_02p0l"]
+[ext_resource type="Resource" path="res://data/stations/cad.tres" id="4_3ibsl"]
+[ext_resource type="Resource" path="res://data/stations/milling.tres" id="5_qlkxa"]
+[ext_resource type="Resource" path="res://data/stations/finishing.tres" id="6_rtaa8"]
+[ext_resource type="Resource" path="res://data/stations/sintering.tres" id="7_1bdgp"]
+[ext_resource type="Resource" path="res://data/stations/glazing.tres" id="8_wjwfl"]
+[ext_resource type="Resource" path="res://data/stations/shipping.tres" id="9_ihnnb"]
+
+[resource]
+script = ExtResource("1_3h7ga")
+id = &"zirconia_crown"
+display_name = "ORDER_ZIRCONIA_CROWN_NAME"
+base_price = 180
+steps = Array[ExtResource("2_s7jcj")]([ExtResource("3_02p0l"), ExtResource("4_3ibsl"), ExtResource("5_qlkxa"), ExtResource("6_rtaa8"), ExtResource("7_1bdgp"), ExtResource("8_wjwfl"), ExtResource("9_ihnnb")])

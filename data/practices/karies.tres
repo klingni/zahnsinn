@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PracticeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/practice_data.gd" id="1_pqnj6"]
+
+[resource]
+script = ExtResource("1_pqnj6")
+id = &"karies"
+display_name = "PRACTICE_KARIES_NAME"
+quotes = PackedStringArray("PRACTICE_KARIES_QUOTE_1", "PRACTICE_KARIES_QUOTE_2")

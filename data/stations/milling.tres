@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_105cy"]
+
+[resource]
+script = ExtResource("1_105cy")
+id = &"milling"
+display_name = "STATION_MILLING_NAME"
+insert_action = "STATION_MILLING_ACTION"
+info_text = "STATION_MILLING_INFO"
+input_state = 2
+output_state = 3
+manual_minutes = 5.0
+machine_minutes = 30.0

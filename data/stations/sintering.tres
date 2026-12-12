@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_hv6cs"]
+
+[resource]
+script = ExtResource("1_hv6cs")
+id = &"sintering"
+display_name = "STATION_SINTERING_NAME"
+insert_action = "STATION_SINTERING_ACTION"
+info_text = "STATION_SINTERING_INFO"
+input_state = 4
+output_state = 5
+machine_minutes = 150.0
+capacity = 4

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_snov3"]
+
+[resource]
+script = ExtResource("1_snov3")
+id = &"zirconia_a3_14"
+display_name = "MATERIAL_ZIRCONIA_A3_14_NAME"
+shade = "A3"
+cost_per_unit = 18
+preview_color = Color(0.91, 0.84, 0.67, 1)

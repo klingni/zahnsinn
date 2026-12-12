@@ -1,0 +1,129 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/day_end_screen.gd" id="1_script"]
+
+[node name="DayEndScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.12, 0.8)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Grid" type="GridContainer" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="CompletedLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_COMPLETED"
+
+[node name="CompletedValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="LateLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_LATE"
+
+[node name="LateValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="RevenueLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_REVENUE"
+
+[node name="RevenueValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="MaterialLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_MATERIAL"
+
+[node name="MaterialValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="ProfitLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_PROFIT"
+
+[node name="ProfitValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="ReputationLabel" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DAYEND_REPUTATION"
+
+[node name="ReputationValue" type="Label" parent="Center/Panel/Margin/Content/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+text = "0"
+
+[node name="NextButton" type="Button" parent="Center/Panel/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "DAYEND_NEXT"

@@ -74,7 +74,7 @@ ORDER_DEADLINE_OTHER_DAY,"Tag %d, %s Uhr"
 ORDER_LATE,ÜBERFÄLLIG
 ORDERS_HINT,[Tab] Schließen
 MILLING_MENU_TITLE,Rohling wählen
-MILLING_MENU_HINT,"Auftrag #%d: Zahn %d, Zahnfarbe %s"
+MILLING_MENU_HINT,Bestellte Zahnfarbe: %s
 MATERIAL_LINE,%s  (%d €)
 BUTTON_CANCEL,Abbrechen
 DAYEND_TITLE,Feierabend! Tag %d ist geschafft.
@@ -98,3 +98,5 @@ PAUSE_QUIT,Beenden
 PAUSE_CONTROLS,WASD laufen · Maus umsehen · E benutzen · Q ablegen · I Info · Tab Aufträge · Esc Pause
 INFO_TITLE,So ist das in echt: %s
 INFO_CLOSE,[I] Schließen
+STATUS_WAITING_FOR_INTAKE,Wartet auf Annahme
+ITEM_TITLE,Arbeitskiste #%d – %s

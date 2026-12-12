@@ -1,0 +1,102 @@
+extends Node
+## Hauptszene: verbindet Labor, Spieler und UI und steuert den Spielablauf
+## (Startbildschirm, Pause, Tagesende, Mausfang).
+
+const LOCALE: String = "de"
+
+var _modal_count: int = 0
+var _day_running: bool = false
+## Wurde die Maus seit dem letzten Fortsetzen tatsächlich gefangen?
+## (Im Browser geht das erst nach einem Klick – siehe `_watch_mouse_capture`.)
+var _was_captured: bool = false
+
+@onready var _player: Player = $Player
+@onready var _spawn: Marker3D = $Lab/PlayerSpawn
+@onready var _pause_menu: PauseMenu = $UI/PauseMenu
+@onready var _day_end_screen: DayEndScreen = $UI/DayEndScreen
+
+
+func _ready() -> void:
+	TranslationServer.set_locale(LOCALE)
+	_player.global_transform = _spawn.global_transform
+	EventBus.modal_ui_changed.connect(_on_modal_ui_changed)
+	EventBus.day_ended.connect(_on_day_ended)
+	_pause_menu.resume_requested.connect(_resume)
+	_day_end_screen.next_day_requested.connect(_on_next_day_requested)
+	_pause(true)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if get_tree().paused:
+			if _day_running:
+				_resume()
+		elif _modal_count == 0:
+			_pause(false)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("open_orders") and _is_playing():
+		EventBus.order_board_requested.emit()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and _is_playing():
+		# Maus erneut fangen, falls sie verloren ging (z. B. Fensterwechsel)
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _process(_delta: float) -> void:
+	_watch_mouse_capture()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _is_playing():
+		_pause(false)
+
+
+func _is_playing() -> bool:
+	return _day_running and not get_tree().paused and _modal_count == 0
+
+
+## Im Browser gibt die Esc-Taste den Mauszeiger frei, ohne dass das Spiel
+## die Taste sieht. Geht der Zeigerfang verloren, öffnen wir deshalb die Pause.
+func _watch_mouse_capture() -> void:
+	if not _is_playing():
+		return
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_was_captured = true
+	elif _was_captured:
+		_pause(false)
+
+
+func _pause(is_start_screen: bool) -> void:
+	get_tree().paused = true
+	_pause_menu.open(is_start_screen)
+	_apply_input_state()
+
+
+func _resume() -> void:
+	get_tree().paused = false
+	_pause_menu.close()
+	if not _day_running:
+		_day_running = true
+		TimeManager.start_day(GameState.day)
+	_apply_input_state()
+
+
+func _apply_input_state() -> void:
+	var playing: bool = _is_playing()
+	_player.input_enabled = playing
+	_was_captured = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if playing else Input.MOUSE_MODE_VISIBLE
+
+
+func _on_modal_ui_changed(is_open: bool) -> void:
+	_modal_count = maxi(_modal_count + (1 if is_open else -1), 0)
+	_apply_input_state()
+
+
+func _on_day_ended(_day: int) -> void:
+	_day_end_screen.open(GameState.day_stats)
+
+
+func _on_next_day_requested() -> void:
+	GameState.advance_day()
+	TimeManager.start_day(GameState.day)

@@ -8,17 +8,19 @@ extends Node
 ## Spielszene geliefert und nach dem Laden über `take_pending_world()` wieder
 ## an sie übergeben.
 
-const SAVE_PATH: String = "user://savegame.json"
+const DEFAULT_SAVE_PATH: String = "user://savegame.json"
 const KEY_VERSION: String = "version"
 const KEY_GAME_STATE: String = "game_state"
 const KEY_ORDERS: String = "orders"
 const KEY_WORLD: String = "world"
 
+## Speicherort; Tests verwenden einen eigenen Pfad.
+var save_path: String = DEFAULT_SAVE_PATH
 var _pending_world: Dictionary = {}
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH) and not _read_file().is_empty()
+	return FileAccess.file_exists(save_path) and not _read_file().is_empty()
 
 
 ## Tag des gespeicherten Spielstands (0, wenn keiner da ist).
@@ -34,7 +36,7 @@ func save_game(world: Dictionary) -> bool:
 		KEY_ORDERS: OrderManager.to_dict(),
 		KEY_WORLD: world,
 	}
-	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(save_path, FileAccess.WRITE)
 	if file == null:
 		push_error("Spielstand konnte nicht geschrieben werden: %s" % error_string(FileAccess.get_open_error()))
 		return false
@@ -69,15 +71,18 @@ func take_pending_world() -> Dictionary:
 
 
 func delete_save() -> void:
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	if FileAccess.file_exists(save_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path))
 
 
 func _read_file() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path):
 		return {}
-	var text: String = FileAccess.get_file_as_string(SAVE_PATH)
-	var parsed: Variant = JSON.parse_string(text)
+	var json: JSON = JSON.new()
+	if json.parse(FileAccess.get_file_as_string(save_path)) != OK:
+		push_warning("Spielstand ist beschädigt und wird ignoriert: %s" % json.get_error_message())
+		return {}
+	var parsed: Variant = json.data
 	if not parsed is Dictionary:
 		push_warning("Spielstand ist beschädigt und wird ignoriert.")
 		return {}

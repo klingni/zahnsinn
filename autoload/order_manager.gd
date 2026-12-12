@@ -86,17 +86,20 @@ func from_dict(data: Dictionary) -> void:
 
 # --- Ablauf ---
 
-func _add_order(order: Order) -> void:
+## Fügt einen Auftrag hinzu und vergibt die ID. Geplante Aufträge gehen zu
+## ihrer `arrival`-Zeit ein, wartende sofort.
+func add_order(order: Order) -> void:
 	order.id = _next_id
 	_next_id += 1
 	_orders.append(order)
+	EventBus.orders_changed.emit()
 
 
 func _on_day_started(day: int) -> void:
 	_process_complaints(day)
 	_prune_shipped_orders()
 	for order: Order in _generator.generate_day(day, GameState.reputation):
-		_add_order(order)
+		add_order(order)
 	_process_arrivals(GameClock.to_absolute_minute(day, TimeManager.get_minute_of_day()))
 	EventBus.orders_changed.emit()
 
@@ -148,7 +151,7 @@ func _process_complaints(day: int) -> void:
 			]
 		)
 	for remake: Order in remakes:
-		_add_order(remake)
+		add_order(remake)
 
 
 func _prune_shipped_orders() -> void:

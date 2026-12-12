@@ -1,120 +1,85 @@
-extends GutTest
-## Spielt mit der echten Hauptszene eine Zirkonkrone vom Auftrag bis zum Versand durch.
-
-const MAIN_SCENE: PackedScene = preload("res://scenes/game.tscn")
-const CONTENT: ContentData = preload("res://data/content.tres")
-
-var _main: Node
-var _player: Player
-
-
-func before_each() -> void:
-	_main = MAIN_SCENE.instantiate()
-	add_child(_main)
-	await wait_physics_frames(2)
-	_player = _main.get_node("Player") as Player
-	# Startbildschirm bestätigen → Tag beginnt, Aufträge gehen ein
-	(_main.get_node("UI/PauseMenu") as PauseMenu).resume_requested.emit()
-
-
-func after_each() -> void:
-	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_main.queue_free()
-	await wait_physics_frames(1)
-
-
-func _station(node_name: String) -> Station:
-	return _main.get_node("Lab/Stations/" + node_name) as Station
-
-
-## Spieler an die Station stellen, Spielzeit laufen lassen, Werkstück entnehmen.
-func _work_at(station: Station, minutes: float) -> void:
-	station._on_operator_zone_body_entered(_player)
-	EventBus.time_advanced.emit(minutes)
-	station._on_operator_zone_body_exited(_player)
-	assert_true(station.processor.has_finished_job(), "%s sollte fertig sein" % station.name)
-	station.interact(_player)
+extends GameSceneTest
+## Spielt mit der echten Spielszene eine Zirkonkrone vom Auftrag bis zum Versand durch.
 
 
 func test_full_crown_from_order_to_shipping() -> void:
-	assert_true(OrderManager.has_waiting_order(), "Morgens sollte ein Auftrag da sein")
+	var order: Order = add_waiting_order("A2")
 	var money_before: int = GameState.money
 
-	var intake: Station = _station("IntakeStation")
-	intake.interact(_player)
-	_work_at(intake, intake.data.get_total_minutes())
-	assert_not_null(_player.held)
-	assert_eq(_player.held.state, Workpiece.State.SCAN)
-	var order: Order = OrderManager.get_order(_player.held.order_id)
+	take_scan()
+	assert_eq(player.held.order_id, order.id)
+	assert_eq(player.held.state, Workpiece.State.SCAN)
 
-	var cad: Station = _station("CadStation")
-	cad.interact(_player)
-	_work_at(cad, cad.data.get_total_minutes())
-	assert_eq(_player.held.state, Workpiece.State.DESIGN)
+	var cad: Station = station("CadStation")
+	cad.interact(player)
+	work_at(cad, cad.processor.data.get_total_minutes())
+	assert_eq(player.held.state, Workpiece.State.DESIGN)
 
 	# Fräsen: Rohling in der passenden Farbe wählen
-	var milling: Station = _station("MillingStation")
-	var menu: MaterialMenu = _main.get_node("UI/MaterialMenu") as MaterialMenu
-	milling.interact(_player)
+	var milling: Station = station("MillingStation")
+	var menu: MaterialMenu = game.get_node("UI/MaterialMenu") as MaterialMenu
+	milling.interact(player)
 	assert_true(menu.visible, "Rohling-Menü sollte offen sein")
-	var matching: MaterialData = null
-	for material: MaterialData in CONTENT.materials:
-		if material.shade == order.shade:
-			matching = material
+	var matching: MaterialData = material_for(order.shade)
 	menu._choose(matching)
-	assert_false(_player.is_holding(), "Werkstück liegt jetzt in der Fräsmaschine")
-	_work_at(milling, milling.data.get_total_minutes())
-	assert_eq(_player.held.state, Workpiece.State.MILLED)
-	assert_eq(_player.held.quality, Workpiece.QUALITY_MAX)
+	assert_false(player.is_holding(), "Werkstück liegt jetzt in der Fräsmaschine")
+	work_at(milling, milling.processor.data.get_total_minutes())
+	assert_eq(player.held.state, Workpiece.State.MILLED)
+	assert_eq(player.held.quality, Workpiece.QUALITY_MAX)
 
-	var finishing: Station = _station("FinishingStation")
-	finishing.interact(_player)
-	_work_at(finishing, finishing.data.get_total_minutes())
-	assert_eq(_player.held.state, Workpiece.State.FINISHED_GREEN)
+	var finishing: Station = station("FinishingStation")
+	finishing.interact(player)
+	work_at(finishing, finishing.processor.data.get_total_minutes())
+	assert_eq(player.held.state, Workpiece.State.FINISHED_GREEN)
 
 	# Sinterofen läuft ohne Bediener
-	var furnace: Station = _station("SinterFurnace")
-	furnace.interact(_player)
-	EventBus.time_advanced.emit(furnace.data.get_total_minutes())
-	furnace.interact(_player)
-	assert_eq(_player.held.state, Workpiece.State.SINTERED)
+	var furnace: Station = station("SinterFurnace")
+	furnace.interact(player)
+	EventBus.time_advanced.emit(furnace.processor.data.get_total_minutes())
+	furnace.interact(player)
+	assert_eq(player.held.state, Workpiece.State.SINTERED)
 
-	var glazing: Station = _station("GlazingStation")
-	glazing.interact(_player)
-	_work_at(glazing, glazing.data.get_total_minutes())
-	assert_eq(_player.held.state, Workpiece.State.GLAZED)
+	var glazing: Station = station("GlazingStation")
+	glazing.interact(player)
+	work_at(glazing, glazing.processor.data.get_total_minutes())
+	assert_eq(player.held.state, Workpiece.State.GLAZED)
 
-	var shipping: Station = _station("ShippingStation")
-	shipping.interact(_player)
-	shipping._on_operator_zone_body_entered(_player)
-	EventBus.time_advanced.emit(shipping.data.get_total_minutes())
+	var shipping: Station = station("ShippingStation")
+	shipping.interact(player)
+	shipping._on_operator_zone_body_entered(player)
+	EventBus.time_advanced.emit(shipping.processor.data.get_total_minutes())
 	assert_eq(order.status, Order.Status.SHIPPED)
+	assert_false(order.complaint_pending)
 	assert_eq(GameState.day_stats.orders_completed, 1)
 	assert_eq(GameState.money - money_before, order.order_type.base_price - matching.cost_per_unit)
 
 
+func test_rush_order_is_accepted_first_and_pays_surcharge() -> void:
+	add_waiting_order("A2", false)
+	var rush: Order = add_waiting_order("A3", true)
+	take_scan()
+	assert_eq(player.held.order_id, rush.id, "Eilaufträge zuerst")
+	assert_gt(
+		OrderRules.calculate_payment(rush.order_type, rush.practice, true, false),
+		rush.order_type.base_price
+	)
+
+
 func test_wrong_station_rejects_workpiece() -> void:
-	var intake: Station = _station("IntakeStation")
-	intake.interact(_player)
-	_work_at(intake, intake.data.get_total_minutes())
-	var furnace: Station = _station("SinterFurnace")
-	furnace.interact(_player)
-	assert_true(_player.is_holding(), "Ein Scan gehört nicht in den Sinterofen")
+	add_waiting_order()
+	take_scan()
+	station("SinterFurnace").interact(player)
+	assert_true(player.is_holding(), "Ein Scan gehört nicht in den Sinterofen")
 
 
 func test_drop_and_pick_up() -> void:
-	var intake: Station = _station("IntakeStation")
-	intake.interact(_player)
-	_work_at(intake, intake.data.get_total_minutes())
-	var workpiece: Workpiece = _player.held
-	_player.drop_held()
-	assert_false(_player.is_holding())
+	add_waiting_order()
+	take_scan()
+	var workpiece: Workpiece = player.held
+	player.drop_held()
+	assert_false(player.is_holding())
 	await wait_physics_frames(1)
-	var dropped: DroppedWorkpiece = null
-	for child: Node in _main.get_children():
-		if child is DroppedWorkpiece:
-			dropped = child as DroppedWorkpiece
-	assert_not_null(dropped)
-	dropped._interact(_player)
-	assert_eq(_player.held, workpiece)
+	var dropped: Array[Node] = get_tree().get_nodes_in_group(DroppedWorkpiece.GROUP)
+	assert_eq(dropped.size(), 1)
+	(dropped[0] as DroppedWorkpiece)._interact(player)
+	assert_eq(player.held, workpiece)

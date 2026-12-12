@@ -1,0 +1,91 @@
+extends GutTest
+## Bearbeitungslogik der Stationen.
+
+const CROWN: OrderTypeData = preload("res://data/order_types/zirconia_crown.tres")
+const CAD: StationData = preload("res://data/stations/cad.tres")
+const MILLING: StationData = preload("res://data/stations/milling.tres")
+const SINTERING: StationData = preload("res://data/stations/sintering.tres")
+
+
+func _make_workpiece(state: Workpiece.State, order_id: int = 1) -> Workpiece:
+	var w: Workpiece = Workpiece.new(order_id, CROWN)
+	w.state = state
+	return w
+
+
+func test_accepts_only_matching_input_state() -> void:
+	var p: StationProcessor = StationProcessor.new(CAD)
+	assert_false(p.can_accept(_make_workpiece(Workpiece.State.MILLED)))
+	assert_true(p.can_accept(_make_workpiece(Workpiece.State.SCAN)))
+
+
+func test_manual_work_needs_operator() -> void:
+	var p: StationProcessor = StationProcessor.new(CAD)
+	p.insert(_make_workpiece(Workpiece.State.SCAN))
+	p.advance(CAD.manual_minutes * 2.0, false)
+	assert_false(p.has_finished_job(), "Ohne Bediener keine Handarbeit")
+	p.advance(CAD.manual_minutes, true)
+	assert_true(p.has_finished_job())
+	var w: Workpiece = p.take_finished()
+	assert_eq(w.state, Workpiece.State.DESIGN)
+
+
+func test_machine_runs_without_operator() -> void:
+	var p: StationProcessor = StationProcessor.new(MILLING)
+	p.insert(_make_workpiece(Workpiece.State.DESIGN))
+	p.advance(MILLING.manual_minutes, true)
+	assert_false(p.has_finished_job())
+	assert_false(p.is_operator_needed(), "Nach der CAM-Vorbereitung fräst die Maschine allein")
+	p.advance(MILLING.machine_minutes, false)
+	assert_true(p.has_finished_job())
+	assert_eq(p.take_finished().state, Workpiece.State.MILLED)
+
+
+func test_leftover_minutes_flow_into_machine_phase() -> void:
+	var p: StationProcessor = StationProcessor.new(MILLING)
+	p.insert(_make_workpiece(Workpiece.State.DESIGN))
+	p.advance(MILLING.get_total_minutes(), true)
+	assert_true(p.has_finished_job())
+
+
+func test_progress() -> void:
+	var p: StationProcessor = StationProcessor.new(SINTERING)
+	var job: StationJob = p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
+	p.advance(SINTERING.machine_minutes / 2.0, false)
+	assert_almost_eq(job.get_progress(), 0.5, 0.001)
+
+
+func test_capacity() -> void:
+	var p: StationProcessor = StationProcessor.new(SINTERING)
+	for i: int in SINTERING.capacity:
+		assert_not_null(p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, i + 1)))
+	assert_false(p.has_free_slot())
+	assert_null(p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN, 99)))
+
+
+func test_operator_works_on_one_job_at_a_time() -> void:
+	var data: StationData = CAD.duplicate()
+	data.capacity = 2
+	var p: StationProcessor = StationProcessor.new(data)
+	var first: StationJob = p.insert(_make_workpiece(Workpiece.State.SCAN, 1))
+	var second: StationJob = p.insert(_make_workpiece(Workpiece.State.SCAN, 2))
+	p.advance(data.manual_minutes, true)
+	assert_true(first.finished)
+	assert_false(second.finished)
+
+
+func test_job_finished_signal() -> void:
+	var p: StationProcessor = StationProcessor.new(SINTERING)
+	watch_signals(p)
+	p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
+	p.advance(SINTERING.machine_minutes, false)
+	assert_signal_emitted(p, "job_finished")
+
+
+func test_take_finished_frees_slot() -> void:
+	var p: StationProcessor = StationProcessor.new(CAD)
+	p.insert(_make_workpiece(Workpiece.State.SCAN))
+	p.advance(CAD.manual_minutes, true)
+	p.take_finished()
+	assert_true(p.has_free_slot())
+	assert_null(p.take_finished())

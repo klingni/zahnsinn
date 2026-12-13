@@ -77,10 +77,10 @@ Ziel: Ein kompletter Auftrag lässt sich in einem Arbeitstag durchspielen.
 
 ## Etappe 4 – Mehr Zahntechnik
 
-- [ ] Weitere Auftragstypen (z. B. Lithiumdisilikat-Krone, Brücken, Schienen, Prothetik)
-- [ ] Analoger Weg: Abdruck → Gipsmodell → Sägemodell → Scan
-- [ ] Stationen nach und nach als echte Minispiele (Gips anmischen, Rohling einspannen, Farbbestimmung mit Farbskala, Fräserverschleiß)
-- [ ] Zufallsereignisse (Stromausfall, Fräser bricht, Lieferverzug beim Material, Zahnarzt steht persönlich in der Tür)
+- [x] Weitere Auftragstypen (z. B. Lithiumdisilikat-Krone, Brücken, Schienen, Prothetik) – umgesetzt: gedruckte Aufbissschiene; weitere bewusst später
+- [x] Analoger Weg: Abdruck → Gipsmodell → Sägemodell → Scan
+- [x] Stationen nach und nach als echte Minispiele (Gips anmischen, Rohling einspannen, Farbbestimmung mit Farbskala, Fräserverschleiß)
+- [x] Zufallsereignisse (Stromausfall, Fräser bricht, Lieferverzug beim Material, Zahnarzt steht persönlich in der Tür)
 
 ## Etappe 5 – Feinschliff
 

@@ -14,6 +14,8 @@ Morgens gehen Aufträge ein, Eilaufträge rufen am Vormittag an. Jede Krone läu
 
 Im Shop lassen sich auch Mitarbeiter einstellen (Azubi, Geselle, Meister). Sie arbeiten selbstständig, tragen die Arbeitskisten von Station zu Station und erledigen Eilaufträge zuerst. Später automatisieren Rohlingwechsler und Auftrags-Autopilot das Labor, und ein Anbau schafft Platz für weitere Arbeitsplätze.
 
+Manche Praxen schicken statt eines Scans einen Abdruck: Der wird ausgegossen, zum Sägemodell verarbeitet und im Laborscanner digitalisiert. Mit dem 3D-Drucker kommen gedruckte Aufbissschienen dazu. Kurze Minispiele (Gips anmischen, Krone in der Ronde platzieren, Farbnahme) bestimmen die Qualität; sie lassen sich im Pausenmenü abschalten. Ab und zu passiert etwas: Stromausfall, Fräserbruch, Lieferverzug – oder ein Zahnarzt steht persönlich in der Tür.
+
 ## Steuerung
 
 | Taste | Aktion |
@@ -24,7 +26,7 @@ Im Shop lassen sich auch Mitarbeiter einstellen (Azubi, Geselle, Meister). Sie a
 | `Q` | Werkstück ablegen |
 | `I` | Infotext „So ist das in echt“ zur Station |
 | `Tab` | Auftragstafel |
-| `Esc` / `P` | Pause (dort auch der Zeitfaktor) |
+| `Esc` / `P` | Pause (dort auch Zeitfaktor und Minispiele an/aus) |
 
 ## Entwicklung
 

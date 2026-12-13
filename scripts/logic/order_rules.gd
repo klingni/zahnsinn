@@ -48,12 +48,15 @@ static func find_matching_material(materials: Array[MaterialData], order_shade: 
 	return null
 
 
-## Bezahlung durch die Praxis: Grundpreis × Praxisfaktor, plus Eilzuschlag.
-## Neuanfertigungen nach Reklamation sind kostenlos.
-static func calculate_payment(order_type: OrderTypeData, practice: PracticeData, is_rush: bool, is_remake: bool) -> int:
+## Bezahlung durch die Praxis: (Grundpreis + Modellkosten bei Abdruck) ×
+## Praxisfaktor, plus Eilzuschlag. Neuanfertigungen nach Reklamation sind kostenlos.
+static func calculate_payment(
+	order_type: OrderTypeData, practice: PracticeData, is_rush: bool, is_remake: bool, is_analog: bool = false
+) -> int:
 	if is_remake:
 		return 0
-	var price: float = order_type.base_price * practice.price_factor
+	var base: int = order_type.base_price + (order_type.analog_surcharge if is_analog else 0)
+	var price: float = base * practice.price_factor
 	if is_rush:
 		price *= 1.0 + order_type.rush_surcharge_percent / PERCENT
 	return roundi(price)

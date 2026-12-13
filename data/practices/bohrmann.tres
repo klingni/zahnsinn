@@ -9,3 +9,5 @@ display_name = "PRACTICE_BOHRMANN_NAME"
 quotes = PackedStringArray("PRACTICE_BOHRMANN_QUOTE_1", "PRACTICE_BOHRMANN_QUOTE_2")
 complaint_quotes = PackedStringArray("PRACTICE_BOHRMANN_COMPLAINT_1", "PRACTICE_BOHRMANN_COMPLAINT_2")
 late_quotes = PackedStringArray("PRACTICE_BOHRMANN_LATE_1", "PRACTICE_BOHRMANN_LATE_2")
+analog_share = 0.5
+analog_quotes = PackedStringArray("PRACTICE_BOHRMANN_ANALOG_1", "PRACTICE_BOHRMANN_ANALOG_2")

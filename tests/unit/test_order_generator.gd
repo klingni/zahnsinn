@@ -102,3 +102,24 @@ func test_splint_has_jaw_and_no_shade() -> void:
 		var order: Order = generator.create_order(DAY, 50, false, splint)
 		assert_eq(order.shade, "")
 		assert_true(order.tooth == OrderText.FDI_UPPER_JAW or order.tooth == OrderText.FDI_LOWER_JAW)
+
+
+func test_analog_share_depends_on_practice() -> void:
+	var crown: OrderTypeData = CONTENT.order_types[0]
+	var analog_practice: PracticeData = CONTENT.find_practice(&"bohrmann")
+	var digital_practice: PracticeData = CONTENT.find_practice(&"lueckenlos")
+	assert_eq(digital_practice.analog_share, 0.0, "Dentalzentrum Lückenlos scannt immer")
+	var analog_count: int = 0
+	for i: int in 200:
+		var order: Order = generator.create_order(DAY, 100, false, crown)
+		if order.is_analog:
+			analog_count += 1
+			assert_gt(order.practice.analog_share, 0.0)
+	assert_gt(analog_count, 0)
+	assert_gt(analog_practice.analog_share, 0.0)
+
+
+func test_remake_of_impression_goes_digital() -> void:
+	var original: Order = generator.create_order(DAY, 50, false)
+	original.is_analog = true
+	assert_false(generator.create_remake(original, DAY + 1, 7 * 60).is_analog)

@@ -10,6 +10,9 @@
 [ext_resource type="Resource" path="res://data/stations/shipping_splint.tres" id="8_splint"]
 [ext_resource type="Resource" path="res://data/upgrades/printer.tres" id="9_splint"]
 
+[ext_resource type="Resource" path="res://data/stations/intake_analog.tres" id="20_analog"]
+[ext_resource type="Resource" path="res://data/stations/plaster.tres" id="21_analog"]
+[ext_resource type="Resource" path="res://data/stations/lab_scanner_cast.tres" id="22_analog"]
 [resource]
 script = ExtResource("1_splint")
 id = &"splint"
@@ -21,3 +24,5 @@ order_weight = 4
 required_upgrade = ExtResource("9_splint")
 teeth = Array[int]([1, 1, 1, 2])
 uses_shade = false
+analog_steps = Array[ExtResource("2_splint")]([ExtResource("20_analog"), ExtResource("21_analog"), ExtResource("22_analog")])
+analog_surcharge = 15

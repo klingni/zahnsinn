@@ -179,9 +179,15 @@ func _announce_arrival(order: Order) -> void:
 	else:
 		EventBus.notification_posted.emit(
 			tr("MSG_ORDER_RECEIVED") % [
-				practice_name, OrderText.describe_work(order), _pick_quote(order.practice.quotes)
+				practice_name, OrderText.describe_work(order), _pick_quote(_get_arrival_quotes(order))
 			]
 		)
+
+
+func _get_arrival_quotes(order: Order) -> PackedStringArray:
+	if order.is_analog and not order.practice.analog_quotes.is_empty():
+		return order.practice.analog_quotes
+	return order.practice.quotes
 
 
 func _pick_quote(quotes: PackedStringArray) -> String:
@@ -206,7 +212,7 @@ func _on_workpiece_shipped(workpiece: Workpiece) -> void:
 	order.complaint_pending = OrderRules.needs_remake(workpiece.quality)
 	var is_late: bool = order.is_late_at(TimeManager.get_absolute_minute())
 	var payment: int = OrderRules.calculate_payment(
-		order.order_type, order.practice, order.is_rush, order.is_remake
+		order.order_type, order.practice, order.is_rush, order.is_remake, order.is_analog
 	)
 	var reputation_delta: int = OrderRules.calculate_reputation_delta(workpiece.quality)
 	EventBus.order_completed.emit(order.id, payment, reputation_delta, is_late)

@@ -10,7 +10,7 @@ STATE_SHIPPED,Versendet
 ORDER_ZIRCONIA_CROWN_NAME,Vollanatomische Zirkonkrone
 STATION_INTAKE_NAME,Auftragseingang
 STATION_INTAKE_ACTION,Neuen Auftrag annehmen
-STATION_INTAKE_INFO,"Die Zahnarztpraxis scannt die beschliffenen (präparierten) Zähne mit einem Intraoralscanner und schickt die Daten zusammen mit dem Auftrag – Zahn, Zahnfarbe, Material, Liefertermin – digital ins Labor. Der Zahntechniker prüft zuerst, ob Präparationsgrenze, Gegenkiefer und Biss sauber erfasst sind. Den Auftragszettel legt er in eine Arbeitskiste, die den Auftrag durchs ganze Labor begleitet."
+STATION_INTAKE_INFO,"Die Zahnarztpraxis scannt die beschliffenen (präparierten) Zähne mit einem Intraoralscanner und schickt die Daten zusammen mit dem Auftrag – Zahn, Zahnfarbe, Material, Liefertermin – digital ins Labor. Der Zahntechniker prüft zuerst, ob Präparationsgrenze, Gegenkiefer und Biss sauber erfasst sind. Manche Praxen nehmen stattdessen klassisch einen Abdruck mit Abformmasse und schicken ihn per Kurier. Den Auftragszettel legt er in eine Arbeitskiste, die den Auftrag durchs ganze Labor begleitet."
 STATION_CAD_NAME,CAD-Arbeitsplatz „KronCAD Pro“
 STATION_CAD_ACTION,Krone konstruieren
 STATION_CAD_INFO,"Am Computer wird die Krone konstruiert: Präparationsgrenze festlegen, eine passende Zahnform aus der Bibliothek einsetzen und anpassen, Kontakte zu den Nachbarzähnen und zum Gegenkiefer einstellen. Dabei muss der Zahntechniker auf die Mindestwandstärken des Materials achten, sonst bricht die Krone später. Bei einer Aufbissschiene legt er Einschubrichtung und Schienendicke fest und gestaltet die Oberfläche so, dass der Gegenkiefer gleichmäßig aufbeißt."
@@ -214,3 +214,17 @@ STATION_SHIPPING_SPLINT_ACTION,Schiene prüfen und versenden
 MATERIAL_RESIN_SPLINT_NAME,Schienenharz „Beißfest“ klar
 UPGRADE_PRINTER_NAME,3D-Drucker „Schichtwerk 3000“
 UPGRADE_PRINTER_DESC,"Druckt Aufbissschienen aus Kunststoffharz, samt Wasch- und Lichtstation. Ab jetzt bestellen Praxen auch Schienen für ihre nächtlichen Zähneknirscher."
+STATION_PLASTER_NAME,Gipsplatz „Rüttel-Rudi“
+STATION_PLASTER_ACTION,Abdruck desinfizieren und ausgießen
+STATION_PLASTER_INFO,"Ein Abdruck kommt direkt aus einem Patientenmund – deshalb wird er zuerst desinfiziert. Dann wird Superhartgips genau nach Pulver-Wasser-Verhältnis angemischt, meist im Vakuum-Anmischgerät, damit keine Luftblasen entstehen. Auf dem Rüttler fließt der Gips blasenfrei in den Abdruck. Danach heißt es warten: Bis der Gips abgebunden hat, vergeht etwa eine Dreiviertelstunde."
+STATION_MODEL_NAME,Modellplatz mit Sägetisch
+STATION_MODEL_ACTION,Sägemodell herstellen
+STATION_MODEL_INFO,"Aus dem Gipsmodell wird ein Sägemodell: Der Zahnkranz wird getrimmt, unter jeden präparierten Zahn kommt ein Pin, dann wird gesockelt. Anschließend sägt der Zahntechniker den Stumpf links und rechts heraus, sodass er sich einzeln aus dem Modell nehmen lässt, und legt die Präparationsgrenze frei. So kann er später ringsum an den Rand der Krone heran."
+STATION_LAB_SCANNER_NAME,Laborscanner „Blitzblick“
+STATION_LAB_SCANNER_ACTION,Modell einscannen
+STATION_LAB_SCANNER_INFO,"Im Laborscanner wird das Modell von allen Seiten mit Licht abgetastet. Bei Sägemodellen scannt man den Stumpf zusätzlich einzeln, damit die Präparationsgrenze ganz genau erfasst wird. Heraus kommt derselbe Datensatz, den ein Intraoralscanner liefern würde – ab hier geht es digital weiter."
+MATERIAL_DIE_STONE_NAME,Superhartgips „Steinhart Gold“
+PRACTICE_BOHRMANN_ANALOG_1,Abdruck ist unterwegs. So ein Scanner-Ding kommt mir nicht ins Haus.
+PRACTICE_BOHRMANN_ANALOG_2,"Ich hab's lieber, wenn ich was in der Hand habe. Abdruck kommt per Kurier."
+PRACTICE_KARIES_ANALOG_1,Unser Intraoralscanner macht gerade ein Update. Seit Dienstag. Wir schicken mal klassisch einen Abdruck.
+PRACTICE_STRAHLEMANN_ANALOG_1,"Unser neuer Scanner ist noch in der Folie. Bis dahin: Abdruck – edel verpackt, versteht sich."

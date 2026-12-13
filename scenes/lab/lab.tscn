@@ -18,6 +18,9 @@
 [ext_resource type="PackedScene" path="res://scenes/stations/printer_station.tscn" id="28_printer_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/curing_station.tscn" id="29_curing_station"]
 [ext_resource type="Resource" path="res://data/upgrades/printer.tres" id="30_printer"]
+[ext_resource type="PackedScene" path="res://scenes/stations/plaster_station.tscn" id="31_plaster_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/model_station.tscn" id="32_model_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/lab_scanner_station.tscn" id="33_lab_scanner_station"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.42, 0.47, 0.52, 1)
@@ -311,6 +314,15 @@ required_upgrade = ExtResource("30_printer")
 [node name="CuringStation" parent="Stations" instance=ExtResource("29_curing_station")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, -3.35)
 required_upgrade = ExtResource("30_printer")
+
+[node name="PlasterStation" parent="Stations" instance=ExtResource("31_plaster_station")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.7, 0, 4.55)
+
+[node name="ModelStation" parent="Stations" instance=ExtResource("32_model_station")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.1, 0, 4.55)
+
+[node name="LabScannerStation" parent="Stations" instance=ExtResource("33_lab_scanner_station")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.5, 0, 4.55)
 
 [node name="OrderBoard" parent="." instance=ExtResource("20_board")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.65, -4.97)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_intana"]
+
+[resource]
+script = ExtResource("1_intana")
+id = &"intake"
+display_name = "STATION_INTAKE_NAME"
+insert_action = "STATION_INTAKE_ACTION"
+info_text = "STATION_INTAKE_INFO"
+input_state = 0
+output_state = 8
+manual_minutes = 5.0

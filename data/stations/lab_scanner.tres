@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_scanner"]
+
+[resource]
+script = ExtResource("1_scanner")
+id = &"lab_scanner"
+display_name = "STATION_LAB_SCANNER_NAME"
+insert_action = "STATION_LAB_SCANNER_ACTION"
+info_text = "STATION_LAB_SCANNER_INFO"
+input_state = 10
+output_state = 1
+manual_minutes = 3.0
+machine_minutes = 12.0
+power_cost_per_hour = 0.3

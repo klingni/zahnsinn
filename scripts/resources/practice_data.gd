@@ -13,6 +13,8 @@ extends Resource
 @export_range(0, 100) var min_reputation: int = 0
 ## Übersetzungsschlüssel für Humor-Sprüche beim Auftragseingang.
 @export var quotes: PackedStringArray = PackedStringArray()
+## Sprüche, wenn statt eines Scans ein Abdruck kommt.
+@export var analog_quotes: PackedStringArray = PackedStringArray()
 ## Sprüche bei einer Reklamation (Neuanfertigung).
 @export var complaint_quotes: PackedStringArray = PackedStringArray()
 ## Sprüche, wenn der Liefertermin verpasst wurde.

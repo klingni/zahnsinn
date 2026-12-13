@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_stone"]
+
+[resource]
+script = ExtResource("1_stone")
+id = &"die_stone"
+display_name = "MATERIAL_DIE_STONE_NAME"
+cost_per_unit = 3
+preview_color = Color(0.86, 0.72, 0.45, 1)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_plaster"]
+[ext_resource type="Resource" path="res://data/materials/die_stone.tres" id="2_plaster"]
+
+[resource]
+script = ExtResource("1_plaster")
+id = &"plaster"
+display_name = "STATION_PLASTER_NAME"
+insert_action = "STATION_PLASTER_ACTION"
+info_text = "STATION_PLASTER_INFO"
+input_state = 8
+output_state = 9
+manual_minutes = 10.0
+machine_minutes = 45.0
+capacity = 3
+consumed_material = ExtResource("2_plaster")

@@ -10,6 +10,10 @@
 [ext_resource type="Resource" path="res://data/stations/glazing.tres" id="8_wjwfl"]
 [ext_resource type="Resource" path="res://data/stations/shipping.tres" id="9_ihnnb"]
 
+[ext_resource type="Resource" path="res://data/stations/intake_analog.tres" id="20_analog"]
+[ext_resource type="Resource" path="res://data/stations/plaster.tres" id="21_analog"]
+[ext_resource type="Resource" path="res://data/stations/model.tres" id="22_analog"]
+[ext_resource type="Resource" path="res://data/stations/lab_scanner.tres" id="23_analog"]
 [resource]
 script = ExtResource("1_3h7ga")
 id = &"zirconia_crown"
@@ -25,3 +29,5 @@ shade_weights = Dictionary[String, int]({
 })
 steps = Array[ExtResource("2_s7jcj")]([ExtResource("3_02p0l"), ExtResource("4_3ibsl"), ExtResource("5_qlkxa"), ExtResource("6_rtaa8"), ExtResource("7_1bdgp"), ExtResource("8_wjwfl"), ExtResource("9_ihnnb")])
 teeth = Array[int]([14, 15, 16, 17, 24, 25, 26, 27, 34, 35, 36, 37, 44, 45, 46, 47])
+analog_steps = Array[ExtResource("2_s7jcj")]([ExtResource("20_analog"), ExtResource("21_analog"), ExtResource("22_analog"), ExtResource("23_analog")])
+analog_surcharge = 30

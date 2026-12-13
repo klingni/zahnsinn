@@ -105,3 +105,11 @@ func test_day_stats_profit_includes_running_costs() -> void:
 	assert_eq(stats.get_total_costs(), 198)
 	assert_eq(stats.get_profit(), 162)
 	assert_eq(stats.get_reputation_delta(), 3)
+
+
+func test_impression_adds_model_surcharge() -> void:
+	assert_eq(
+		OrderRules.calculate_payment(CROWN, BOHRMANN, false, false, true),
+		CROWN.base_price + CROWN.analog_surcharge
+	)
+	assert_gt(CROWN.analog_surcharge, 0)

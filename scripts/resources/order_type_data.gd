@@ -21,6 +21,8 @@ extends Resource
 ## wenn die Praxis einen Abdruck schickt. Der letzte muss `SCAN` erzeugen.
 ## Leer = nur digital möglich.
 @export var analog_steps: Array[StationData] = []
+## Aufpreis für die Modellherstellung, wenn ein Abdruck kommt.
+@export_range(0, 1000, 1, "suffix:€") var analog_surcharge: int = 0
 ## Wie häufig dieser Auftragstyp im Vergleich zu anderen bestellt wird.
 @export_range(0, 100) var order_weight: int = 10
 ## Wird erst bestellt, wenn dieser Ausbau gekauft wurde (z. B. 3D-Drucker).

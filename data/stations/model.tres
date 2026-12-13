@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_model"]
+
+[resource]
+script = ExtResource("1_model")
+id = &"model"
+display_name = "STATION_MODEL_NAME"
+insert_action = "STATION_MODEL_ACTION"
+info_text = "STATION_MODEL_INFO"
+input_state = 9
+output_state = 10
+manual_minutes = 25.0
+is_craft_step = true

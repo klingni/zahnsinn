@@ -16,6 +16,8 @@ Im Shop lassen sich auch Mitarbeiter einstellen (Azubi, Geselle, Meister). Sie a
 
 Manche Praxen schicken statt eines Scans einen Abdruck: Der wird ausgegossen, zum Sägemodell verarbeitet und im Laborscanner digitalisiert. Mit dem 3D-Drucker kommen gedruckte Aufbissschienen dazu. Kurze Minispiele (Gips anmischen, Krone in der Ronde platzieren, Farbnahme) bestimmen die Qualität; sie lassen sich im Pausenmenü abschalten. Ab und zu passiert etwas: Stromausfall, Fräserbruch, Lieferverzug – oder ein Zahnarzt steht persönlich in der Tür.
 
+Wer neu anfängt, wird am ersten Tag von Meister Zahnrad durch eine komplette Krone geführt (im Hauptmenü abwählbar). Das Spiel gibt es auf Deutsch und Englisch; Lautstärke, Maus-Empfindlichkeit, Schatten und 3D-Auflösung lassen sich in den Einstellungen anpassen.
+
 ## Steuerung
 
 | Taste | Aktion |
@@ -26,7 +28,7 @@ Manche Praxen schicken statt eines Scans einen Abdruck: Der wird ausgegossen, zu
 | `Q` | Werkstück ablegen |
 | `I` | Infotext „So ist das in echt“ zur Station |
 | `Tab` | Auftragstafel |
-| `Esc` / `P` | Pause (dort auch Zeitfaktor und Minispiele an/aus) |
+| `Esc` / `P` | Pause (dort auch Zeitfaktor, Minispiele an/aus, Einstellungen) |
 
 ## Entwicklung
 
@@ -63,12 +65,14 @@ Bei jedem Push auf `main` baut eine GitHub Action den Web-Export und veröffentl
 ## Projektstruktur
 
 ```
-autoload/     Globale Singletons (EventBus, TimeManager, GameState, OrderManager, SaveManager)
+autoload/     Globale Singletons (EventBus, TimeManager, GameState, OrderManager, SaveManager, Settings, SoundBoard)
 data/         Inhalte als .tres-Ressourcen
 scenes/       Spieler, Stationen, Werkstücke, Labor, UI
 scripts/      Custom-Resource-Klassen und Komponenten
 localization/ Übersetzungen (CSV)
 tests/        GUT-Tests
+audio/        Geräusche (erzeugt mit tools/generate_sounds.py)
+tools/        Generatoren für Geräusche und Low-Poly-Modelle
 docs/         Roadmap
 ```
 

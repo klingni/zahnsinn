@@ -84,7 +84,7 @@ Ziel: Ein kompletter Auftrag lässt sich in einem Arbeitstag durchspielen.
 
 ## Etappe 5 – Feinschliff
 
-- [ ] Eigene Low-Poly-Modelle, Sounds (Fräsgeräusch, Ofen-Piepen, Telefon)
-- [ ] Tutorial / erster Arbeitstag mit Anleitung
-- [ ] Englische Übersetzung
-- [ ] Einstellungen (Grafik, Maus-Empfindlichkeit, Lautstärke)
+- [x] Eigene Low-Poly-Modelle, Sounds (Fräsgeräusch, Ofen-Piepen, Telefon)
+- [x] Tutorial / erster Arbeitstag mit Anleitung
+- [x] Englische Übersetzung
+- [x] Einstellungen (Grafik, Maus-Empfindlichkeit, Lautstärke)

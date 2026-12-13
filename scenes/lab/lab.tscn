@@ -15,6 +15,9 @@
 [ext_resource type="Resource" path="res://data/upgrades/annex_cad.tres" id="25_annex_cad"]
 [ext_resource type="Resource" path="res://data/upgrades/annex_finishing.tres" id="26_annex_finishing"]
 [ext_resource type="Resource" path="res://data/upgrades/annex_glazing.tres" id="27_annex_glazing"]
+[ext_resource type="PackedScene" path="res://scenes/stations/printer_station.tscn" id="28_printer_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/curing_station.tscn" id="29_curing_station"]
+[ext_resource type="Resource" path="res://data/upgrades/printer.tres" id="30_printer"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.42, 0.47, 0.52, 1)
@@ -300,6 +303,14 @@ required_upgrade = ExtResource("26_annex_finishing")
 [node name="GlazingStation2" parent="Stations" instance=ExtResource("6_glazing_station")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, 8.1)
 required_upgrade = ExtResource("27_annex_glazing")
+
+[node name="PrinterStation" parent="Stations" instance=ExtResource("28_printer_station")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, -4.55)
+required_upgrade = ExtResource("30_printer")
+
+[node name="CuringStation" parent="Stations" instance=ExtResource("29_curing_station")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, -3.35)
+required_upgrade = ExtResource("30_printer")
 
 [node name="OrderBoard" parent="." instance=ExtResource("20_board")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.65, -4.97)

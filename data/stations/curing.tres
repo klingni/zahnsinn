@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_curing"]
+
+[resource]
+script = ExtResource("1_curing")
+id = &"curing"
+display_name = "STATION_CURING_NAME"
+insert_action = "STATION_CURING_ACTION"
+info_text = "STATION_CURING_INFO"
+input_state = 11
+output_state = 12
+manual_minutes = 5.0
+machine_minutes = 20.0
+capacity = 4
+power_cost_per_hour = 0.8

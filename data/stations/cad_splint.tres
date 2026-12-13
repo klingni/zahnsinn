@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_cadspl"]
+
+[resource]
+script = ExtResource("1_cadspl")
+id = &"cad"
+display_name = "STATION_CAD_NAME"
+insert_action = "STATION_CAD_SPLINT_ACTION"
+info_text = "STATION_CAD_INFO"
+input_state = 1
+output_state = 2
+manual_minutes = 20.0
+is_craft_step = true

@@ -178,7 +178,9 @@ func _announce_arrival(order: Order) -> void:
 		)
 	else:
 		EventBus.notification_posted.emit(
-			tr("MSG_ORDER_RECEIVED") % [practice_name, _pick_quote(order.practice.quotes)]
+			tr("MSG_ORDER_RECEIVED") % [
+				practice_name, OrderText.describe_work(order), _pick_quote(order.practice.quotes)
+			]
 		)
 
 

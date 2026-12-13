@@ -83,3 +83,22 @@ func test_remake_copies_order_and_is_due_next_day() -> void:
 		remake.deadline,
 		GameClock.to_absolute_minute(DAY + 2, OrderGenerator.REMAKE_DEADLINE_MINUTE)
 	)
+
+
+func test_splint_orders_need_printer() -> void:
+	var printer: UpgradeData = CONTENT.find_upgrade(&"printer")
+	for i: int in 50:
+		assert_false(generator.pick_order_type([]).required_upgrade != null, "Ohne Drucker keine Schienen")
+	var seen_splint: bool = false
+	for i: int in 200:
+		if generator.pick_order_type([printer.id]).id == &"splint":
+			seen_splint = true
+	assert_true(seen_splint, "Mit Drucker kommen auch Schienen")
+
+
+func test_splint_has_jaw_and_no_shade() -> void:
+	var splint: OrderTypeData = CONTENT.find_order_type(&"splint")
+	for i: int in 20:
+		var order: Order = generator.create_order(DAY, 50, false, splint)
+		assert_eq(order.shade, "")
+		assert_true(order.tooth == OrderText.FDI_UPPER_JAW or order.tooth == OrderText.FDI_LOWER_JAW)

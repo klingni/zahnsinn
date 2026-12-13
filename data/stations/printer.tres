@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_printer"]
+[ext_resource type="Resource" path="res://data/materials/resin_splint.tres" id="2_printer"]
+
+[resource]
+script = ExtResource("1_printer")
+id = &"printer"
+display_name = "STATION_PRINTER_NAME"
+insert_action = "STATION_PRINTER_ACTION"
+info_text = "STATION_PRINTER_INFO"
+input_state = 2
+output_state = 11
+manual_minutes = 5.0
+machine_minutes = 90.0
+capacity = 4
+power_cost_per_hour = 0.5
+consumed_material = ExtResource("2_printer")

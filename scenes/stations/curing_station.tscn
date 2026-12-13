@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/stations/station.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/stations/curing.tres" id="2_data"]
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.85, 0.87, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="mesh_body"]
+material = SubResource("mat_body")
+size = Vector3(1.2, 0.9, 0.7)
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(1.2, 0.9, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="mat_decor_0"]
+albedo_color = Color(0.95, 0.95, 0.97, 1)
+
+[sub_resource type="BoxMesh" id="mesh_decor_0"]
+material = SubResource("mat_decor_0")
+size = Vector3(0.32, 0.34, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="mat_decor_1"]
+albedo_color = Color(0.55, 0.3, 0.95, 1)
+
+[sub_resource type="BoxMesh" id="mesh_decor_1"]
+material = SubResource("mat_decor_1")
+size = Vector3(0.22, 0.18, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_decor_2"]
+transparency = 1
+albedo_color = Color(0.6, 0.8, 0.95, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_decor_2"]
+material = SubResource("mat_decor_2")
+size = Vector3(0.26, 0.26, 0.26)
+
+[node name="CuringStation" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Body" parent="."]
+mesh = SubResource("mesh_body")
+
+[node name="Collision" parent="."]
+shape = SubResource("shape_body")
+
+[node name="SlotAnchor" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.9, 0.1)
+
+[node name="Display" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+
+[node name="Decor1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.07, -0.12)
+mesh = SubResource("mesh_decor_0")
+
+[node name="Decor2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.1, 0.045)
+mesh = SubResource("mesh_decor_1")
+
+[node name="Decor3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.03, -0.12)
+mesh = SubResource("mesh_decor_2")

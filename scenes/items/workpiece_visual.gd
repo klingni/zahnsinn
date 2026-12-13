@@ -19,6 +19,19 @@ const GREEN_STATE_COLOR: Color = Color(0.98, 0.98, 0.96)
 ## Weißling ist vor dem Sintern um diesen Faktor größer.
 const UNSINTERED_SCALE: float = 1.25
 const LID_COLOR: Color = Color(0.85, 0.75, 0.55)
+## Abformlöffel (Metall) mit farbigem Abformmaterial.
+const TRAY_COLOR: Color = Color(0.7, 0.72, 0.75)
+const IMPRESSION_COLOR: Color = Color(0.45, 0.75, 0.65)
+## Superhartgips (Klasse IV) ist oft goldbraun oder elfenbeinfarben.
+const STONE_COLOR: Color = Color(0.86, 0.72, 0.45)
+const MODEL_SIZE: Vector3 = Vector3(0.12, 0.035, 0.08)
+const DIE_GAP: float = 0.008
+## Hufeisenform der Schiene aus drei Balken.
+const SPLINT_BAR: Vector3 = Vector3(0.11, 0.012, 0.02)
+const SPLINT_ARM: Vector3 = Vector3(0.02, 0.012, 0.08)
+const SPLINT_RAW_COLOR: Color = Color(0.75, 0.85, 0.95, 0.75)
+const SPLINT_CLEAR_COLOR: Color = Color(0.9, 0.95, 1.0, 0.55)
+const SUPPORT_HEIGHT: float = 0.02
 const LABEL_FONT_SIZE: int = 32
 const LABEL_PIXEL_SIZE: float = 0.002
 const LABEL_HEIGHT: float = 0.09
@@ -70,6 +83,18 @@ func show_workpiece(workpiece: Workpiece) -> void:
 			_add_crown(material_color, 1.0, false)
 		Workpiece.State.GLAZED:
 			_add_crown(material_color, 1.0, true)
+		Workpiece.State.IMPRESSION:
+			_add_impression()
+		Workpiece.State.CAST:
+			_add_model(false)
+		Workpiece.State.DIE_MODEL:
+			_add_model(true)
+		Workpiece.State.PRINTED:
+			_add_splint(SPLINT_RAW_COLOR, true, false)
+		Workpiece.State.CURED:
+			_add_splint(SPLINT_CLEAR_COLOR, true, false)
+		Workpiece.State.POLISHED:
+			_add_splint(SPLINT_CLEAR_COLOR, false, true)
 		Workpiece.State.SHIPPED:
 			var lid: MeshInstance3D = _make_box(
 				Vector3(BOX_SIZE.x, 0.01, BOX_SIZE.z), _make_material(LID_COLOR)
@@ -108,6 +133,51 @@ func _add_crown(color: Color, crown_scale: float, glossy: bool) -> void:
 	crown.scale = Vector3.ONE * crown_scale
 	crown.position.y = CROWN_HEIGHT * 0.5 * crown_scale
 	_content.add_child(crown)
+
+
+func _add_impression() -> void:
+	var tray: MeshInstance3D = _make_box(MODEL_SIZE * Vector3(1.0, 0.5, 1.0), _make_material(TRAY_COLOR))
+	tray.position.y = MODEL_SIZE.y * 0.25
+	_content.add_child(tray)
+	var mass: MeshInstance3D = _make_box(MODEL_SIZE * Vector3(0.85, 0.4, 0.8), _make_material(IMPRESSION_COLOR))
+	mass.position.y = MODEL_SIZE.y * 0.6
+	_content.add_child(mass)
+
+
+## Gipsmodell; als Sägemodell in Segmente mit herausnehmbarem Stumpf geteilt.
+func _add_model(sawn: bool) -> void:
+	var material: StandardMaterial3D = _make_material(STONE_COLOR)
+	if not sawn:
+		var block: MeshInstance3D = _make_box(MODEL_SIZE, material)
+		block.position.y = MODEL_SIZE.y * 0.5
+		_content.add_child(block)
+		return
+	var segment: Vector3 = Vector3((MODEL_SIZE.x - 2.0 * DIE_GAP) / 3.0, MODEL_SIZE.y, MODEL_SIZE.z)
+	for i: int in 3:
+		var piece: MeshInstance3D = _make_box(segment, material)
+		piece.position = Vector3((i - 1) * (segment.x + DIE_GAP), segment.y * 0.5, 0.0)
+		# Der mittlere Stumpf steht etwas höher – er ist herausnehmbar.
+		if i == 1:
+			piece.position.y += DIE_GAP
+		_content.add_child(piece)
+
+
+func _add_splint(color: Color, with_supports: bool, glossy: bool) -> void:
+	var material: StandardMaterial3D = _make_material(color)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.roughness = 0.05 if glossy else 0.6
+	var lift: float = SUPPORT_HEIGHT if with_supports else 0.0
+	var front: MeshInstance3D = _make_box(SPLINT_BAR, material)
+	front.position = Vector3(0.0, lift + SPLINT_BAR.y * 0.5, SPLINT_ARM.z * 0.5)
+	_content.add_child(front)
+	for side: float in [-1.0, 1.0]:
+		var arm: MeshInstance3D = _make_box(SPLINT_ARM, material)
+		arm.position = Vector3(side * (SPLINT_BAR.x - SPLINT_ARM.x) * 0.5, lift + SPLINT_ARM.y * 0.5, 0.0)
+		_content.add_child(arm)
+		if with_supports:
+			var support: MeshInstance3D = _make_box(Vector3(0.004, SUPPORT_HEIGHT, 0.004), material)
+			support.position = Vector3(arm.position.x, SUPPORT_HEIGHT * 0.5, 0.0)
+			_content.add_child(support)
 
 
 func _make_disc(color: Color) -> MeshInstance3D:

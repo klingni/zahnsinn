@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OrderTypeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/order_type_data.gd" id="1_splint"]
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="2_splint"]
+[ext_resource type="Resource" path="res://data/stations/intake.tres" id="3_splint"]
+[ext_resource type="Resource" path="res://data/stations/cad_splint.tres" id="4_splint"]
+[ext_resource type="Resource" path="res://data/stations/printer.tres" id="5_splint"]
+[ext_resource type="Resource" path="res://data/stations/curing.tres" id="6_splint"]
+[ext_resource type="Resource" path="res://data/stations/finishing_splint.tres" id="7_splint"]
+[ext_resource type="Resource" path="res://data/stations/shipping_splint.tres" id="8_splint"]
+[ext_resource type="Resource" path="res://data/upgrades/printer.tres" id="9_splint"]
+
+[resource]
+script = ExtResource("1_splint")
+id = &"splint"
+display_name = "ORDER_SPLINT_NAME"
+short_name = "ORDER_SPLINT_SHORT"
+base_price = 190
+steps = Array[ExtResource("2_splint")]([ExtResource("3_splint"), ExtResource("4_splint"), ExtResource("5_splint"), ExtResource("6_splint"), ExtResource("7_splint"), ExtResource("8_splint")])
+order_weight = 4
+required_upgrade = ExtResource("9_splint")
+teeth = Array[int]([1, 1, 1, 2])
+uses_shade = false

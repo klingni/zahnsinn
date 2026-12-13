@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_resin"]
+
+[resource]
+script = ExtResource("1_resin")
+id = &"resin_splint"
+display_name = "MATERIAL_RESIN_SPLINT_NAME"
+cost_per_unit = 9
+preview_color = Color(0.82, 0.9, 0.95, 1)

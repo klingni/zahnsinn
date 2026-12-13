@@ -13,13 +13,13 @@ STATION_INTAKE_ACTION,Neuen Auftrag annehmen
 STATION_INTAKE_INFO,"Die Zahnarztpraxis scannt die beschliffenen (präparierten) Zähne mit einem Intraoralscanner und schickt die Daten zusammen mit dem Auftrag – Zahn, Zahnfarbe, Material, Liefertermin – digital ins Labor. Der Zahntechniker prüft zuerst, ob Präparationsgrenze, Gegenkiefer und Biss sauber erfasst sind. Den Auftragszettel legt er in eine Arbeitskiste, die den Auftrag durchs ganze Labor begleitet."
 STATION_CAD_NAME,CAD-Arbeitsplatz „KronCAD Pro“
 STATION_CAD_ACTION,Krone konstruieren
-STATION_CAD_INFO,"Am Computer wird die Krone konstruiert: Präparationsgrenze festlegen, eine passende Zahnform aus der Bibliothek einsetzen und anpassen, Kontakte zu den Nachbarzähnen und zum Gegenkiefer einstellen. Dabei muss der Zahntechniker auf die Mindestwandstärken des Materials achten, sonst bricht die Krone später."
+STATION_CAD_INFO,"Am Computer wird die Krone konstruiert: Präparationsgrenze festlegen, eine passende Zahnform aus der Bibliothek einsetzen und anpassen, Kontakte zu den Nachbarzähnen und zum Gegenkiefer einstellen. Dabei muss der Zahntechniker auf die Mindestwandstärken des Materials achten, sonst bricht die Krone später. Bei einer Aufbissschiene legt er Einschubrichtung und Schienendicke fest und gestaltet die Oberfläche so, dass der Gegenkiefer gleichmäßig aufbeißt."
 STATION_MILLING_NAME,Fräsmaschine „Fräsident“
 STATION_MILLING_ACTION,Rohling wählen und fräsen
 STATION_MILLING_INFO,"In der CAM-Software wird die Krone in einer runden Zirkonscheibe (Ronde) platziert und mit kleinen Haltestegen versehen. Dann fräst die Maschine sie aus dem vorgesinterten, kreideweichen Zirkonoxid – deutlich größer als am Ende, denn Zirkon schrumpft beim Sintern um rund 20–25 %. Die Ronde wird passend zur Zahnfarbe gewählt; bei mehrschichtigen Ronden verläuft die Farbe wie beim natürlichen Zahn."
 STATION_FINISHING_NAME,Ausarbeitungsplatz
 STATION_FINISHING_ACTION,Krone heraustrennen und versäubern
-STATION_FINISHING_INFO,"Die Krone wird aus der Ronde herausgetrennt, die Ansätze der Haltestege werden vorsichtig verschliffen und die Oberfläche geglättet. Im ungesinterten Zustand – dem sogenannten Weißling – ist Zirkon weich wie Kreide. Ein falscher Handgriff, und die Krone ist hin."
+STATION_FINISHING_INFO,"Die Krone wird aus der Ronde herausgetrennt, die Ansätze der Haltestege werden vorsichtig verschliffen und die Oberfläche geglättet. Im ungesinterten Zustand – dem sogenannten Weißling – ist Zirkon weich wie Kreide. Ein falscher Handgriff, und die Krone ist hin. Gedruckte Schienen werden hier von den Stützen befreit, versäubert und am Poliermotor auf Hochglanz gebracht."
 STATION_SINTERING_NAME,Sinterofen „Sinter-Klaus 2000“
 STATION_SINTERING_ACTION,Krone in den Sinterofen legen
 STATION_SINTERING_INFO,"Bei rund 1.450–1.550 °C wird das Zirkonoxid dicht gesintert. Erst dabei bekommt es seine enorme Festigkeit und schrumpft auf die endgültige Größe. Klassische Sinterprogramme dauern viele Stunden, Speed-Programme deutlich kürzer. Weil der Ofen mehrere Arbeiten gleichzeitig fasst, sammelt man gern ein paar Kronen, bevor man ihn startet."
@@ -62,7 +62,7 @@ HUD_HAND_EMPTY,Hände frei
 HUD_HAND,In der Hand: Auftrag #%d – %s
 HUD_HAND_MATERIAL,Rohling %s
 HUD_QUALITY,Qualität %d
-MSG_ORDER_RECEIVED,Neuer Auftrag von %s: „%s“
+MSG_ORDER_RECEIVED,Neuer Auftrag von %s (%s): „%s“
 MSG_ORDER_SHIPPED,Auftrag #%d versendet: +%d € (Qualität %d)
 MSG_WRONG_SHADE,"Hmm … Rohling %s, bestellt war %s. Das wird man sehen."
 MSG_DROPPED,Auftrag #%d abgelegt
@@ -194,3 +194,23 @@ ORDER_TOOTH,Zahn %d
 ORDER_JAW_UPPER,Oberkiefer
 ORDER_JAW_LOWER,Unterkiefer
 ORDER_TAG_ANALOG,Abdruck
+STATE_IMPRESSION,Abdruck
+STATE_CAST,Gipsmodell
+STATE_DIE_MODEL,Sägemodell
+STATE_PRINTED,Gedruckt
+STATE_CURED,Nachbelichtet
+STATE_POLISHED,Poliert
+ORDER_SPLINT_NAME,Aufbissschiene (gedruckt)
+ORDER_SPLINT_SHORT,Aufbissschiene
+STATION_CAD_SPLINT_ACTION,Schiene konstruieren
+STATION_PRINTER_NAME,3D-Drucker „Schichtwerk 3000“
+STATION_PRINTER_ACTION,Schiene drucken
+STATION_PRINTER_INFO,"Im Slicer wird die Schiene schräg auf der Bauplattform ausgerichtet und mit feinen Stützen versehen. Dann härtet der Drucker flüssiges Kunststoffharz Schicht für Schicht mit UV-Licht aus – jede Schicht nur einen Bruchteil eines Millimeters dick. Weil mehrere Schienen auf die Plattform passen, lohnt es sich, ein paar zu sammeln."
+STATION_CURING_NAME,Wasch- & Lichtstation „Härtefall“
+STATION_CURING_ACTION,Schiene waschen und nachbelichten
+STATION_CURING_INFO,"Frisch aus dem Drucker ist die Schiene noch mit flüssigem Harz benetzt und nicht vollständig ausgehärtet. Sie wird in Isopropanol gewaschen, getrocknet und dann im Lichtgerät nachbelichtet. Erst danach hat der Kunststoff seine endgültige Festigkeit und ist für den Mund geeignet – vorher hat er dort nichts verloren."
+STATION_FINISHING_SPLINT_ACTION,Schiene ausarbeiten und polieren
+STATION_SHIPPING_SPLINT_ACTION,Schiene prüfen und versenden
+MATERIAL_RESIN_SPLINT_NAME,Schienenharz „Beißfest“ klar
+UPGRADE_PRINTER_NAME,3D-Drucker „Schichtwerk 3000“
+UPGRADE_PRINTER_DESC,"Druckt Aufbissschienen aus Kunststoffharz, samt Wasch- und Lichtstation. Ab jetzt bestellen Praxen auch Schienen für ihre nächtlichen Zähneknirscher."

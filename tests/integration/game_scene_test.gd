@@ -47,12 +47,16 @@ func station(node_name: String) -> Station:
 
 
 ## Fügt einen wartenden Auftrag mit bekannten Werten hinzu.
-func add_waiting_order(shade: String = "A2", is_rush: bool = false) -> Order:
+## `order_type` = null: Zirkonkrone.
+func add_waiting_order(
+	shade: String = "A2", is_rush: bool = false, order_type: OrderTypeData = null, is_analog: bool = false
+) -> Order:
 	var order: Order = Order.new()
-	order.order_type = CONTENT.order_types[0]
+	order.order_type = order_type if order_type != null else CONTENT.order_types[0]
 	order.practice = CONTENT.practices[0]
-	order.tooth = 36
-	order.shade = shade
+	order.tooth = 36 if order.order_type.uses_shade else OrderText.FDI_UPPER_JAW
+	order.shade = shade if order.order_type.uses_shade else ""
+	order.is_analog = is_analog
 	order.is_rush = is_rush
 	order.status = Order.Status.WAITING
 	order.arrival = TimeManager.get_absolute_minute()
@@ -75,6 +79,18 @@ func work_at(target: Station, minutes: float) -> void:
 	target._on_operator_zone_body_exited(player)
 	assert_true(target.processor.has_finished_job(), "%s sollte fertig sein" % target.name)
 	target.interact(player)
+
+
+## Legt das Werkstück aus der Hand ein und arbeitet so lange, wie sein
+## Arbeitsschritt an dieser Station dauert (Schrittvarianten haben eigene Zeiten).
+func process_held_at(target: Station) -> void:
+	assert_true(player.is_holding(), "Spieler sollte ein Werkstück tragen")
+	var step: StationData = target.processor.get_step_for(player.held)
+	assert_not_null(step, "%s sollte das Werkstück annehmen" % target.name)
+	if step == null:
+		return
+	target.interact(player)
+	work_at(target, step.get_total_minutes())
 
 
 ## Nimmt den nächsten Auftrag am Auftragseingang an (Werkstück SCAN in der Hand).

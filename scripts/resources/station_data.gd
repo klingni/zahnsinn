@@ -41,6 +41,14 @@ extends Resource
 ## Qualitätsabzug bei völlig stumpfem Werkzeug.
 @export_range(0, 50) var tool_wear_max_penalty: int = 0
 
+@export_group("Geräusche")
+## Schleife während der Handarbeit (z. B. Tastatur, Handstück).
+@export var manual_sound: AudioStream
+## Schleife, solange die Maschine läuft (z. B. Fräsen, Ofenbrummen).
+@export var machine_sound: AudioStream
+## Einmal, wenn ein Werkstück fertig ist (z. B. Piepen der Maschine).
+@export var finish_sound: AudioStream
+
 @export_group("Automatisierung")
 ## Werkstücke werden nacheinander statt gleichzeitig bearbeitet (Magazin).
 @export var sequential: bool = false

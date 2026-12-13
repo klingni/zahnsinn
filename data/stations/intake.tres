@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StationData" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_qnph3"]
+[ext_resource type="AudioStream" path="res://audio/loop_keyboard.wav" id="snd_loop_keyboard"]
 
 [resource]
 script = ExtResource("1_qnph3")
@@ -9,3 +10,4 @@ display_name = "STATION_INTAKE_NAME"
 insert_action = "STATION_INTAKE_ACTION"
 info_text = "STATION_INTAKE_INFO"
 manual_minutes = 5.0
+manual_sound = ExtResource("snd_loop_keyboard")

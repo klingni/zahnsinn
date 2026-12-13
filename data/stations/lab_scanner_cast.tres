@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="StationData" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_scancast"]
+[ext_resource type="AudioStream" path="res://audio/loop_keyboard.wav" id="snd_loop_keyboard"]
+[ext_resource type="AudioStream" path="res://audio/loop_scanner.wav" id="snd_loop_scanner"]
+[ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="snd_machine_done"]
 
 [resource]
 script = ExtResource("1_scancast")
@@ -13,3 +16,6 @@ output_state = 1
 manual_minutes = 3.0
 machine_minutes = 12.0
 power_cost_per_hour = 0.3
+manual_sound = ExtResource("snd_loop_keyboard")
+machine_sound = ExtResource("snd_loop_scanner")
+finish_sound = ExtResource("snd_machine_done")

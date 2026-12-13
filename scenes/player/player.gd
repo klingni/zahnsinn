@@ -3,6 +3,8 @@ extends CharacterBody3D
 ## First-Person-Spieler: Bewegung, Maus-Look, Interaktion und ein Werkstück in der Hand.
 
 const DROPPED_WORKPIECE_SCENE: PackedScene = preload("res://scenes/items/dropped_workpiece.tscn")
+const STEP_SOUND: AudioStream = preload("res://audio/step.wav")
+const STEP_VOLUME_DB: float = -10.0
 
 @export var walk_speed: float = 3.5
 @export var acceleration: float = 12.0
@@ -12,6 +14,11 @@ const DROPPED_WORKPIECE_SCENE: PackedScene = preload("res://scenes/items/dropped
 @export var drop_distance: float = 0.8
 ## Kleiner Abstand über der Fläche beim Ablegen, damit nichts im Tisch steckt.
 @export var drop_surface_offset: float = 0.005
+## Schrittlänge für die Schrittgeräusche.
+@export var step_length: float = 0.7
+## Zufällige Tonhöhen-Abweichung der Schritte, damit sie nicht mechanisch klingen.
+@export var step_pitch_variation: float = 0.12
+
 
 var held: Workpiece
 ## Wird von der Hauptszene abgeschaltet, solange ein Menü offen ist.
@@ -22,6 +29,8 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _current_interactable: Interactable
 var _last_title: String = ""
 var _last_prompt: String = ""
+var _step_distance: float = 0.0
+var _step_player: AudioStreamPlayer
 
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera/InteractionRay
@@ -30,6 +39,11 @@ var _last_prompt: String = ""
 
 func _ready() -> void:
 	_hand_visual.visible = false
+	_step_player = AudioStreamPlayer.new()
+	_step_player.stream = STEP_SOUND
+	_step_player.bus = &"Effects"
+	_step_player.volume_db = STEP_VOLUME_DB
+	add_child(_step_player)
 
 
 func set_input_enabled(value: bool) -> void:
@@ -73,6 +87,19 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, target.z, acceleration * delta)
 	move_and_slide()
+	_update_steps(delta)
+
+
+func _update_steps(delta: float) -> void:
+	var speed: float = Vector2(velocity.x, velocity.z).length()
+	if not is_on_floor() or speed < 0.1:
+		_step_distance = 0.0
+		return
+	_step_distance += speed * delta
+	if _step_distance >= step_length:
+		_step_distance -= step_length
+		_step_player.pitch_scale = 1.0 + randf_range(-step_pitch_variation, step_pitch_variation)
+		_step_player.play()
 
 
 func _process(_delta: float) -> void:

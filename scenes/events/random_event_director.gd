@@ -160,6 +160,7 @@ func _start_dentist_visit() -> void:
 	_visitor.practice = practice
 	visitor_spot.add_child(_visitor)
 	_visitor.talked_to.connect(_on_visitor_talked_to)
+	EventBus.sound_requested.emit(&"door_bell")
 	_post(plan.event.start_message, [_dentist_name()])
 
 

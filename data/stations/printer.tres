@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_printer"]
 [ext_resource type="Resource" path="res://data/materials/resin_splint.tres" id="2_printer"]
+[ext_resource type="AudioStream" path="res://audio/loop_printer.wav" id="snd_loop_printer"]
+[ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="snd_machine_done"]
 
 [resource]
 script = ExtResource("1_printer")
@@ -16,3 +18,5 @@ machine_minutes = 90.0
 capacity = 4
 power_cost_per_hour = 0.5
 consumed_material = ExtResource("2_printer")
+machine_sound = ExtResource("snd_loop_printer")
+finish_sound = ExtResource("snd_machine_done")

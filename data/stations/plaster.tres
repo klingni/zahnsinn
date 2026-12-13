@@ -4,6 +4,8 @@
 [ext_resource type="Resource" path="res://data/materials/die_stone.tres" id="2_plaster"]
 
 [ext_resource type="Resource" path="res://data/minigames/plaster_mix.tres" id="3_plaster"]
+[ext_resource type="AudioStream" path="res://audio/loop_vibrator.wav" id="snd_loop_vibrator"]
+
 [resource]
 script = ExtResource("1_plaster")
 id = &"plaster"
@@ -18,3 +20,4 @@ capacity = 3
 consumed_material = ExtResource("2_plaster")
 needs_power = false
 minigame = ExtResource("3_plaster")
+manual_sound = ExtResource("snd_loop_vibrator")

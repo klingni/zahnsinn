@@ -3,6 +3,10 @@
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_105cy"]
 
 [ext_resource type="Resource" path="res://data/minigames/crown_nesting.tres" id="3_milling"]
+[ext_resource type="AudioStream" path="res://audio/loop_keyboard.wav" id="snd_loop_keyboard"]
+[ext_resource type="AudioStream" path="res://audio/loop_mill.wav" id="snd_loop_mill"]
+[ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="snd_machine_done"]
+
 [resource]
 script = ExtResource("1_105cy")
 id = &"milling"
@@ -18,3 +22,6 @@ tool_cost = 40
 tool_wear_per_job = 0.08
 tool_wear_max_penalty = 12
 minigame = ExtResource("3_milling")
+manual_sound = ExtResource("snd_loop_keyboard")
+machine_sound = ExtResource("snd_loop_mill")
+finish_sound = ExtResource("snd_machine_done")

@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="StationData" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_curing"]
+[ext_resource type="AudioStream" path="res://audio/loop_scanner.wav" id="snd_loop_scanner"]
+[ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="snd_machine_done"]
 
 [resource]
 script = ExtResource("1_curing")
@@ -14,3 +16,5 @@ manual_minutes = 5.0
 machine_minutes = 20.0
 capacity = 4
 power_cost_per_hour = 0.8
+machine_sound = ExtResource("snd_loop_scanner")
+finish_sound = ExtResource("snd_machine_done")

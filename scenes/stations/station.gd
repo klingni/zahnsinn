@@ -37,6 +37,7 @@ var _player_present: bool = false
 var _staff_workers: Dictionary[int, Vector2] = {}
 var _slot_visuals: Array[WorkpieceVisual] = []
 var _base_collision_layer: int = 0
+var _sound: StationSound
 
 @onready var _interactable: Interactable = $Interactable
 @onready var _display: ProgressDisplay3D = $Display
@@ -63,6 +64,9 @@ func _ready() -> void:
 	EventBus.time_advanced.connect(_on_time_advanced)
 	EventBus.upgrades_changed.connect(_apply_upgrades)
 	EventBus.power_changed.connect(_on_power_changed)
+	_sound = StationSound.new()
+	_sound.position = Vector3(0.0, 1.0, 0.0)
+	add_child(_sound)
 	_rebuild_slots()
 	_apply_upgrades()
 
@@ -268,6 +272,7 @@ func _get_empty_hand_prompt() -> String:
 ## Wird aufgerufen, sobald ein Werkstück fertig ist (Ausgangszustand bereits gesetzt).
 func _on_job_finished(job: StationJob) -> void:
 	EventBus.workpiece_state_changed.emit(job.workpiece)
+	_sound.play_finish(data.finish_sound)
 	_refresh()
 
 
@@ -290,7 +295,13 @@ func _on_power_changed(_is_on: bool) -> void:
 func _on_time_advanced(minutes: float) -> void:
 	if processor.jobs.is_empty() or not is_powered():
 		return
-	var machine_minutes: float = processor.advance(minutes, get_operator_speed())
+	var operator_speed: float = get_operator_speed()
+	var manual_running: bool = operator_speed > 0.0 and processor.is_manual_work_ready()
+	var machine_minutes: float = processor.advance(minutes, operator_speed)
+	if machine_minutes > 0.0:
+		_sound.pulse(data.machine_sound)
+	elif manual_running:
+		_sound.pulse(data.manual_sound)
 	if machine_minutes > 0.0 and processor.data.power_cost_per_hour > 0.0:
 		EventBus.power_consumed.emit(machine_minutes / MINUTES_PER_HOUR * processor.data.power_cost_per_hour)
 	_refresh_display()

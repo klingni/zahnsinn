@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="StationData" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_tj7jd"]
+[ext_resource type="AudioStream" path="res://audio/loop_furnace.wav" id="snd_loop_furnace"]
+[ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="snd_machine_done"]
 
 [resource]
 script = ExtResource("1_tj7jd")
@@ -15,3 +17,5 @@ machine_minutes = 30.0
 capacity = 2
 power_cost_per_hour = 1.5
 is_craft_step = true
+machine_sound = ExtResource("snd_loop_furnace")
+finish_sound = ExtResource("snd_machine_done")

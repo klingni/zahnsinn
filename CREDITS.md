@@ -11,4 +11,5 @@
 
 ## Grafik, Sound, Schriften
 
-Derzeit nur selbst erstellte Platzhalter (Godot-Primitive, `icon.svg`).
+Keine fremden Assets. Modelle aus Godot-Primitiven, `icon.svg` selbst gezeichnet.
+Alle Geräusche unter `audio/` sind synthetisch erzeugt mit `tools/generate_sounds.py` (gehören zum Projekt).

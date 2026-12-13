@@ -105,6 +105,7 @@ func _on_job_finished(job: StationJob) -> void:
 			tool_wear = 0.0
 			EventBus.expense_incurred.emit(data.tool_cost)
 			EventBus.notification_posted.emit(tr("MSG_TOOL_WORN_OUT") % data.tool_cost)
+			EventBus.sound_requested.emit(&"tool_break")
 		elif before < MinigameRules.TOOL_WEAR_WARNING and tool_wear >= MinigameRules.TOOL_WEAR_WARNING:
 			EventBus.notification_posted.emit(tr("MSG_TOOL_DULL") % roundi(tool_wear * 100.0))
 	super._on_job_finished(job)
@@ -122,6 +123,7 @@ func break_tool() -> int:
 	var job: StationJob = _get_milling_job()
 	if job == null:
 		return 0
+	EventBus.sound_requested.emit(&"tool_break")
 	job.manual_minutes_done = 0.0
 	job.machine_minutes_done = 0.0
 	if job.workpiece.material != null:

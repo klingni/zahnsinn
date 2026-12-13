@@ -11,6 +11,9 @@ const LANGUAGE_AUTO: String = "auto"
 const LANGUAGES: PackedStringArray = ["auto", "de", "en"]
 const MOUSE_SENSITIVITY_MIN: float = 0.25
 const MOUSE_SENSITIVITY_MAX: float = 3.0
+## Touch-Steuerung: „auto“ = nur auf Smartphones und Tablets.
+const TOUCH_AUTO: String = "auto"
+const TOUCH_MODES: PackedStringArray = ["auto", "on", "off"]
 const RENDER_SCALE_MIN: float = 0.5
 const RENDER_SCALE_MAX: float = 1.0
 
@@ -24,6 +27,7 @@ var shadows: bool = true
 var render_scale: float = 1.0
 var fullscreen: bool = false
 var language: String = LANGUAGE_AUTO
+var touch_controls: String = TOUCH_AUTO
 
 var _file: String = PATH
 
@@ -53,6 +57,8 @@ func load_settings() -> void:
 	fullscreen = bool(config.get_value(SECTION, "fullscreen", fullscreen))
 	var saved_language: String = str(config.get_value(SECTION, "language", language))
 	language = saved_language if LANGUAGES.has(saved_language) else LANGUAGE_AUTO
+	var saved_touch: String = str(config.get_value(SECTION, "touch_controls", touch_controls))
+	touch_controls = saved_touch if TOUCH_MODES.has(saved_touch) else TOUCH_AUTO
 
 
 func save_settings() -> void:
@@ -64,6 +70,7 @@ func save_settings() -> void:
 	config.set_value(SECTION, "render_scale", render_scale)
 	config.set_value(SECTION, "fullscreen", fullscreen)
 	config.set_value(SECTION, "language", language)
+	config.set_value(SECTION, "touch_controls", touch_controls)
 	if config.save(_file) != OK:
 		push_warning("Einstellungen konnten nicht gespeichert werden: %s" % _file)
 
@@ -76,6 +83,20 @@ func apply() -> void:
 	_apply_window_mode()
 	GameLocale.apply()
 	EventBus.settings_changed.emit()
+
+
+## Wird mit Joystick und Touch-Knöpfen gespielt statt mit Maus und Tastatur?
+func is_touch_enabled() -> bool:
+	match touch_controls:
+		"on":
+			return true
+		"off":
+			return false
+	return is_mobile_device()
+
+
+static func is_mobile_device() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
 
 
 ## Sprache, die tatsächlich gilt („auto“ aufgelöst).

@@ -42,7 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("open_orders") and _is_playing():
 		EventBus.order_board_requested.emit()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and _is_playing():
+	elif event is InputEventMouseButton and _is_playing() and not Settings.is_touch_enabled():
 		# Maus erneut fangen, falls sie verloren ging (z. B. Fensterwechsel)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -63,7 +63,7 @@ func _is_playing() -> bool:
 ## Im Browser gibt die Esc-Taste den Mauszeiger frei, ohne dass das Spiel
 ## die Taste sieht. Geht der Zeigerfang verloren, öffnen wir deshalb die Pause.
 func _watch_mouse_capture() -> void:
-	if not _is_playing():
+	if not _is_playing() or Settings.is_touch_enabled():
 		return
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_was_captured = true
@@ -91,7 +91,9 @@ func _apply_input_state() -> void:
 	var playing: bool = _is_playing()
 	_player.input_enabled = playing
 	_was_captured = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if playing else Input.MOUSE_MODE_VISIBLE
+	# Mit Touch-Steuerung bleibt der Zeiger frei (kein Zeigerfang auf dem Handy).
+	var capture: bool = playing and not Settings.is_touch_enabled()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
 
 
 func _on_modal_ui_changed(is_open: bool) -> void:

@@ -290,7 +290,18 @@ TUTORIAL_STEP_SINTERING,"Into the sintering furnace! At about 1,500 °C the zirc
 TUTORIAL_STEP_GLAZING,"Sintered! Now the crown gets some character: at the staining bench it is stained and glazed, followed by the glaze firing in the ceramic furnace."
 TUTORIAL_STEP_SHIPPING,"Almost done. Bring the crown to quality check & shipping: check fit, contacts and shade, pack it, add the delivery note – and off it goes to the practice. That earns you money and reputation."
 TUTORIAL_STEP_DONE,"Your first crown is on its way – great job! From tomorrow more orders will come in, some as rush orders by phone. After closing time you can buy machines, upgrades and staff in the shop. Until then: I'm off to get a coffee."
-TUTORIAL_SKIP_HINT,Esc → pause: end tutorial
+TUTORIAL_SKIP_HINT,Pause → end tutorial
 PAUSE_SKIP_TUTORIAL,End tutorial
 MENU_TUTORIAL,With tutorial (guided first day)
 LAB_COFFEE_SIGN,Caffeine station\n(the lab's most important material)
+TOUCH_USE,Use
+TOUCH_DROP,Drop
+TOUCH_INFO,Info
+TOUCH_ORDERS,Orders
+TOUCH_PAUSE,Pause
+TOUCH_ROTATE_HINT,Please turn your device sideways – it plays much better in landscape.
+SETTINGS_TOUCH,Touch controls
+SETTINGS_TOUCH_AUTO,Automatic (phone/tablet)
+SETTINGS_TOUCH_ON,On
+SETTINGS_TOUCH_OFF,Off
+TOUCH_KEY_QUOTE,“%s”

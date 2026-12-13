@@ -1,0 +1,97 @@
+extends GameSceneTest
+## Touch-Steuerung in der echten Spielszene (simulierte Finger).
+
+var _touch_before: String
+
+
+func before_each() -> void:
+	_touch_before = Settings.touch_controls
+	Settings.touch_controls = "on"
+	await super.before_each()
+	await wait_process_frames(1)
+
+
+func after_each() -> void:
+	touch().call("_release_all")
+	Settings.touch_controls = _touch_before
+	await super.after_each()
+
+
+func touch() -> TouchControls:
+	return game.get_node("UI/TouchControls") as TouchControls
+
+
+func finger(index: int, position: Vector2, pressed: bool) -> void:
+	var event: InputEventScreenTouch = InputEventScreenTouch.new()
+	event.index = index
+	event.position = position
+	event.pressed = pressed
+	touch()._input(event)
+
+
+func swipe(index: int, position: Vector2, relative: Vector2) -> void:
+	var event: InputEventScreenDrag = InputEventScreenDrag.new()
+	event.index = index
+	event.position = position
+	event.relative = relative
+	touch()._input(event)
+
+
+func test_visible_while_playing_and_mouse_stays_free() -> void:
+	assert_true(touch().visible)
+	assert_ne(Input.mouse_mode, Input.MOUSE_MODE_CAPTURED)
+
+
+func test_joystick_moves_forward() -> void:
+	var start: Vector2 = Vector2(150, touch().size.y - 150)
+	finger(0, start, true)
+	swipe(0, start + Vector2(0, -100), Vector2(0, -100))
+	touch()._apply_movement()
+	assert_lt(Input.get_vector("move_left", "move_right", "move_forward", "move_back").y, -0.5)
+	finger(0, start, false)
+	touch()._apply_movement()
+	assert_eq(Input.get_vector("move_left", "move_right", "move_forward", "move_back"), Vector2.ZERO)
+
+
+func test_swipe_on_right_side_turns_player() -> void:
+	var before: float = player.rotation.y
+	var spot: Vector2 = Vector2(touch().size.x * 0.6, touch().size.y * 0.4)
+	finger(1, spot, true)
+	swipe(1, spot + Vector2(-80, 0), Vector2(-80, 0))
+	finger(1, spot, false)
+	assert_gt(player.rotation.y, before, "Nach links wischen dreht nach links")
+
+
+func test_walk_and_look_at_the_same_time() -> void:
+	var stick: Vector2 = Vector2(150, touch().size.y - 150)
+	var look: Vector2 = Vector2(touch().size.x * 0.6, touch().size.y * 0.4)
+	var before: float = player.rotation.y
+	finger(0, stick, true)
+	finger(1, look, true)
+	swipe(0, stick + Vector2(100, 0), Vector2(100, 0))
+	swipe(1, look + Vector2(50, 0), Vector2(50, 0))
+	touch()._apply_movement()
+	assert_gt(Input.get_vector("move_left", "move_right", "move_forward", "move_back").x, 0.5)
+	assert_lt(player.rotation.y, before)
+	finger(0, stick, false)
+	finger(1, look, false)
+
+
+func test_orders_button_opens_order_list() -> void:
+	var panel: Control = game.get_node("UI/OrdersPanel") as Control
+	var center: Vector2 = touch()._get_buttons()[&"open_orders"][0]
+	finger(2, center, true)
+	finger(2, center, false)
+	await wait_process_frames(1)
+	assert_true(panel.visible)
+
+
+func test_mouse_clicks_do_not_interact_in_touch_mode() -> void:
+	add_waiting_order()
+	var intake: Station = station("IntakeStation")
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	player._current_interactable = intake.get_node("Interactable") as Interactable
+	player._unhandled_input(click)
+	assert_false(intake.processor.jobs.size() > 0, "Ein Tipp ins Bild darf nichts auslösen")

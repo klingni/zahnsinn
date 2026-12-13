@@ -32,6 +32,7 @@ func _ready() -> void:
 	EventBus.day_ended.connect(_on_day_ended)
 	EventBus.tutorial_changed.connect(_sync)
 	EventBus.upgrades_changed.connect(_show_step)
+	EventBus.settings_changed.connect(_show_step)
 	_sync()
 
 
@@ -90,7 +91,7 @@ func _show_step() -> void:
 		return
 	_layer.visible = true
 	_title.text = tr(CONTENT.tutorial.mentor_name)
-	_text.text = tr(step.text)
+	_text.text = TouchControls.replace_key_hints(tr(step.text)) if Settings.is_touch_enabled() else tr(step.text)
 	_target = _find_station(step.target_station)
 	_arrow.visible = _target != null
 

@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scenes/events/random_event_director.gd" id="12_events"]
 [ext_resource type="PackedScene" path="res://scenes/ui/minigame_host.tscn" id="13_minigames"]
 [ext_resource type="PackedScene" path="res://scenes/tutorial/tutorial_director.tscn" id="14_tutorial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="15_touch"]
 
 [node name="Game" type="Node"]
 process_mode = 3
@@ -43,6 +44,9 @@ process_mode = 1
 
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 2
+
+[node name="TouchControls" parent="UI" node_paths=PackedStringArray("player") instance=ExtResource("15_touch")]
+player = NodePath("../../Player")
 
 [node name="OrdersPanel" parent="UI" instance=ExtResource("5_orders")]
 process_mode = 1

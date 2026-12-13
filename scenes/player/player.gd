@@ -57,11 +57,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var sensitivity: float = mouse_sensitivity * Settings.mouse_sensitivity
-		rotate_y(-motion.relative.x * sensitivity)
-		_head.rotate_x(-motion.relative.y * sensitivity)
-		var max_pitch: float = deg_to_rad(max_pitch_degrees)
-		_head.rotation.x = clampf(_head.rotation.x, -max_pitch, max_pitch)
+		look(motion.relative)
+		return
+	# Auf dem Handy erzeugt jede Berührung auch einen Mausklick – benutzt wird
+	# dort nur über den Touch-Knopf.
+	if event is InputEventMouseButton and Settings.is_touch_enabled():
 		return
 	if event.is_action_pressed("interact"):
 		if _current_interactable != null:
@@ -74,6 +74,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("show_info"):
 		_request_info()
 		get_viewport().set_input_as_handled()
+
+
+## Umsehen um `relative` Pixel (Maus oder Wischen), `factor` skaliert zusätzlich.
+func look(relative: Vector2, factor: float = 1.0) -> void:
+	if not input_enabled:
+		return
+	var sensitivity: float = mouse_sensitivity * Settings.mouse_sensitivity * factor
+	rotate_y(-relative.x * sensitivity)
+	_head.rotate_x(-relative.y * sensitivity)
+	var max_pitch: float = deg_to_rad(max_pitch_degrees)
+	_head.rotation.x = clampf(_head.rotation.x, -max_pitch, max_pitch)
 
 
 func _physics_process(delta: float) -> void:

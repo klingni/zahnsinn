@@ -52,8 +52,8 @@ func _on_reputation_changed(value: int) -> void:
 
 func _on_prompt_changed(title: String, prompt: String, has_info: bool) -> void:
 	_prompt_title.text = title
-	_prompt_text.text = prompt
-	_prompt_info.text = tr("PROMPT_INFO") if has_info else ""
+	_prompt_text.text = TouchControls.strip_key_hint(prompt) if Settings.is_touch_enabled() else prompt
+	_prompt_info.text = tr("PROMPT_INFO") if has_info and not Settings.is_touch_enabled() else ""
 
 
 func _on_held_workpiece_changed(workpiece: Workpiece) -> void:

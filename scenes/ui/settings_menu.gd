@@ -60,6 +60,8 @@ func _ready() -> void:
 	# Vollbild steuert im Browser der Browser selbst (F11).
 	if not OS.has_feature("web"):
 		_add_toggle("SETTINGS_FULLSCREEN", Settings.fullscreen, func(on: bool) -> void: Settings.fullscreen = on)
+	_add_choice("SETTINGS_TOUCH", Settings.TOUCH_MODES, "SETTINGS_TOUCH_", Settings.touch_controls,
+		func(mode: String) -> void: Settings.touch_controls = mode)
 	_language_label = Label.new()
 	_language_label.text = "SETTINGS_LANGUAGE"
 	_rows.add_child(_language_label)
@@ -127,6 +129,22 @@ func _add_slider(label_key: String, min_value: float, max_value: float, step: fl
 	row.add_child(slider)
 	row.add_child(value_label)
 	_rows.add_child(row)
+
+
+## Auswahlliste; `key_prefix` + Wert in Großbuchstaben ergibt den Anzeigetext.
+func _add_choice(label_key: String, values: PackedStringArray, key_prefix: String, value: String, setter: Callable) -> void:
+	var label: Label = Label.new()
+	label.text = label_key
+	_rows.add_child(label)
+	var choice: OptionButton = OptionButton.new()
+	for entry: String in values:
+		choice.add_item(key_prefix + entry.to_upper())
+	choice.select(maxi(values.find(value), 0))
+	choice.item_selected.connect(func(index: int) -> void:
+		setter.call(values[index])
+		Settings.apply()
+	)
+	_rows.add_child(choice)
 
 
 func _add_toggle(label_key: String, value: bool, setter: Callable) -> void:

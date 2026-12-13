@@ -290,7 +290,18 @@ TUTORIAL_STEP_SINTERING,"Ab in den Sinterofen! Bei rund 1.500 °C wird das Zirko
 TUTORIAL_STEP_GLAZING,"Gesintert! Jetzt bekommt die Krone Charakter: Am Malplatz wird sie bemalt und glasiert, danach folgt der Glanzbrand im Keramikofen."
 TUTORIAL_STEP_SHIPPING,"Fast geschafft. Bring die Krone zu Kontrolle & Versand: Passung, Kontakte und Farbe prüfen, verpacken, Lieferschein dazu – und ab zur Praxis. Dafür gibt es Geld und Ruf."
 TUTORIAL_STEP_DONE,"Deine erste Krone ist unterwegs – stark! Ab morgen kommen mehr Aufträge, manche als Eilauftrag per Telefon. Nach Feierabend kannst du im Shop Geräte, Ausbauten und Mitarbeiter kaufen. Bis dahin: Ich trink jetzt erst mal einen Kaffee."
-TUTORIAL_SKIP_HINT,Esc → Pause: Anleitung beenden
+TUTORIAL_SKIP_HINT,Pause → Anleitung beenden
 PAUSE_SKIP_TUTORIAL,Anleitung beenden
 MENU_TUTORIAL,Mit Anleitung (geführter erster Tag)
 LAB_COFFEE_SIGN,Koffein-Tankstelle\n(wichtigster Werkstoff im Labor)
+TOUCH_USE,Benutzen
+TOUCH_DROP,Ablegen
+TOUCH_INFO,Info
+TOUCH_ORDERS,Tafel
+TOUCH_PAUSE,Pause
+TOUCH_ROTATE_HINT,Bitte das Gerät quer halten – im Querformat spielt es sich viel besser.
+SETTINGS_TOUCH,Touch-Steuerung
+SETTINGS_TOUCH_AUTO,Automatisch (Handy/Tablet)
+SETTINGS_TOUCH_ON,An
+SETTINGS_TOUCH_OFF,Aus
+TOUCH_KEY_QUOTE,„%s“

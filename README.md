@@ -30,6 +30,8 @@ Wer neu anfängt, wird am ersten Tag von Meister Zahnrad durch eine komplette Kr
 | `Tab` | Auftragstafel |
 | `Esc` / `P` | Pause (dort auch Zeitfaktor, Minispiele an/aus, Einstellungen) |
 
+Auf Smartphone und Tablet erscheint automatisch eine Touch-Steuerung (am besten im Querformat): Joystick links zum Laufen, Wischen rechts zum Umsehen, Knöpfe für Benutzen, Ablegen, Info, Auftragstafel und Pause. In den Einstellungen lässt sie sich auch fest an- oder ausschalten.
+
 ## Entwicklung
 
 ### Voraussetzungen

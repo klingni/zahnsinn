@@ -14,6 +14,8 @@ const SLOT_FONT_SIZE: int = 36
 const OUTLINE_SIZE: int = 10
 const PIXEL_SIZE: float = 0.0025
 const LABEL_OFFSET_X: float = -0.05
+## Längere Stationsnamen brechen um, damit sich benachbarte Anzeigen nicht überlappen.
+const TITLE_MAX_WIDTH: float = 1.05
 
 const COLOR_BACKGROUND: Color = Color(0.15, 0.15, 0.18)
 const COLOR_WAITING: Color = Color(1.0, 0.6, 0.15)
@@ -36,7 +38,10 @@ func setup(title: String, slot_count: int) -> void:
 	_labels.clear()
 	_fill_materials.clear()
 	_title = _make_label(title, TITLE_FONT_SIZE)
-	_title.position = Vector3(0.0, ROW_HEIGHT, 0.0)
+	_title.position = Vector3(0.0, ROW_HEIGHT * 0.6, 0.0)
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.width = TITLE_MAX_WIDTH / PIXEL_SIZE
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	add_child(_title)
 	for i: int in slot_count:
 		_add_row(i)

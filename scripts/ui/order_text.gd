@@ -41,7 +41,7 @@ static func describe_work(order: Order) -> String:
 	if order.needs_shade_taking():
 		parts.append(TranslationServer.translate("ORDER_SHADE_IN_LAB"))
 	elif not order.shade.is_empty():
-		parts.append(order.shade)
+		parts.append(TextFormat.shade(order.shade))
 	if order.is_analog:
 		parts.append(TranslationServer.translate("ORDER_TAG_ANALOG"))
 	return " · ".join(parts)

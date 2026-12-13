@@ -1,0 +1,283 @@
+keys,en
+STATE_NONE,Accepted
+STATE_SCAN,Scan
+STATE_DESIGN,Designed
+STATE_MILLED,Milled
+STATE_FINISHED_GREEN,Finished (green state)
+STATE_SINTERED,Sintered
+STATE_GLAZED,Glazed
+STATE_SHIPPED,Shipped
+ORDER_ZIRCONIA_CROWN_NAME,Full-contour zirconia crown
+STATION_INTAKE_NAME,Order intake
+STATION_INTAKE_ACTION,Accept new order
+STATION_INTAKE_INFO,"The dental practice scans the prepared teeth with an intraoral scanner and sends the data to the lab together with the prescription – tooth, shade, material, delivery date. The dental technician first checks that the preparation margin, the opposing jaw and the bite were captured cleanly. Some practices still take a classic impression with impression material and send it by courier. The prescription goes into a work box that travels with the case through the whole lab."
+STATION_CAD_NAME,CAD workstation “CrownCAD Pro”
+STATION_CAD_ACTION,Design crown
+STATION_CAD_INFO,"The crown is designed on the computer: set the preparation margin, pick a suitable tooth shape from the library and adapt it, adjust the contacts to the neighbouring teeth and to the opposing jaw. The technician has to respect the material's minimum wall thickness, or the crown will break later. For an occlusal splint they set the path of insertion and the splint thickness and shape the surface so the opposing jaw bites down evenly."
+STATION_MILLING_NAME,Milling machine “Millionaire”
+STATION_MILLING_ACTION,Choose blank and mill
+STATION_MILLING_INFO,"In the CAM software the crown is nested in a round zirconia disc and given small connectors that hold it in place. The machine then mills it from pre-sintered, chalk-soft zirconia – noticeably larger than the final size, because zirconia shrinks by about 20–25 % during sintering. The disc is chosen to match the tooth shade; with multilayer discs the colour gradient runs like in a natural tooth."
+STATION_FINISHING_NAME,Finishing bench
+STATION_FINISHING_ACTION,Separate and trim crown
+STATION_FINISHING_INFO,"The crown is cut out of the disc, the connector stubs are carefully ground away and the surface is smoothed. Before sintering – in the so-called green state – zirconia is as soft as chalk. One wrong move and the crown is gone. Printed splints have their supports removed here, get trimmed and are polished to a high shine on the polishing lathe."
+STATION_SINTERING_NAME,Sintering furnace “Sinter Claus 2000”
+STATION_SINTERING_ACTION,Put crown into sintering furnace
+STATION_SINTERING_INFO,"At about 1,450–1,550 °C the zirconia is densely sintered. Only now does it gain its enormous strength and shrink to its final size. Classic sintering programmes take many hours, speed programmes much less. Because the furnace holds several restorations at once, technicians like to collect a few crowns before starting it."
+STATION_GLAZING_NAME,Staining & glazing bench with ceramic furnace
+STATION_GLAZING_ACTION,Stain and glaze crown
+STATION_GLAZING_INFO,"Stains are used to characterise fissures, cusps and colour gradients individually, so the crown does not look like a standard tooth. Then a thin glaze is applied, and everything is fired in the ceramic furnace at a much lower temperature than sintering (glaze firing). Afterwards the crown shines like a natural tooth."
+STATION_SHIPPING_NAME,Quality check & shipping
+STATION_SHIPPING_ACTION,Check and ship crown
+STATION_SHIPPING_INFO,"Before shipping, the crown is checked: fit, contact points, bite, shade and surface. Then it is cleaned, packed safely and sent to the practice with a delivery note. Because every crown is custom-made, the lab also encloses a declaration of conformity under medical device regulations."
+MATERIAL_ZIRCONIA_A1_14_NAME,"Zircon Magic Multilayer A1, 14 mm"
+MATERIAL_ZIRCONIA_A2_18_NAME,"Zircon Magic Multilayer A2, 18 mm"
+MATERIAL_ZIRCONIA_A3_14_NAME,"Zircon Magic Multilayer A3, 14 mm"
+PRACTICE_BOHRMANN_NAME,Dr. Drillman's Dental Practice
+PRACTICE_BOHRMANN_QUOTE_1,Can the crown still come today? The patient is already in the chair.
+PRACTICE_BOHRMANN_QUOTE_2,The scan is a bit blurry – but you're the professionals.
+PRACTICE_KARIES_NAME,Dr. Caries & Colleagues
+PRACTICE_KARIES_QUOTE_1,Please match the neighbouring tooth exactly. Unfortunately we didn't take a photo.
+PRACTICE_KARIES_QUOTE_2,The patient wants Hollywood white. Please use the shade on the prescription anyway.
+PRACTICE_LUECKENLOS_NAME,No Gaps Dental Centre
+PRACTICE_LUECKENLOS_QUOTE_1,We leave no gaps – not even in our appointment book.
+PRACTICE_LUECKENLOS_QUOTE_2,"Quick question: can zirconia do express? Like, really express. Yesterday."
+PROMPT_ACTION,[E] %s
+PROMPT_TAKE,[E] Take order #%d
+PROMPT_PICK_UP,[E] Pick up order #%d
+PROMPT_VIEW_ORDERS,[E] View order board
+PROMPT_INFO,[I] How it works for real
+STATUS_WRONG_STEP,Doesn't fit here: order #%d is “%s”
+STATUS_FULL,All slots taken
+STATUS_HANDS_FULL,Hands full – put it down first [Q]
+STATUS_NO_ORDERS,No new orders
+STATUS_WORKING,Working …
+STATUS_IDLE,Ready
+SLOT_LINE,#%d  %d %%
+SLOT_DONE,#%d  done
+SLOT_WAITING,#%d  waiting for you
+HUD_DAY,Day %d
+HUD_MONEY,€%d
+HUD_REPUTATION,Reputation %d
+HUD_HAND_EMPTY,Hands free
+HUD_HAND,Holding: order #%d – %s
+HUD_HAND_MATERIAL,blank %s
+HUD_QUALITY,quality %d
+MSG_ORDER_RECEIVED,New order from %s (%s): “%s”
+MSG_ORDER_SHIPPED,Order #%d shipped: +€%d (quality %d)
+MSG_WRONG_SHADE,"Hmm … blank %s, but %s was ordered. People will notice."
+MSG_DROPPED,Order #%d put down
+ORDERS_TITLE,Order board
+ORDERS_EMPTY,No open orders
+ORDER_LINE,#%d  %s – %s – due %s – %s
+ORDER_DEADLINE_TODAY,%s
+ORDER_DEADLINE_OTHER_DAY,"day %d, %s"
+ORDER_LATE,OVERDUE
+ORDERS_HINT,[Tab] Close
+MILLING_MENU_TITLE,Choose blank
+MILLING_MENU_HINT,Ordered shade: %s
+MATERIAL_LINE,%s  (€%d)
+BUTTON_CANCEL,Cancel
+DAYEND_TITLE,Closing time! Day %d is done.
+DAYEND_COMPLETED,Orders completed
+DAYEND_LATE,of which late
+DAYEND_REVENUE,Revenue
+DAYEND_MATERIAL,Material costs
+DAYEND_PROFIT,Result
+DAYEND_REPUTATION,Reputation change
+DAYEND_NEXT,Next day
+VALUE_MONEY,€%d
+VALUE_SIGNED,%+d
+PAUSE_TITLE,Pause
+START_TITLE,Zahnsinn
+START_SUBTITLE,The Dental Lab Simulation
+PAUSE_RESUME,Resume
+START_BUTTON,Start the working day
+PAUSE_TIMESCALE,Time scale
+TIMESCALE_OPTION,%d game minute per second
+PAUSE_QUIT,Quit
+PAUSE_CONTROLS,WASD walk · mouse look · E use · Q put down · I info · Tab orders · Esc pause
+INFO_TITLE,How it works for real: %s
+INFO_CLOSE,[I] Close
+STATUS_WAITING_FOR_INTAKE,Waiting for intake
+ITEM_TITLE,Work box #%d – %s
+ORDER_BOARD_LINE,#%d  %s\n      %s · due %s · %s
+MATERIAL_ZIRCONIA_A35_14_NAME,"Zircon Magic Multilayer A3.5, 14 mm"
+MATERIAL_ZIRCONIA_B2_14_NAME,"Zircon Magic Multilayer B2, 14 mm"
+UPGRADE_BLANK_STORAGE_NAME,Blank storage
+UPGRADE_BLANK_STORAGE_DESC,"Discs in stock, now also in A3.5 and B2. Finally the blank matches the rarer tooth shades too."
+UPGRADE_SINTER_CAPACITY_NAME,Second sintering tray
+UPGRADE_SINTER_CAPACITY_DESC,A stackable sintering tray for Sinter Claus: four more places per firing.
+UPGRADE_SINTER_SPEED_NAME,Speed sintering programme
+UPGRADE_SINTER_SPEED_DESC,A speed sintering programme for suitable zirconia: firing takes 40 % less time.
+UPGRADE_SECOND_MILL_NAME,Second milling machine “Millionaire II”
+UPGRADE_SECOND_MILL_DESC,A second Millionaire on the wall next to the CAD workstation – mill two crowns at once.
+PRACTICE_STRAHLEMANN_NAME,Dr. Beamer's Private Practice
+PRACTICE_STRAHLEMANN_QUOTE_1,Our patients expect perfection. And cappuccino in the waiting room.
+PRACTICE_STRAHLEMANN_QUOTE_2,"The most beautiful crown you've ever made, please. As always."
+PRACTICE_BOHRMANN_COMPLAINT_1,The crown has the colour of a tooth after three pots of coffee. Please do it again.
+PRACTICE_BOHRMANN_COMPLAINT_2,The patient says the crown matches their car. That is not a compliment.
+PRACTICE_BOHRMANN_LATE_1,The patient has been in the waiting room for an hour and is now reading magazines from 2019.
+PRACTICE_BOHRMANN_LATE_2,We've re-cemented the temporary twice now. Where's the crown?
+PRACTICE_KARIES_COMPLAINT_1,The shade of the crown is … let's say: bold. We'd like a remake.
+PRACTICE_KARIES_COMPLAINT_2,The neighbouring tooth has complained. Please make it again.
+PRACTICE_KARIES_LATE_1,We've sent the patient to brush their teeth three times now. Where's the crown?
+PRACTICE_KARIES_LATE_2,Our calendar says: crown today. Yours apparently says something else.
+PRACTICE_LUECKENLOS_COMPLAINT_1,"The crown left no gap, but it didn't blend in either. Please remake it."
+PRACTICE_LUECKENLOS_COMPLAINT_2,Our quality control raised the alarm. Our quality control is the receptionist.
+PRACTICE_LUECKENLOS_LATE_1,Now there's a gap in the schedule. And in the patient's mouth too.
+PRACTICE_LUECKENLOS_LATE_2,No gaps also means: on time. Just saying.
+PRACTICE_STRAHLEMANN_COMPLAINT_1,"I saw the shade difference even without my loupes. Remake, please."
+PRACTICE_STRAHLEMANN_COMPLAINT_2,"My patient has a mirror. And standards. Once more, please."
+PRACTICE_STRAHLEMANN_LATE_1,My patient has had two espressos and a neck massage. Only the crown is missing.
+PRACTICE_STRAHLEMANN_LATE_2,Nobody waits at our practice. Normally.
+MSG_RUSH_RECEIVED,RUSH ORDER! %s is calling – ready by %s: “%s”
+MSG_COMPLAINT,Complaint! %s is calling: “%s” – order #%d has to be remade.
+MSG_DEADLINE_MISSED,%s is calling: “%s” (order #%d is overdue)
+MSG_REMAKE_RECEIVED,Remake #%d for %s created – free of charge this time.
+MSG_UPGRADE_BOUGHT,%s bought!
+ORDER_TAG_RUSH,[RUSH] 
+ORDER_TAG_REMAKE,[Remake] 
+DAYEND_COMPLAINTS,Complaints
+DAYEND_RENT,Rent
+DAYEND_ELECTRICITY,Electricity
+DAYEND_CONTINUE,On to the upgrades
+SHOP_TITLE,Upgrades – after-work shopping
+SHOP_MONEY,Balance: €%d
+SHOP_BUY,Buy (€%d)
+SHOP_OWNED,Owned
+SHOP_TOO_EXPENSIVE,Too expensive (€%d)
+SHOP_NEXT_DAY,Next day
+MENU_CONTINUE,Continue (day %d)
+MENU_NEW_GAME,New game
+MENU_NEW_GAME_HINT,An existing save will be overwritten at the next closing time.
+MENU_QUIT,Quit
+PAUSE_MAIN_MENU,Back to main menu
+PAUSE_SAVE_HINT,The game saves automatically after every closing time. The current day is lost when you leave.
+START_DAY_TITLE,Day %d
+MSG_SAVE_FAILED,Saving failed!
+EMPLOYEE_APPRENTICE_NAME,Apprentice
+EMPLOYEE_APPRENTICE_DESC,"Still learning, but motivated: accepts orders, finishes, loads the sintering furnace and helps with plaster and scanning. Takes one and a half times as long – and asks a lot of questions."
+EMPLOYEE_JOURNEYMAN_NAME,Technician
+EMPLOYEE_JOURNEYMAN_DESC,Can work every station at normal speed. Solid work – coffee black.
+EMPLOYEE_MASTER_NAME,Master technician
+EMPLOYEE_MASTER_DESC,"Can do everything, 25 % faster than you, and the crowns fit like a glove. Was milling back when it was still wax."
+UPGRADE_MILL_MAGAZINE_NAME,Blank changer “Disc Carousel”
+UPGRADE_MILL_MAGAZINE_DESC,"A magazine for every milling machine: load up to six cases, the matching blank is chosen automatically and milled one after another – no clamping needed."
+UPGRADE_AUTO_INTAKE_NAME,Order autopilot
+UPGRADE_AUTO_INTAKE_DESC,Downloads new scans automatically and prepares up to four work boxes – even when nobody is sitting at the PC.
+UPGRADE_ANNEX_NAME,Extension “Back room”
+UPGRADE_ANNEX_DESC,A breakthrough in the south wall: a second room for extra workstations. The dust is included in the price.
+UPGRADE_ANNEX_CAD_NAME,Second CAD workstation
+UPGRADE_ANNEX_CAD_DESC,"Another CrownCAD Pro computer in the back room, so two people can design at the same time."
+UPGRADE_ANNEX_FINISHING_NAME,Second finishing bench
+UPGRADE_ANNEX_FINISHING_DESC,"Workbench with dust extraction in the back room. Trimming green-state crowns, two at a time."
+UPGRADE_ANNEX_GLAZING_NAME,Second staining bench with ceramic furnace
+UPGRADE_ANNEX_GLAZING_DESC,Staining bench with its own glaze furnace in the back room.
+SHOP_TAB_EQUIPMENT,Equipment
+SHOP_TAB_STAFF,Staff
+SHOP_REQUIRES,Requires: %s
+SHOP_HIRE,Hire (€%d/day)
+SHOP_FIRE,Dismiss
+SHOP_STAFF_FULL,Lab full (max. %d)
+SHOP_STAFF_HEADER,Your team (salaries: €%d per day)
+SHOP_STAFF_EMPTY,You're still working alone. Staff work on their own and carry the work boxes from station to station themselves.
+SHOP_STAFF_LINE,%s (%s) – €%d/day
+SHOP_HIRE_HEADER,Applications
+MSG_STAFF_HIRED,%s starts working for you tomorrow!
+MSG_STAFF_FIRED,%s is clearing out the locker.
+DAYEND_SALARIES,Salaries
+STAFF_LABEL,%s (%s)
+LAB_ANNEX_SIGN,Your back room is coming soon. Please contact your bank balance.
+SHOP_LOCKED,Locked
+ORDER_ZIRCONIA_CROWN_SHORT,Zirconia crown
+ORDER_TOOTH,tooth %d
+ORDER_JAW_UPPER,upper jaw
+ORDER_JAW_LOWER,lower jaw
+ORDER_TAG_ANALOG,impression
+STATE_IMPRESSION,Impression
+STATE_CAST,Plaster cast
+STATE_DIE_MODEL,Sectioned model
+STATE_PRINTED,Printed
+STATE_CURED,Post-cured
+STATE_POLISHED,Polished
+ORDER_SPLINT_NAME,Occlusal splint (printed)
+ORDER_SPLINT_SHORT,Occlusal splint
+STATION_CAD_SPLINT_ACTION,Design splint
+STATION_PRINTER_NAME,3D printer “Layer Cake 3000”
+STATION_PRINTER_ACTION,Print splint
+STATION_PRINTER_INFO,"In the slicer the splint is tilted on the build platform and given fine supports. The printer then cures liquid resin layer by layer with UV light – each layer only a fraction of a millimetre thick. Since several splints fit on the platform, it pays to collect a few."
+STATION_CURING_NAME,Wash & cure station “Hard Case”
+STATION_CURING_ACTION,Wash and post-cure splint
+STATION_CURING_INFO,"Fresh from the printer, the splint is still coated with liquid resin and not fully cured. It is washed in isopropanol, dried and then post-cured in the light unit. Only then does the resin reach its final strength and become suitable for the mouth – before that it has no business being there."
+STATION_FINISHING_SPLINT_ACTION,Finish and polish splint
+STATION_SHIPPING_SPLINT_ACTION,Check and ship splint
+MATERIAL_RESIN_SPLINT_NAME,Splint resin “BiteRight” clear
+UPGRADE_PRINTER_NAME,3D printer “Layer Cake 3000”
+UPGRADE_PRINTER_DESC,"Prints occlusal splints from resin, including a wash and cure station. From now on practices also order splints for their night-time teeth grinders."
+STATION_PLASTER_NAME,Plaster bench “Shaky Steve”
+STATION_PLASTER_ACTION,Disinfect and pour impression
+STATION_PLASTER_INFO,"An impression comes straight out of a patient's mouth – so it is disinfected first. Then die stone is mixed at exactly the right powder-to-water ratio, usually in a vacuum mixer to avoid air bubbles. On the vibrator the stone flows into the impression without bubbles. Then it's time to wait: the stone needs about three quarters of an hour to set."
+STATION_MODEL_NAME,Model bench with saw table
+STATION_MODEL_ACTION,Make sectioned model
+STATION_MODEL_INFO,"The plaster cast becomes a sectioned model: the dental arch is trimmed, a pin goes under every prepared tooth, then the base is added. Next the technician saws the die out on the left and right so it can be taken out of the model on its own, and exposes the preparation margin. That way they can later reach the crown margin all the way round."
+STATION_LAB_SCANNER_NAME,Lab scanner “Flashlook”
+STATION_LAB_SCANNER_ACTION,Scan model
+STATION_LAB_SCANNER_INFO,In the lab scanner the model is scanned with light from all sides. With sectioned models the die is also scanned separately so the preparation margin is captured very precisely. The result is the same data set an intraoral scanner would deliver – from here on everything is digital.
+MATERIAL_DIE_STONE_NAME,Die stone “Rock Solid Gold”
+PRACTICE_BOHRMANN_ANALOG_1,The impression is on its way. None of that scanner stuff in my practice.
+PRACTICE_BOHRMANN_ANALOG_2,I like having something in my hands. Impression is coming by courier.
+PRACTICE_KARIES_ANALOG_1,Our intraoral scanner is updating. Since Tuesday. We'll send a classic impression.
+PRACTICE_STRAHLEMANN_ANALOG_1,"Our new scanner is still in its wrapping. Until then: an impression – elegantly packed, of course."
+DAYEND_TOOLS,Tools & repairs
+SLOT_NO_POWER,#%d  no power
+VISITOR_TALK,Talk to %s
+PRACTICE_BOHRMANN_DENTIST,Dr. Drillman
+PRACTICE_KARIES_DENTIST,Dr. Caries
+PRACTICE_LUECKENLOS_DENTIST,Dr. Bridges
+PRACTICE_STRAHLEMANN_DENTIST,Dr. Beamer
+EVENT_POWER_OUTAGE_START,Power cut! All machines have stopped. The caretaker is already looking for the fuse box.
+EVENT_POWER_OUTAGE_END,The power is back – the machines carry on where they left off.
+EVENT_TOOL_BREAK_START,Snap! The bur in the milling machine has broken. New bur: €%d. Order #%d has to be milled again from a new blank.
+EVENT_MATERIAL_DELAY_START,Delivery delay: the %s blanks have run out. The next delivery won't arrive until about %s.
+EVENT_MATERIAL_DELAY_END,The %s blanks have arrived. The courier apologises with biscuits.
+EVENT_DENTIST_VISIT_START,%s is standing in the doorway and would like a quick word with you.
+EVENT_DENTIST_VISIT_END,%s has left again: “I thought someone worked here.”
+EVENT_DENTIST_CONSULT,Shop talk with %s: “%s” (reputation %+d)
+EVENT_DENTIST_RUSH,"%s hands you order #%d: “By closing time, OK? The patient is waiting in the car.”"
+EVENT_DENTIST_QUOTE_1,I just wanted to see where my crowns come from. It looks like a real lab!
+EVENT_DENTIST_QUOTE_2,You really do all this by hand? I thought the computer did it on its own.
+EVENT_DENTIST_QUOTE_3,"If I prepare a bit more space next time, will the crown look even better? – Yes. Please."
+PAUSE_MINIGAMES,Minigames (off = average result)
+ORDER_SHADE_IN_LAB,shade taking in the lab
+MSG_MINIGAME_RESULT,%s: %d %% – quality −%d
+MSG_TOOL_CHANGED,New bur fitted (€%d). Sharp as on day one.
+MSG_TOOL_DULL,The bur is getting dull (%d %% wear). Surfaces are getting rougher – time for a new one.
+MSG_TOOL_WORN_OUT,The bur was so worn that it broke. New bur: €%d.
+MILLING_CHANGE_TOOL,Change bur (€%d) – wear %d %%
+MINIGAME_TIME_LEFT,%d s left
+MINIGAME_PLASTER_TITLE,Mix die stone
+MINIGAME_PLASTER_INSTRUCTIONS,"Add water: hold [E] or the button. The longer you hold, the faster it flows. Then “Mix”."
+MINIGAME_PLASTER_RECIPE,"100 g die stone. Manufacturer's instructions: %.0f ml water. Too much water makes the model soft, too little leaves bubbles and voids."
+MINIGAME_PLASTER_AMOUNT,%s ml
+MINIGAME_PLASTER_POUR,Add water (hold)
+MINIGAME_PLASTER_MIX,Mix
+MINIGAME_NESTING_TITLE,Nest the crown in the disc
+MINIGAME_NESTING_INSTRUCTIONS,The crown (circle at the mouse) must fit completely inside the disc and must not touch an already milled area (grey). Green = enough room for the connectors. Click to place.
+MINIGAME_SHADE_TITLE,Shade taking
+MINIGAME_SHADE_INSTRUCTIONS,"The patient has come in for shade taking. Compare their tooth with the shade guide and click the matching tab – don't stare too long, your eyes get tired."
+MINIGAME_SHADE_PATIENT,"The patient's neighbouring tooth. “Make it nice and white, please!” – but it has to match."
+MENU_SETTINGS,Settings
+SETTINGS_TITLE,Settings
+SETTINGS_MASTER_VOLUME,Master volume
+SETTINGS_EFFECTS_VOLUME,Sounds
+SETTINGS_MOUSE,Mouse sensitivity
+SETTINGS_RENDER_SCALE,3D resolution
+SETTINGS_SHADOWS,Shadows
+SETTINGS_FULLSCREEN,Fullscreen
+SETTINGS_LANGUAGE,Language
+SETTINGS_LANGUAGE_AUTO,Automatic (system language)
+SETTINGS_LANGUAGE_DE,Deutsch
+SETTINGS_LANGUAGE_EN,English
+SETTINGS_CLOSE,Done
+FORMAT_DECIMAL_SEPARATOR,.
+TIMESCALE_OPTION_PLURAL,%d game minutes per second

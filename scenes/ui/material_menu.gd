@@ -25,7 +25,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _open(materials: Array[MaterialData], order_shade: String, on_selected: Callable) -> void:
 	_on_selected = on_selected
-	_hint.text = "" if order_shade.is_empty() else tr("MILLING_MENU_HINT") % order_shade
+	_hint.text = "" if order_shade.is_empty() else tr("MILLING_MENU_HINT") % TextFormat.shade(order_shade)
 	for child: Node in _buttons.get_children():
 		child.queue_free()
 	for material: MaterialData in materials:

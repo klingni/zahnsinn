@@ -88,7 +88,7 @@ open_orders={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/de.de.translation")
+locale/translations=PackedStringArray("res://localization/de.de.translation", "res://localization/en.en.translation")
 locale/fallback="de"
 
 [navigation]

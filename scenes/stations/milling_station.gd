@@ -66,7 +66,7 @@ func _insert_with_material(workpiece: Workpiece, material: MaterialData, shade: 
 	workpiece.reduce_quality(penalty)
 	EventBus.material_used.emit(material)
 	if penalty > 0:
-		EventBus.notification_posted.emit(tr("MSG_WRONG_SHADE") % [material.shade, shade])
+		EventBus.notification_posted.emit(tr("MSG_WRONG_SHADE") % [TextFormat.shade(material.shade), TextFormat.shade(shade)])
 	return _insert_job(workpiece)
 
 

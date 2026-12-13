@@ -24,7 +24,8 @@ func _ready() -> void:
 	# Im Browser gibt es nichts zu beenden.
 	_quit_button.visible = not OS.has_feature("web")
 	for scale: float in TimeManager.TIME_SCALES:
-		_time_scale.add_item(tr("TIMESCALE_OPTION") % roundi(scale))
+		var minutes: int = roundi(scale)
+		_time_scale.add_item(tr_n("TIMESCALE_OPTION", "TIMESCALE_OPTION_PLURAL", minutes) % minutes)
 	_time_scale.item_selected.connect(_on_time_scale_selected)
 	_minigames.toggled.connect(func(on: bool) -> void: GameState.minigames_enabled = on)
 	_settings_button.pressed.connect(_settings_menu.open.bind(false))

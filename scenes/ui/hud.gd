@@ -63,7 +63,7 @@ func _on_held_workpiece_changed(workpiece: Workpiece) -> void:
 	var parts: PackedStringArray = PackedStringArray()
 	parts.append(tr("HUD_HAND") % [workpiece.order_id, tr(Workpiece.get_state_key(workpiece.state))])
 	if workpiece.material != null:
-		parts.append(tr("HUD_HAND_MATERIAL") % workpiece.material.shade)
+		parts.append(tr("HUD_HAND_MATERIAL") % TextFormat.shade(workpiece.material.shade))
 	parts.append(tr("HUD_QUALITY") % workpiece.quality)
 	_hand_label.text = " · ".join(parts)
 

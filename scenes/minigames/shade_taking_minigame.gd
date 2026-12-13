@@ -55,7 +55,7 @@ func _start() -> void:
 	for shade: String in get_shade_scale():
 		var tab: Button = Button.new()
 		tab.custom_minimum_size = TAB_SIZE
-		tab.text = shade
+		tab.text = TextFormat.shade(shade)
 		tab.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		var style: StyleBoxFlat = _make_tooth_style(get_shade_color(shade), Color.TRANSPARENT)
 		tab.add_theme_stylebox_override("normal", style)

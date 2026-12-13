@@ -93,7 +93,7 @@ START_SUBTITLE,Die Dentallabor-Simulation
 PAUSE_RESUME,Weiter
 START_BUTTON,Arbeitstag beginnen
 PAUSE_TIMESCALE,Zeitfaktor
-TIMESCALE_OPTION,%d Spielminuten pro Sekunde
+TIMESCALE_OPTION,%d Spielminute pro Sekunde
 PAUSE_QUIT,Beenden
 PAUSE_CONTROLS,WASD laufen · Maus umsehen · E benutzen · Q ablegen · I Info · Tab Aufträge · Esc Pause
 INFO_TITLE,So ist das in echt: %s
@@ -156,7 +156,7 @@ PAUSE_SAVE_HINT,Gespeichert wird automatisch nach jedem Feierabend. Der laufende
 START_DAY_TITLE,Tag %d
 MSG_SAVE_FAILED,Speichern fehlgeschlagen!
 EMPLOYEE_APPRENTICE_NAME,Azubi
-EMPLOYEE_APPRENTICE_DESC,"Lernt noch, ist aber motiviert: nimmt Aufträge an, arbeitet aus und belädt den Sinterofen. Braucht anderthalbmal so lange – und fragt viel."
+EMPLOYEE_APPRENTICE_DESC,"Lernt noch, ist aber motiviert: nimmt Aufträge an, arbeitet aus, belädt den Sinterofen und hilft bei Gips und Scan. Braucht anderthalbmal so lange – und fragt viel."
 EMPLOYEE_JOURNEYMAN_NAME,Geselle
 EMPLOYEE_JOURNEYMAN_DESC,Kann alle Stationen in normalem Tempo. Solide Arbeit – Kaffee schwarz.
 EMPLOYEE_MASTER_NAME,Meister
@@ -279,3 +279,5 @@ SETTINGS_LANGUAGE_AUTO,Automatisch (Systemsprache)
 SETTINGS_LANGUAGE_DE,Deutsch
 SETTINGS_LANGUAGE_EN,English
 SETTINGS_CLOSE,Fertig
+FORMAT_DECIMAL_SEPARATOR,","
+TIMESCALE_OPTION_PLURAL,%d Spielminuten pro Sekunde

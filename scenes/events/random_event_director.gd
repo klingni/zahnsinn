@@ -95,7 +95,7 @@ func finish_active() -> void:
 			_post(plan.event.end_message)
 		RandomEventData.Kind.MATERIAL_DELAY:
 			GameState.set_shade_delayed(plan.detail, false)
-			_post(plan.event.end_message, [plan.detail])
+			_post(plan.event.end_message, [TextFormat.shade(plan.detail)])
 		RandomEventData.Kind.DENTIST_VISIT:
 			if _visitor != null:
 				_remove_visitor()
@@ -129,7 +129,7 @@ func _start_material_delay() -> void:
 		plan.finished = true
 		return
 	GameState.set_shade_delayed(plan.detail, true)
-	_post(plan.event.start_message, [plan.detail, GameClock.format_minute(plan.end_minute)])
+	_post(plan.event.start_message, [TextFormat.shade(plan.detail), GameClock.format_minute(plan.end_minute)])
 
 
 ## Am liebsten eine Farbe, die gerade gebraucht wird – sonst irgendeine lieferbare.

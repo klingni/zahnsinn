@@ -31,10 +31,18 @@ signal money_changed(new_amount: int)
 signal reputation_changed(new_value: int)
 ## Eine Maschine hat Strom verbraucht (Kosten in Euro, Bruchteile möglich).
 signal power_consumed(euros: float)
+## Ausgabe für Werkzeug oder Reparaturen (z. B. neuer Fräser).
+signal expense_incurred(euros: int)
 ## Ein Ausbau wurde gekauft oder ein Spielstand geladen.
+signal upgrades_changed
 ## Mitarbeiter eingestellt, entlassen oder geladen.
 signal staff_changed
-signal upgrades_changed
+
+# --- Ereignisse ---
+## Strom fällt aus bzw. ist wieder da.
+signal power_changed(is_on: bool)
+## Verfügbare Rohlinge haben sich geändert (z. B. Lieferverzug).
+signal materials_changed
 
 # --- Spieler & UI ---
 signal held_workpiece_changed(workpiece: Workpiece)

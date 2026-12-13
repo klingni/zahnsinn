@@ -24,9 +24,15 @@ extends Resource
 ## Handwerklicher Schritt (CAD, Ausarbeiten, Malen): Hier hängt die
 ## Qualität davon ab, wer ihn ausführt.
 @export var is_craft_step: bool = false
+## Steht bei Stromausfall still (Gips bindet auch ohne Strom ab, gesägt wird von Hand).
+@export var needs_power: bool = true
 ## Verbrauchsmaterial, das beim Einlegen berechnet wird (z. B. Gips, Druckharz).
 ## Rohlinge an der Fräsmaschine werden dort gewählt und gehören nicht hierher.
 @export var consumed_material: MaterialData
+
+@export_group("Werkzeug")
+## Preis eines neuen Werkzeugs, z. B. Fräser (0 = kein Verschleißwerkzeug).
+@export_range(0, 500, 1, "suffix:€") var tool_cost: int = 0
 
 @export_group("Automatisierung")
 ## Werkstücke werden nacheinander statt gleichzeitig bearbeitet (Magazin).

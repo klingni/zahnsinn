@@ -12,3 +12,4 @@ input_state = 9
 output_state = 10
 manual_minutes = 25.0
 is_craft_step = true
+needs_power = false

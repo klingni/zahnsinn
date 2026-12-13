@@ -11,3 +11,4 @@ info_text = "STATION_SHIPPING_INFO"
 input_state = 13
 output_state = 7
 manual_minutes = 5.0
+needs_power = false

@@ -15,3 +15,4 @@ manual_minutes = 10.0
 machine_minutes = 45.0
 capacity = 3
 consumed_material = ExtResource("2_plaster")
+needs_power = false

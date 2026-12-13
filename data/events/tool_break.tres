@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RandomEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/random_event_data.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = &"tool_break"
+kind = 1
+weight = 10
+earliest_start = 480
+latest_start = 870
+start_message = "EVENT_TOOL_BREAK_START"

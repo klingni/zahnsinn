@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/events/visitor.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="2_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="mat_coat"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+
+[sub_resource type="CapsuleMesh" id="mesh_body"]
+material = SubResource("mat_coat")
+radius = 0.27
+height = 1.25
+
+[sub_resource type="StandardMaterial3D" id="mat_skin"]
+albedo_color = Color(0.93, 0.76, 0.62, 1)
+
+[sub_resource type="SphereMesh" id="mesh_head"]
+material = SubResource("mat_skin")
+radius = 0.17
+height = 0.34
+
+[sub_resource type="StandardMaterial3D" id="mat_mirror"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+metallic = 0.8
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="mesh_mirror"]
+material = SubResource("mat_mirror")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.02
+
+[sub_resource type="CapsuleShape3D" id="shape_body"]
+radius = 0.3
+height = 1.7
+
+[node name="Visitor" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+mesh = SubResource("mesh_head")
+
+[node name="HeadMirror" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.09, -0.15)
+mesh = SubResource("mesh_mirror")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("shape_body")
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+billboard = 1
+pixel_size = 0.004
+font_size = 40
+outline_size = 10
+auto_translate_mode = 2
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2_interactable")

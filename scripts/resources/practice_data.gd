@@ -5,6 +5,8 @@ extends Resource
 @export var id: StringName = &""
 ## Übersetzungsschlüssel des Praxisnamens.
 @export var display_name: String = ""
+## Übersetzungsschlüssel des Zahnarztnamens (für persönliche Besuche).
+@export var dentist_name: String = ""
 ## Faktor auf den Grundpreis (z. B. 1.3 = Privatpraxis zahlt 30 % mehr).
 @export_range(0.5, 3.0, 0.05) var price_factor: float = 1.0
 ## Anteil der Aufträge, die als Abdruck statt als Intraoralscan kommen (0–1).

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RandomEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/random_event_data.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = &"material_delay"
+kind = 2
+weight = 8
+earliest_start = 420
+latest_start = 450
+end_minute = 720
+start_message = "EVENT_MATERIAL_DELAY_START"
+end_message = "EVENT_MATERIAL_DELAY_END"

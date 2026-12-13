@@ -60,6 +60,7 @@ func _ready() -> void:
 	_operator_zone.body_exited.connect(_on_operator_zone_body_exited)
 	EventBus.time_advanced.connect(_on_time_advanced)
 	EventBus.upgrades_changed.connect(_apply_upgrades)
+	EventBus.power_changed.connect(_on_power_changed)
 	_rebuild_slots()
 	_apply_upgrades()
 
@@ -216,8 +217,17 @@ func _get_first_finished_job() -> StationJob:
 	return null
 
 
+## Läuft die Station gerade? Bei Stromausfall stehen Geräte mit Strombedarf still.
+func is_powered() -> bool:
+	return GameState.power_on or not processor.data.needs_power
+
+
+func _on_power_changed(_is_on: bool) -> void:
+	_refresh_display()
+
+
 func _on_time_advanced(minutes: float) -> void:
-	if processor.jobs.is_empty():
+	if processor.jobs.is_empty() or not is_powered():
 		return
 	var machine_minutes: float = processor.advance(minutes, get_operator_speed())
 	if machine_minutes > 0.0 and processor.data.power_cost_per_hour > 0.0:
@@ -271,6 +281,11 @@ func _refresh_display() -> void:
 		var order_id: int = job.workpiece.order_id
 		if job.finished:
 			_display.set_slot(i, ProgressDisplay3D.SlotState.DONE, 1.0, tr("SLOT_DONE") % order_id)
+		elif not is_powered():
+			_display.set_slot(
+				i, ProgressDisplay3D.SlotState.WAITING_FOR_OPERATOR, job.get_progress(),
+				tr("SLOT_NO_POWER") % order_id
+			)
 		elif job.is_in_manual_phase() and not has_operator():
 			_display.set_slot(
 				i, ProgressDisplay3D.SlotState.WAITING_FOR_OPERATOR, job.get_progress(),

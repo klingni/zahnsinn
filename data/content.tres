@@ -31,6 +31,11 @@
 [ext_resource type="Resource" path="res://data/employees/master.tres" id="29_master"]
 [ext_resource type="Resource" path="res://data/order_types/splint.tres" id="30_splint"]
 [ext_resource type="Resource" path="res://data/upgrades/printer.tres" id="31_printer"]
+[ext_resource type="Script" path="res://scripts/resources/random_event_data.gd" id="32_eventdata"]
+[ext_resource type="Resource" path="res://data/events/power_outage.tres" id="33_power"]
+[ext_resource type="Resource" path="res://data/events/tool_break.tres" id="34_tool"]
+[ext_resource type="Resource" path="res://data/events/material_delay.tres" id="35_delay"]
+[ext_resource type="Resource" path="res://data/events/dentist_visit.tres" id="36_visit"]
 
 [resource]
 script = ExtResource("11_lvnhj")
@@ -40,4 +45,6 @@ practices = Array[ExtResource("7_bn64r")]([ExtResource("8_tyhnd"), ExtResource("
 upgrades = Array[ExtResource("15_d1hif")]([ExtResource("16_u3p84"), ExtResource("17_432ba"), ExtResource("18_o7v6r"), ExtResource("19_6palx"), ExtResource("20_magazine"), ExtResource("21_autointake"), ExtResource("22_annex"), ExtResource("23_annexcad"), ExtResource("24_annexfin"), ExtResource("25_annexglz"), ExtResource("31_printer")])
 employee_types = Array[ExtResource("26_emptype")]([ExtResource("27_apprentice"), ExtResource("28_journeyman"), ExtResource("29_master")])
 max_staff = 6
+random_events = Array[ExtResource("32_eventdata")]([ExtResource("33_power"), ExtResource("34_tool"), ExtResource("35_delay"), ExtResource("36_visit")])
+daily_event_chance = 0.35
 rent_per_day = 150

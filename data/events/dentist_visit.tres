@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RandomEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/random_event_data.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = &"dentist_visit"
+kind = 3
+weight = 12
+earliest_start = 540
+latest_start = 840
+min_duration = 30
+max_duration = 30
+start_message = "EVENT_DENTIST_VISIT_START"
+end_message = "EVENT_DENTIST_VISIT_END"
+reputation_reward = 2
+reputation_penalty = -1

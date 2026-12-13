@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RandomEventData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/random_event_data.gd" id="1_event"]
+
+[resource]
+script = ExtResource("1_event")
+id = &"power_outage"
+kind = 0
+weight = 10
+earliest_start = 480
+latest_start = 840
+min_duration = 20
+max_duration = 40
+start_message = "EVENT_POWER_OUTAGE_START"
+end_message = "EVENT_POWER_OUTAGE_END"

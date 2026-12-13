@@ -52,6 +52,34 @@ func _insert_with_material(workpiece: Workpiece, material: MaterialData, shade: 
 	insert_workpiece(workpiece)
 
 
+## Wird gerade gefräst (Maschinenphase läuft)?
+func is_milling() -> bool:
+	return _get_milling_job() != null
+
+
+## Fräser bricht: Der laufende Fräsauftrag ist verloren und beginnt mit einem
+## neuen Rohling von vorn; ein neuer Fräser kostet Geld. Gibt die betroffene
+## Auftragsnummer zurück (0, wenn gerade nichts gefräst wird).
+func break_tool() -> int:
+	var job: StationJob = _get_milling_job()
+	if job == null:
+		return 0
+	job.manual_minutes_done = 0.0
+	job.machine_minutes_done = 0.0
+	if job.workpiece.material != null:
+		EventBus.material_used.emit(job.workpiece.material)
+	EventBus.expense_incurred.emit(processor.data.tool_cost)
+	_refresh()
+	return job.workpiece.order_id
+
+
+func _get_milling_job() -> StationJob:
+	for job: StationJob in processor.jobs:
+		if not job.finished and not job.is_in_manual_phase() and job.machine_minutes_done > 0.0:
+			return job
+	return null
+
+
 func _get_order_shade(workpiece: Workpiece) -> String:
 	var order: Order = OrderManager.get_order(workpiece.order_id)
 	return order.shade if order != null else ""

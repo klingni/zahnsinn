@@ -228,3 +228,22 @@ PRACTICE_BOHRMANN_ANALOG_1,Abdruck ist unterwegs. So ein Scanner-Ding kommt mir 
 PRACTICE_BOHRMANN_ANALOG_2,"Ich hab's lieber, wenn ich was in der Hand habe. Abdruck kommt per Kurier."
 PRACTICE_KARIES_ANALOG_1,Unser Intraoralscanner macht gerade ein Update. Seit Dienstag. Wir schicken mal klassisch einen Abdruck.
 PRACTICE_STRAHLEMANN_ANALOG_1,"Unser neuer Scanner ist noch in der Folie. Bis dahin: Abdruck – edel verpackt, versteht sich."
+DAYEND_TOOLS,Werkzeug & Reparaturen
+SLOT_NO_POWER,#%d  kein Strom
+VISITOR_TALK,Mit %s sprechen
+PRACTICE_BOHRMANN_DENTIST,Dr. Bohrmann
+PRACTICE_KARIES_DENTIST,Dr. Karies
+PRACTICE_LUECKENLOS_DENTIST,Dr. Brückner
+PRACTICE_STRAHLEMANN_DENTIST,Dr. Strahlemann
+EVENT_POWER_OUTAGE_START,Stromausfall! Alle Maschinen stehen still. Der Hausmeister sucht schon den Sicherungskasten.
+EVENT_POWER_OUTAGE_END,"Der Strom ist wieder da – die Maschinen machen weiter, wo sie aufgehört haben."
+EVENT_TOOL_BREAK_START,Knack! In der Fräsmaschine ist der Fräser gebrochen. Neuer Fräser: %d €. Auftrag #%d muss mit neuem Rohling von vorn gefräst werden.
+EVENT_MATERIAL_DELAY_START,Lieferverzug: Die Rohlinge in %s sind alle. Die Nachlieferung kommt erst gegen %s Uhr.
+EVENT_MATERIAL_DELAY_END,Die %s-Rohlinge sind da. Der Kurier entschuldigt sich mit Keksen.
+EVENT_DENTIST_VISIT_START,%s steht persönlich in der Tür und möchte kurz mit dir sprechen.
+EVENT_DENTIST_VISIT_END,"%s ist wieder gegangen: „Ich dachte, hier arbeitet jemand.“"
+EVENT_DENTIST_CONSULT,Fachgespräch mit %s: „%s“ (Ruf %+d)
+EVENT_DENTIST_RUSH,"%s drückt dir Auftrag #%d in die Hand: „Bis Feierabend, ja? Der Patient wartet im Auto.“"
+EVENT_DENTIST_QUOTE_1,"Ich wollte nur mal sehen, wo meine Kronen herkommen. Sieht ja aus wie ein richtiges Labor!"
+EVENT_DENTIST_QUOTE_2,"Sie machen das echt alles von Hand? Ich dachte, das macht der Computer allein."
+EVENT_DENTIST_QUOTE_3,"Wenn ich nächstes Mal ein bisschen mehr Platz präpariere, wird die Krone dann noch schöner? – Ja. Bitte."

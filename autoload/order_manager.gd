@@ -86,6 +86,22 @@ func from_dict(data: Dictionary) -> void:
 	EventBus.orders_changed.emit()
 
 
+## Eilauftrag, den ein Zahnarzt persönlich vorbeibringt: sofort da, fällig
+## zum Feierabend. Die Meldung dazu kommt vom Ereignis-System.
+func add_hand_delivered_rush_order(practice: PracticeData) -> Order:
+	var day: int = TimeManager.get_day()
+	var order_type: OrderTypeData = _generator.pick_order_type(GameState.owned_upgrade_ids)
+	var order: Order = _generator.create_order(day, GameState.reputation, true, order_type)
+	order.practice = practice
+	order.is_analog = false
+	order.arrival = TimeManager.get_absolute_minute()
+	order.deadline = GameClock.to_absolute_minute(day, OrderGenerator.RUSH_DEADLINE_MINUTE)
+	order.status = Order.Status.WAITING
+	add_order(order)
+	EventBus.order_received.emit(order.id)
+	return order
+
+
 # --- Ablauf ---
 
 ## Fügt einen Auftrag hinzu und vergibt die ID. Geplante Aufträge gehen zu

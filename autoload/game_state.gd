@@ -15,6 +15,11 @@ var day: int = FIRST_DAY
 var day_stats: DayStats = DayStats.new(FIRST_DAY, START_REPUTATION)
 var owned_upgrade_ids: Array[StringName] = []
 var staff: Array[StaffMember] = []
+## Strom im Labor (Stromausfall = false). Wird nicht gespeichert, sondern vom
+## Ereignis-System wiederhergestellt.
+var power_on: bool = true
+## Zahnfarben, deren Rohlinge gerade nicht lieferbar sind.
+var delayed_shades: PackedStringArray = PackedStringArray()
 var _next_staff_id: int = 1
 
 
@@ -26,6 +31,7 @@ func _ready() -> void:
 	EventBus.order_complaint.connect(_on_order_complaint)
 	EventBus.material_used.connect(_on_material_used)
 	EventBus.power_consumed.connect(_on_power_consumed)
+	EventBus.expense_incurred.connect(_on_expense_incurred)
 
 
 ## Neues Spiel: alles auf Anfang.
@@ -37,6 +43,8 @@ func reset() -> void:
 	owned_upgrade_ids.clear()
 	staff.clear()
 	_next_staff_id = 1
+	set_power(true)
+	clear_delayed_shades()
 	EventBus.money_changed.emit(money)
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.upgrades_changed.emit()
@@ -86,8 +94,39 @@ func get_owned_upgrades() -> Array[UpgradeData]:
 	return result
 
 
+## Rohlinge, die gekauft und gerade lieferbar sind.
 func get_available_materials() -> Array[MaterialData]:
-	return CONTENT.get_available_materials(owned_upgrade_ids)
+	var result: Array[MaterialData] = []
+	for material: MaterialData in CONTENT.get_available_materials(owned_upgrade_ids):
+		if not delayed_shades.has(material.shade):
+			result.append(material)
+	return result
+
+
+# --- Ereignisse ---
+
+func set_power(is_on: bool) -> void:
+	if power_on == is_on:
+		return
+	power_on = is_on
+	EventBus.power_changed.emit(is_on)
+
+
+func set_shade_delayed(shade: String, delayed: bool) -> void:
+	if delayed == delayed_shades.has(shade):
+		return
+	if delayed:
+		delayed_shades.append(shade)
+	else:
+		delayed_shades.remove_at(delayed_shades.find(shade))
+	EventBus.materials_changed.emit()
+
+
+func clear_delayed_shades() -> void:
+	if delayed_shades.is_empty():
+		return
+	delayed_shades.clear()
+	EventBus.materials_changed.emit()
 
 
 func is_upgrade_unlocked(upgrade: UpgradeData) -> bool:
@@ -215,6 +254,11 @@ func _on_order_complaint(_order_id: int, reputation_delta: int) -> void:
 func _on_material_used(material: MaterialData) -> void:
 	day_stats.material_costs += material.cost_per_unit
 	add_money(-material.cost_per_unit)
+
+
+func _on_expense_incurred(euros: int) -> void:
+	day_stats.tool_costs += euros
+	add_money(-euros)
 
 
 func _on_power_consumed(euros: float) -> void:

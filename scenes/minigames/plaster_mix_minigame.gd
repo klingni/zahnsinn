@@ -97,7 +97,8 @@ func mix() -> void:
 
 
 func _update_labels() -> void:
-	_amount_label.text = tr("MINIGAME_PLASTER_AMOUNT") % water_ml
+	# Deutsche Schreibweise mit Dezimalkomma
+	_amount_label.text = tr("MINIGAME_PLASTER_AMOUNT") % ("%.1f" % water_ml).replace(".", ",")
 	_time_label.text = tr("MINIGAME_TIME_LEFT") % maxi(ceili(_time_left), 0)
 
 

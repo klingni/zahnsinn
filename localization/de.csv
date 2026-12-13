@@ -258,7 +258,7 @@ MINIGAME_TIME_LEFT,Noch %d s
 MINIGAME_PLASTER_TITLE,Gips anmischen
 MINIGAME_PLASTER_INSTRUCTIONS,"Wasser dosieren: [E] oder den Knopf gedrückt halten. Je länger du hältst, desto schneller läuft es. Dann „Anmischen“."
 MINIGAME_PLASTER_RECIPE,"100 g Superhartgips. Herstellerangabe: %.0f ml Wasser. Zu viel Wasser macht das Modell weich, zu wenig lässt Blasen und Lücken."
-MINIGAME_PLASTER_AMOUNT,%.1f ml
+MINIGAME_PLASTER_AMOUNT,%s ml
 MINIGAME_PLASTER_POUR,Wasser zugeben (halten)
 MINIGAME_PLASTER_MIX,Anmischen
 MINIGAME_NESTING_TITLE,Krone in der Ronde platzieren

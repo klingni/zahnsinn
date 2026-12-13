@@ -55,9 +55,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
 autowrap_mode = 3
 
-[node name="GameSlot" type="Control" parent="Center/Panel/Margin/Content"]
+[node name="GameSlot" type="MarginContainer" parent="Center/Panel/Margin/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 300)
+custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
 
 [node name="CancelButton" type="Button" parent="Center/Panel/Margin/Content"]

@@ -12,6 +12,9 @@ const CONTEXT_SHADE_SCALE: String = "shade_scale"
 const CONTEXT_CHOSEN_SHADE: String = "chosen_shade"
 const CONTEXT_MATERIAL_COLOR: String = "material_color"
 
+## Platz, den das Minispiel im Fenster braucht.
+@export var game_size: Vector2 = Vector2(520, 300)
+
 ## Angaben vom Aufrufer, z. B. die gesuchte Zahnfarbe.
 var context: Dictionary = {}
 var _done: bool = false
@@ -19,6 +22,7 @@ var _done: bool = false
 
 func begin(p_context: Dictionary) -> void:
 	context = p_context
+	custom_minimum_size = game_size
 	_start()
 
 

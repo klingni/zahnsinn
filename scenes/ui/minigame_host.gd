@@ -10,7 +10,7 @@ var _game: Minigame
 
 @onready var _title: Label = %Title
 @onready var _instructions: Label = %Instructions
-@onready var _slot: Control = %GameSlot
+@onready var _slot: MarginContainer = %GameSlot
 @onready var _cancel: Button = %CancelButton
 
 

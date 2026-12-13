@@ -22,6 +22,7 @@ func test_full_crown_from_order_to_shipping() -> void:
 	assert_true(menu.visible, "Rohling-Menü sollte offen sein")
 	var matching: MaterialData = material_for(order.shade)
 	menu._choose(matching)
+	finish_minigame()
 	assert_false(player.is_holding(), "Werkstück liegt jetzt in der Fräsmaschine")
 	work_at(milling, milling.processor.data.get_total_minutes())
 	assert_eq(player.held.state, Workpiece.State.MILLED)

@@ -48,6 +48,7 @@ func create_order(day: int, reputation: int, is_rush: bool, order_type: OrderTyp
 	order.tooth = pick_tooth(order.order_type)
 	order.shade = pick_shade(order.order_type) if order.order_type.uses_shade else ""
 	order.is_analog = order.order_type.can_be_analog() and rng.randf() < order.practice.analog_share
+	order.shade_in_lab = order.order_type.uses_shade and rng.randf() < order.order_type.shade_in_lab_chance
 	order.is_rush = is_rush
 	order.status = Order.Status.SCHEDULED
 	if is_rush:
@@ -70,6 +71,8 @@ func create_remake(original: Order, day: int, arrival_minute: int) -> Order:
 	order.practice = original.practice
 	order.tooth = original.tooth
 	order.shade = original.shade
+	# Die Farbe steht seit der ersten Farbnahme fest.
+	order.shade_in_lab = false
 	# Für die Neuanfertigung liegen Scan bzw. Modell schon im Labor: Es geht
 	# direkt digital weiter, auch wenn das Original als Abdruck kam.
 	order.is_analog = false

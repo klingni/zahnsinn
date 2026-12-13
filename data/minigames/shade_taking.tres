@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="1_mg"]
+[ext_resource type="PackedScene" path="res://scenes/minigames/shade_taking_minigame.tscn" id="2_mg"]
+
+[resource]
+script = ExtResource("1_mg")
+id = &"shade_taking"
+title = "MINIGAME_SHADE_TITLE"
+instructions = "MINIGAME_SHADE_INSTRUCTIONS"
+scene = ExtResource("2_mg")
+max_quality_penalty = 20
+default_score = 0.7

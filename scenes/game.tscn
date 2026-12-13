@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_screen.tscn" id="10_shop"]
 [ext_resource type="Script" path="res://scenes/staff/staff_coordinator.gd" id="11_staff"]
 [ext_resource type="Script" path="res://scenes/events/random_event_director.gd" id="12_events"]
+[ext_resource type="PackedScene" path="res://scenes/ui/minigame_host.tscn" id="13_minigames"]
 
 [node name="Game" type="Node"]
 process_mode = 3
@@ -47,6 +48,9 @@ process_mode = 1
 process_mode = 1
 
 [node name="MaterialMenu" parent="UI" instance=ExtResource("7_material")]
+process_mode = 1
+
+[node name="MinigameHost" parent="UI" instance=ExtResource("13_minigames")]
 process_mode = 1
 
 [node name="DayEndScreen" parent="UI" instance=ExtResource("8_dayend")]

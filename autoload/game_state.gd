@@ -20,6 +20,8 @@ var staff: Array[StaffMember] = []
 var power_on: bool = true
 ## Zahnfarben, deren Rohlinge gerade nicht lieferbar sind.
 var delayed_shades: PackedStringArray = PackedStringArray()
+## Minispiele an den Stationen (im Pausenmenü abschaltbar).
+var minigames_enabled: bool = true
 var _next_staff_id: int = 1
 
 
@@ -188,7 +190,7 @@ func to_dict() -> Dictionary:
 		staff_data.append(member.to_dict())
 	return {
 		"money": money, "reputation": reputation, "day": day, "upgrades": upgrade_names,
-		"staff": staff_data, "next_staff_id": _next_staff_id,
+		"staff": staff_data, "next_staff_id": _next_staff_id, "minigames": minigames_enabled,
 	}
 
 
@@ -213,6 +215,7 @@ func from_dict(data: Dictionary) -> void:
 			staff.append(member)
 			_next_staff_id = maxi(_next_staff_id, member.id + 1)
 	_next_staff_id = maxi(_next_staff_id, int(data.get("next_staff_id", 1)))
+	minigames_enabled = bool(data.get("minigames", true))
 	EventBus.money_changed.emit(money)
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.upgrades_changed.emit()

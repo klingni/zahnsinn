@@ -1,6 +1,6 @@
 class_name PauseMenu
 extends Control
-## Start- und Pausenmenü: Weiter, Zeitfaktor, Beenden.
+## Start- und Pausenmenü: Weiter, Zeitfaktor, Minispiele an/aus, Beenden.
 
 signal resume_requested
 signal main_menu_requested
@@ -9,6 +9,7 @@ signal main_menu_requested
 @onready var _subtitle: Label = %Subtitle
 @onready var _resume_button: Button = %ResumeButton
 @onready var _time_scale: OptionButton = %TimeScaleOption
+@onready var _minigames: CheckButton = %MinigamesToggle
 @onready var _quit_button: Button = %QuitButton
 @onready var _main_menu_button: Button = %MainMenuButton
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	for scale: float in TimeManager.TIME_SCALES:
 		_time_scale.add_item(tr("TIMESCALE_OPTION") % roundi(scale))
 	_time_scale.item_selected.connect(_on_time_scale_selected)
+	_minigames.toggled.connect(func(on: bool) -> void: GameState.minigames_enabled = on)
 
 
 func open(is_start_screen: bool, day: int) -> void:
@@ -30,6 +32,7 @@ func open(is_start_screen: bool, day: int) -> void:
 	_subtitle.visible = is_start_screen
 	_resume_button.text = tr("START_BUTTON") if is_start_screen else tr("PAUSE_RESUME")
 	_time_scale.selected = maxi(TimeManager.TIME_SCALES.find(TimeManager.get_time_scale()), 0)
+	_minigames.set_pressed_no_signal(GameState.minigames_enabled)
 	visible = true
 	_resume_button.grab_focus()
 

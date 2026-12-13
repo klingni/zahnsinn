@@ -17,6 +17,10 @@ var practice: PracticeData
 var tooth: int = 0
 ## Gewünschte Zahnfarbe, z. B. „A2“ (leer bei Arbeiten ohne Zahnfarbe).
 var shade: String = ""
+## Der Patient kommt zur Farbnahme ins Labor (Farbe steht erst danach fest).
+var shade_in_lab: bool = false
+## Farbnahme erledigt (`shade` ist dann die im Labor bestimmte Farbe).
+var shade_taken: bool = false
 ## Die Praxis schickt einen Abdruck statt eines Intraoralscans.
 var is_analog: bool = false
 ## Eingang als absolute Spielminute (siehe `GameClock.to_absolute_minute`).
@@ -34,6 +38,11 @@ var deadline_missed: bool = false
 var complaint_pending: bool = false
 ## Aktueller Zustand des Werkstücks (für die Auftragstafel).
 var workpiece_state: Workpiece.State = Workpiece.State.NONE
+
+
+## Muss die Farbe noch im Labor bestimmt werden?
+func needs_shade_taking() -> bool:
+	return shade_in_lab and not shade_taken
 
 
 func is_open() -> bool:

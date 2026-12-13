@@ -57,6 +57,9 @@ signal notification_posted(text: String)
 ## Eine Station möchte, dass der Spieler einen Rohling auswählt.
 ## `on_selected` wird mit dem gewählten `MaterialData` oder `null` (Abbruch) aufgerufen.
 signal material_selection_requested(materials: Array[MaterialData], order_shade: String, on_selected: Callable)
+## Eine Station startet ein Minispiel. `on_finished` bekommt das Ergebnis
+## 0.0–1.0 oder `MinigameHost.CANCELLED` (-1) bei Abbruch.
+signal minigame_requested(data: MinigameData, context: Dictionary, on_finished: Callable)
 ## Ein modales Menü wurde geöffnet/geschlossen (Maus freigeben, Spieler anhalten).
 signal modal_ui_changed(is_open: bool)
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_105cy"]
 
+[ext_resource type="Resource" path="res://data/minigames/crown_nesting.tres" id="3_milling"]
 [resource]
 script = ExtResource("1_105cy")
 id = &"milling"
@@ -14,3 +15,6 @@ manual_minutes = 5.0
 machine_minutes = 30.0
 power_cost_per_hour = 1.0
 tool_cost = 40
+tool_wear_per_job = 0.08
+tool_wear_max_penalty = 12
+minigame = ExtResource("3_milling")

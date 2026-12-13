@@ -35,7 +35,7 @@ func test_plaster_sets_without_operator() -> void:
 	var plaster: Station = station("PlasterStation")
 	var step: StationData = plaster.processor.get_step_for(player.held)
 	plaster.interact(player)
-	work_at_without_taking(plaster, step.manual_minutes)
+	finish_minigame()
 	assert_false(plaster.processor.is_operator_needed(), "Abbinden braucht niemanden")
 	EventBus.time_advanced.emit(step.machine_minutes)
 	assert_true(plaster.processor.has_finished_job())

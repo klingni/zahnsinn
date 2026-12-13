@@ -37,6 +37,7 @@ func test_plaster_sets_during_power_outage() -> void:
 	take_scan()
 	var plaster: Station = station("PlasterStation")
 	plaster.interact(player)
+	finish_minigame()
 	director.trigger(POWER)
 	plaster._on_operator_zone_body_entered(player)
 	EventBus.time_advanced.emit(plaster.processor.jobs[0].step.get_total_minutes())
@@ -56,9 +57,9 @@ func test_tool_break_restarts_milling_and_costs_money() -> void:
 	var mill: MillingStation = station("MillingStation") as MillingStation
 	mill.interact(player)
 	(game.get_node("UI/MaterialMenu") as MaterialMenu)._choose(material_for("A2"))
-	mill._on_operator_zone_body_entered(player)
+	finish_minigame()
 	var job: StationJob = mill.processor.jobs[0]
-	EventBus.time_advanced.emit(job.step.manual_minutes + 10.0)
+	EventBus.time_advanced.emit(10.0)
 	var money_before: int = GameState.money
 	director.trigger(TOOL_BREAK)
 	assert_eq(job.machine_minutes_done, 0.0, "Fräsen beginnt von vorn")

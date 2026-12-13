@@ -15,6 +15,8 @@ static func order_to_dict(order: Order) -> Dictionary:
 		"tooth": order.tooth,
 		"shade": order.shade,
 		"is_analog": order.is_analog,
+		"shade_in_lab": order.shade_in_lab,
+		"shade_taken": order.shade_taken,
 		"arrival": order.arrival,
 		"deadline": order.deadline,
 		"status": order.status,
@@ -39,6 +41,8 @@ static func order_from_dict(data: Dictionary, content: ContentData) -> Order:
 	order.tooth = int(data.get("tooth", 0))
 	order.shade = str(data.get("shade", ""))
 	order.is_analog = bool(data.get("is_analog", false))
+	order.shade_in_lab = bool(data.get("shade_in_lab", false))
+	order.shade_taken = bool(data.get("shade_taken", false))
 	order.arrival = int(data.get("arrival", 0))
 	order.deadline = int(data.get("deadline", 0))
 	order.status = int(data.get("status", Order.Status.WAITING)) as Order.Status

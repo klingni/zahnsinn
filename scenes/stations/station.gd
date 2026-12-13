@@ -19,6 +19,8 @@ const GROUP: StringName = &"stations"
 const MINUTES_PER_HOUR: float = 60.0
 ## Arbeitstempo des Spielers.
 const PLAYER_WORK_SPEED: float = 1.0
+## Ergebnis-Markierung „Minispiele abgeschaltet“ (echte Ergebnisse liegen in 0–1).
+const NO_MINIGAME: float = -2.0
 
 ## Grundwerte der Station. Zur Laufzeit gelten die Werte in `processor.data`
 ## (mit angewendeten Ausbauten).
@@ -114,13 +116,17 @@ func interact(player: Player) -> void:
 
 ## Legt ein Werkstück ein und aktualisiert die Anzeige.
 func insert_workpiece(workpiece: Workpiece) -> bool:
+	return _insert_job(workpiece) != null
+
+
+func _insert_job(workpiece: Workpiece) -> StationJob:
 	var job: StationJob = processor.insert(workpiece)
 	if job == null:
-		return false
+		return null
 	if job.step.consumed_material != null:
 		EventBus.material_used.emit(job.step.consumed_material)
 	_refresh()
-	return true
+	return job
 
 
 ## Standpunkt des Bedieners vor der Station (auf dem Boden).
@@ -188,9 +194,64 @@ func _on_manual_phase_completed(job: StationJob) -> void:
 
 
 ## Wird aufgerufen, wenn der Spieler ein passendes Werkstück einlegen möchte.
-## Standard: sofort einlegen. Spezielle Stationen können z. B. erst ein Menü zeigen.
+## Standard: sofort einlegen – oder erst das Minispiel des Schritts spielen.
+## Spezielle Stationen können z. B. erst ein Menü zeigen.
 func _begin_insert(player: Player) -> void:
+	var workpiece: Workpiece = player.held
+	var step: StationData = processor.get_step_for(workpiece)
+	if step != null and step.minigame != null:
+		_play_minigame(step.minigame, {}, func(score: float) -> void:
+			if _can_still_insert(player, workpiece):
+				player.take_held()
+				_apply_minigame_result(_insert_job(workpiece), step.minigame, score)
+		)
+		return
 	insert_workpiece(player.take_held())
+
+
+# --- Minispiele ---
+
+## Startet ein Minispiel; `on_score` bekommt das Ergebnis 0–1. Sind Minispiele
+## abgeschaltet, kommt sofort `NO_MINIGAME` (mittleres Ergebnis, Handarbeit
+## bleibt nötig). Bricht der Spieler ab, passiert nichts – außer bei
+## `cancel_as_default`, dann gilt der Abbruch wie „abgeschaltet“.
+## Minispiele können Zusatzergebnisse in `context` ablegen (z. B. die gewählte Farbe).
+func _play_minigame(
+	minigame: MinigameData, context: Dictionary, on_score: Callable, cancel_as_default: bool = false
+) -> void:
+	if not GameState.minigames_enabled:
+		on_score.call(NO_MINIGAME)
+		return
+	EventBus.minigame_requested.emit(minigame, context, func(score: float) -> void:
+		if score >= 0.0:
+			on_score.call(score)
+		elif cancel_as_default:
+			on_score.call(NO_MINIGAME)
+	)
+
+
+## Darf das Werkstück nach Menü oder Minispiel noch eingelegt werden?
+## (Der Spieler könnte inzwischen etwas anderes halten oder die Station voll sein.)
+func _can_still_insert(player: Player, workpiece: Workpiece) -> bool:
+	return player.held == workpiece and processor.can_accept(workpiece)
+
+
+## Ergebnis eines Minispiels anwenden: Qualitätsabzug, und die Handarbeit ist
+## damit erledigt. Ohne Minispiel (`NO_MINIGAME`) gilt das mittlere Ergebnis und
+## der Spieler arbeitet wie gewohnt an der Station.
+func _apply_minigame_result(job: StationJob, minigame: MinigameData, score: float) -> void:
+	if job == null:
+		return
+	var played: bool = score != NO_MINIGAME
+	var effective_score: float = score if played else minigame.default_score
+	var penalty: int = MinigameRules.get_penalty(effective_score, minigame.max_quality_penalty)
+	job.workpiece.reduce_quality(penalty)
+	if played:
+		job.manual_minutes_done = job.step.manual_minutes
+		EventBus.notification_posted.emit(
+			tr("MSG_MINIGAME_RESULT") % [tr(minigame.title), roundi(score * 100.0), penalty]
+		)
+	_refresh()
 
 
 ## Interaktion mit leeren Händen, wenn nichts zum Entnehmen bereitliegt.

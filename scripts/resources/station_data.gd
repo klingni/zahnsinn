@@ -30,9 +30,16 @@ extends Resource
 ## Rohlinge an der Fräsmaschine werden dort gewählt und gehören nicht hierher.
 @export var consumed_material: MaterialData
 
+## Minispiel, das die Handarbeit des Spielers ersetzt (leer = keines).
+@export var minigame: MinigameData
+
 @export_group("Werkzeug")
 ## Preis eines neuen Werkzeugs, z. B. Fräser (0 = kein Verschleißwerkzeug).
 @export_range(0, 500, 1, "suffix:€") var tool_cost: int = 0
+## Verschleiß pro bearbeitetem Werkstück (1.0 = Werkzeug hinüber).
+@export_range(0.0, 1.0, 0.01) var tool_wear_per_job: float = 0.0
+## Qualitätsabzug bei völlig stumpfem Werkzeug.
+@export_range(0, 50) var tool_wear_max_penalty: int = 0
 
 @export_group("Automatisierung")
 ## Werkstücke werden nacheinander statt gleichzeitig bearbeitet (Magazin).

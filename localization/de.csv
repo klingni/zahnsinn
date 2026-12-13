@@ -247,3 +247,22 @@ EVENT_DENTIST_RUSH,"%s drückt dir Auftrag #%d in die Hand: „Bis Feierabend, j
 EVENT_DENTIST_QUOTE_1,"Ich wollte nur mal sehen, wo meine Kronen herkommen. Sieht ja aus wie ein richtiges Labor!"
 EVENT_DENTIST_QUOTE_2,"Sie machen das echt alles von Hand? Ich dachte, das macht der Computer allein."
 EVENT_DENTIST_QUOTE_3,"Wenn ich nächstes Mal ein bisschen mehr Platz präpariere, wird die Krone dann noch schöner? – Ja. Bitte."
+PAUSE_MINIGAMES,Minispiele (aus = mittleres Ergebnis)
+ORDER_SHADE_IN_LAB,Farbnahme im Labor
+MSG_MINIGAME_RESULT,%s: %d %% – Qualität −%d
+MSG_TOOL_CHANGED,Neuer Fräser eingesetzt (%d €). Scharf wie am ersten Tag.
+MSG_TOOL_DULL,Der Fräser wird stumpf (%d %% Verschleiß). Die Oberflächen werden rauer – Zeit für einen neuen.
+MSG_TOOL_WORN_OUT,"Der Fräser war so verschlissen, dass er gebrochen ist. Neuer Fräser: %d €."
+MILLING_CHANGE_TOOL,Fräser wechseln (%d €) – Verschleiß %d %%
+MINIGAME_TIME_LEFT,Noch %d s
+MINIGAME_PLASTER_TITLE,Gips anmischen
+MINIGAME_PLASTER_INSTRUCTIONS,"Wasser dosieren: [E] oder den Knopf gedrückt halten. Je länger du hältst, desto schneller läuft es. Dann „Anmischen“."
+MINIGAME_PLASTER_RECIPE,"100 g Superhartgips. Herstellerangabe: %.0f ml Wasser. Zu viel Wasser macht das Modell weich, zu wenig lässt Blasen und Lücken."
+MINIGAME_PLASTER_AMOUNT,%.1f ml
+MINIGAME_PLASTER_POUR,Wasser zugeben (halten)
+MINIGAME_PLASTER_MIX,Anmischen
+MINIGAME_NESTING_TITLE,Krone in der Ronde platzieren
+MINIGAME_NESTING_INSTRUCTIONS,Die Krone (Kreis an der Maus) muss ganz in die Ronde passen und darf keine schon gefräste Stelle (grau) berühren. Grün = genug Platz für die Haltestege. Klicken zum Setzen.
+MINIGAME_SHADE_TITLE,Farbnahme
+MINIGAME_SHADE_INSTRUCTIONS,"Der Patient ist zur Farbnahme gekommen. Vergleiche seinen Zahn mit der Farbskala und klicke das passende Muster an – nicht zu lange starren, das Auge ermüdet."
+MINIGAME_SHADE_PATIENT,Der Nachbarzahn des Patienten. „Bitte schön weiß machen!“ – aber passend soll es sein.

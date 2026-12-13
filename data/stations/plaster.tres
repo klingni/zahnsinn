@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_plaster"]
 [ext_resource type="Resource" path="res://data/materials/die_stone.tres" id="2_plaster"]
 
+[ext_resource type="Resource" path="res://data/minigames/plaster_mix.tres" id="3_plaster"]
 [resource]
 script = ExtResource("1_plaster")
 id = &"plaster"
@@ -16,3 +17,4 @@ machine_minutes = 45.0
 capacity = 3
 consumed_material = ExtResource("2_plaster")
 needs_power = false
+minigame = ExtResource("3_plaster")

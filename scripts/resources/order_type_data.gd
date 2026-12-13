@@ -31,6 +31,8 @@ extends Resource
 @export var teeth: Array[int] = []
 ## Hat eine Zahnfarbe (Kronen ja, klare Schienen nein).
 @export var uses_shade: bool = true
+## Anteil der Aufträge, bei denen der Patient zur Farbnahme ins Labor kommt.
+@export_range(0.0, 1.0, 0.05) var shade_in_lab_chance: float = 0.0
 
 
 ## Alle Schritte des Auftrags, digital oder analog.

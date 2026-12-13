@@ -15,6 +15,7 @@ func before_each() -> void:
 	SaveManager.save_path = TEST_SAVE_PATH
 	SaveManager.delete_save()
 	SaveManager.start_new_game()
+	GameState.minigames_enabled = true
 	await start_game()
 	OrderManager.reset()
 
@@ -81,6 +82,18 @@ func work_at(target: Station, minutes: float) -> void:
 	target.interact(player)
 
 
+func minigame_host() -> MinigameHost:
+	return game.get_node("UI/MinigameHost") as MinigameHost
+
+
+## Beendet ein offenes Minispiel mit dem angegebenen Ergebnis.
+func finish_minigame(score: float = 1.0) -> void:
+	var host: MinigameHost = minigame_host()
+	assert_true(host.is_open(), "Ein Minispiel sollte offen sein")
+	if host.is_open():
+		host.get_game()._finish(score)
+
+
 ## Legt das Werkstück aus der Hand ein und arbeitet so lange, wie sein
 ## Arbeitsschritt an dieser Station dauert (Schrittvarianten haben eigene Zeiten).
 func process_held_at(target: Station) -> void:
@@ -90,6 +103,8 @@ func process_held_at(target: Station) -> void:
 	if step == null:
 		return
 	target.interact(player)
+	if minigame_host().is_open():
+		finish_minigame()
 	work_at(target, step.get_total_minutes())
 
 

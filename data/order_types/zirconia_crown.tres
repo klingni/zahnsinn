@@ -31,3 +31,4 @@ steps = Array[ExtResource("2_s7jcj")]([ExtResource("3_02p0l"), ExtResource("4_3i
 teeth = Array[int]([14, 15, 16, 17, 24, 25, 26, 27, 34, 35, 36, 37, 44, 45, 46, 47])
 analog_steps = Array[ExtResource("2_s7jcj")]([ExtResource("20_analog"), ExtResource("21_analog"), ExtResource("22_analog"), ExtResource("23_analog")])
 analog_surcharge = 30
+shade_in_lab_chance = 0.15

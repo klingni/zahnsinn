@@ -38,7 +38,9 @@ static func describe_work(order: Order) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	parts.append(TranslationServer.translate(order.order_type.short_name))
 	parts.append(format_tooth(order.tooth))
-	if not order.shade.is_empty():
+	if order.needs_shade_taking():
+		parts.append(TranslationServer.translate("ORDER_SHADE_IN_LAB"))
+	elif not order.shade.is_empty():
 		parts.append(order.shade)
 	if order.is_analog:
 		parts.append(TranslationServer.translate("ORDER_TAG_ANALOG"))

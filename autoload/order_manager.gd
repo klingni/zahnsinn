@@ -59,7 +59,9 @@ func accept_next_order() -> Workpiece:
 		return null
 	next.status = Order.Status.IN_PROGRESS
 	EventBus.orders_changed.emit()
-	return Workpiece.new(next.id, next.order_type)
+	var workpiece: Workpiece = Workpiece.new(next.id, next.order_type)
+	workpiece.is_analog = next.is_analog
+	return workpiece
 
 
 # --- Speichern ---
@@ -98,7 +100,7 @@ func add_order(order: Order) -> void:
 func _on_day_started(day: int) -> void:
 	_process_complaints(day)
 	_prune_shipped_orders()
-	for order: Order in _generator.generate_day(day, GameState.reputation):
+	for order: Order in _generator.generate_day(day, GameState.reputation, GameState.owned_upgrade_ids):
 		add_order(order)
 	_process_arrivals(GameClock.to_absolute_minute(day, TimeManager.get_minute_of_day()))
 	EventBus.orders_changed.emit()

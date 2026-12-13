@@ -24,6 +24,9 @@ extends Resource
 ## Handwerklicher Schritt (CAD, Ausarbeiten, Malen): Hier hängt die
 ## Qualität davon ab, wer ihn ausführt.
 @export var is_craft_step: bool = false
+## Verbrauchsmaterial, das beim Einlegen berechnet wird (z. B. Gips, Druckharz).
+## Rohlinge an der Fräsmaschine werden dort gewählt und gehören nicht hierher.
+@export var consumed_material: MaterialData
 
 @export_group("Automatisierung")
 ## Werkstücke werden nacheinander statt gleichzeitig bearbeitet (Magazin).

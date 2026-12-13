@@ -17,9 +17,6 @@ const RUSH_ARRIVAL_STEP: int = 15
 const RUSH_DEADLINE_MINUTE: int = 16 * 60
 const REMAKE_DEADLINE_MINUTE: int = 14 * 60
 const REMAKE_DEADLINE_DAYS: int = 1
-## Zähne nach FDI-Schema, für die vollanatomische Zirkonkronen typisch sind
-## (Prämolaren und Molaren).
-const TEETH: Array[int] = [14, 15, 16, 17, 24, 25, 26, 27, 34, 35, 36, 37, 44, 45, 46, 47]
 
 var rng: RandomNumberGenerator
 var content: ContentData
@@ -30,23 +27,27 @@ func _init(p_content: ContentData, p_rng: RandomNumberGenerator) -> void:
 	rng = p_rng
 
 
-## Alle Aufträge eines Tages (IDs vergibt der Aufrufer).
-func generate_day(day: int, reputation: int) -> Array[Order]:
+## Alle Aufträge eines Tages (IDs vergibt der Aufrufer). `owned_upgrade_ids`
+## bestimmt, welche Auftragstypen das Labor schon anbieten kann.
+func generate_day(day: int, reputation: int, owned_upgrade_ids: Array[StringName] = []) -> Array[Order]:
 	var count_range: Vector2i = OrderRules.get_order_count_range(reputation)
 	var count: int = rng.randi_range(count_range.x, count_range.y)
 	var rush_chance: float = OrderRules.get_rush_chance(reputation)
 	var orders: Array[Order] = []
 	for i: int in count:
-		orders.append(create_order(day, reputation, rng.randf() < rush_chance))
+		var order_type: OrderTypeData = pick_order_type(owned_upgrade_ids)
+		orders.append(create_order(day, reputation, rng.randf() < rush_chance, order_type))
 	return orders
 
 
-func create_order(day: int, reputation: int, is_rush: bool) -> Order:
+## `order_type` = null: der erste (Standard-)Auftragstyp.
+func create_order(day: int, reputation: int, is_rush: bool, order_type: OrderTypeData = null) -> Order:
 	var order: Order = Order.new()
-	order.order_type = content.order_types[0]
+	order.order_type = order_type if order_type != null else content.order_types[0]
 	order.practice = pick_practice(reputation)
-	order.tooth = TEETH[rng.randi_range(0, TEETH.size() - 1)]
-	order.shade = pick_shade(order.order_type)
+	order.tooth = pick_tooth(order.order_type)
+	order.shade = pick_shade(order.order_type) if order.order_type.uses_shade else ""
+	order.is_analog = order.order_type.can_be_analog() and rng.randf() < order.practice.analog_share
 	order.is_rush = is_rush
 	order.status = Order.Status.SCHEDULED
 	if is_rush:
@@ -69,11 +70,41 @@ func create_remake(original: Order, day: int, arrival_minute: int) -> Order:
 	order.practice = original.practice
 	order.tooth = original.tooth
 	order.shade = original.shade
+	# Für die Neuanfertigung liegen Scan bzw. Modell schon im Labor: Es geht
+	# direkt digital weiter, auch wenn das Original als Abdruck kam.
+	order.is_analog = false
 	order.is_remake = true
 	order.status = Order.Status.SCHEDULED
 	order.arrival = GameClock.to_absolute_minute(day, arrival_minute)
 	order.deadline = GameClock.to_absolute_minute(day + REMAKE_DEADLINE_DAYS, REMAKE_DEADLINE_MINUTE)
 	return order
+
+
+## Auftragstyp nach Häufigkeit, nur unter denen, die das Labor schon anbieten kann.
+func pick_order_type(owned_upgrade_ids: Array[StringName]) -> OrderTypeData:
+	var eligible: Array[OrderTypeData] = []
+	var total: int = 0
+	for order_type: OrderTypeData in content.order_types:
+		if order_type.required_upgrade != null and not owned_upgrade_ids.has(order_type.required_upgrade.id):
+			continue
+		if order_type.order_weight <= 0:
+			continue
+		eligible.append(order_type)
+		total += order_type.order_weight
+	if eligible.is_empty():
+		return content.order_types[0]
+	var roll: int = rng.randi_range(1, total)
+	for order_type: OrderTypeData in eligible:
+		roll -= order_type.order_weight
+		if roll <= 0:
+			return order_type
+	return eligible[0]
+
+
+func pick_tooth(order_type: OrderTypeData) -> int:
+	if order_type.teeth.is_empty():
+		return 0
+	return order_type.teeth[rng.randi_range(0, order_type.teeth.size() - 1)]
 
 
 ## Zufällige Praxis unter denen, die beim aktuellen Ruf bestellen.

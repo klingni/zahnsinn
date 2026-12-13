@@ -68,7 +68,7 @@ MSG_WRONG_SHADE,"Hmm … Rohling %s, bestellt war %s. Das wird man sehen."
 MSG_DROPPED,Auftrag #%d abgelegt
 ORDERS_TITLE,Auftragstafel
 ORDERS_EMPTY,Keine offenen Aufträge
-ORDER_LINE,"#%d  %s – Zahn %d, Farbe %s – bis %s – %s"
+ORDER_LINE,#%d  %s – %s – bis %s – %s
 ORDER_DEADLINE_TODAY,%s Uhr
 ORDER_DEADLINE_OTHER_DAY,"Tag %d, %s Uhr"
 ORDER_LATE,ÜBERFÄLLIG
@@ -100,7 +100,7 @@ INFO_TITLE,So ist das in echt: %s
 INFO_CLOSE,[I] Schließen
 STATUS_WAITING_FOR_INTAKE,Wartet auf Annahme
 ITEM_TITLE,Arbeitskiste #%d – %s
-ORDER_BOARD_LINE,#%d  %s\n      Zahn %d · Farbe %s · bis %s · %s
+ORDER_BOARD_LINE,#%d  %s\n      %s · bis %s · %s
 MATERIAL_ZIRCONIA_A35_14_NAME,"Zirkonzauber Multilayer A3,5, 14 mm"
 MATERIAL_ZIRCONIA_B2_14_NAME,"Zirkonzauber Multilayer B2, 14 mm"
 UPGRADE_BLANK_STORAGE_NAME,Rohling-Lager
@@ -189,3 +189,8 @@ DAYEND_SALARIES,Gehälter
 STAFF_LABEL,%s (%s)
 LAB_ANNEX_SIGN,"Hier entsteht Ihr Nebenraum. Bitte wenden Sie sich an Ihren Kontostand."
 SHOP_LOCKED,Gesperrt
+ORDER_ZIRCONIA_CROWN_SHORT,Zirkonkrone
+ORDER_TOOTH,Zahn %d
+ORDER_JAW_UPPER,Oberkiefer
+ORDER_JAW_LOWER,Unterkiefer
+ORDER_TAG_ANALOG,Abdruck

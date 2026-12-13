@@ -12,10 +12,13 @@ enum Status {
 var id: int = 0
 var order_type: OrderTypeData
 var practice: PracticeData
-## Zahn nach FDI-Schema, z. B. 36 = erster Molar unten links.
+## Zahn nach FDI-Schema, z. B. 36 = erster Molar unten links;
+## 1 = Oberkiefer, 2 = Unterkiefer (FDI 01/02, z. B. für Schienen).
 var tooth: int = 0
-## Gewünschte Zahnfarbe, z. B. „A2“.
+## Gewünschte Zahnfarbe, z. B. „A2“ (leer bei Arbeiten ohne Zahnfarbe).
 var shade: String = ""
+## Die Praxis schickt einen Abdruck statt eines Intraoralscans.
+var is_analog: bool = false
 ## Eingang als absolute Spielminute (siehe `GameClock.to_absolute_minute`).
 var arrival: int = 0
 ## Liefertermin als absolute Spielminute.

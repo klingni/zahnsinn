@@ -96,7 +96,7 @@ func _plan() -> void:
 		StaffTask.Kind.PICK_UP:
 			_task.job.reserved_by = member.id
 		StaffTask.Kind.DELIVER:
-			if _task.site.processor.data.manual_minutes > 0.0:
+			if _task.site.processor.needs_operator_for(held):
 				_task.site.reserved_by = member.id
 		StaffTask.Kind.OPERATE, StaffTask.Kind.ACCEPT_ORDER:
 			_task.site.reserved_by = member.id

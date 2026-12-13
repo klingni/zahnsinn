@@ -2,11 +2,13 @@ class_name Workpiece
 extends RefCounted
 ## Ein Werkstück (Auftragskiste) mit Auftrags-ID, Bearbeitungszustand und Qualität.
 ##
-## Welche Zustandsübergänge erlaubt sind, bestimmt der Auftragstyp
-## (`OrderTypeData`) – so können später weitere Auftragstypen mit anderen
-## Abläufen entstehen, ohne diese Klasse zu ändern.
+## Welche Zustandsübergänge erlaubt sind, bestimmt die Route des Auftragstyps
+## (`OrderTypeData.get_route`) – digital oder analog (Abdruck). So entstehen
+## weitere Auftragstypen mit anderen Abläufen, ohne diese Klasse zu ändern.
 
 ## Bearbeitungszustände. NONE = Auftrag angenommen, aber noch keine Daten/kein Werkstück.
+## Die Zahlenwerte stehen in .tres-Dateien und Spielständen: neue Zustände
+## immer hinten anhängen.
 enum State {
 	NONE,
 	SCAN,
@@ -16,6 +18,18 @@ enum State {
 	SINTERED,
 	GLAZED,
 	SHIPPED,
+	## Abformung aus der Praxis (analoger Weg)
+	IMPRESSION,
+	## Mit Gips ausgegossen und abgebunden
+	CAST,
+	## Sägemodell mit herausnehmbaren Stümpfen
+	DIE_MODEL,
+	## Aus dem 3D-Drucker (noch mit Harzresten und Stützen)
+	PRINTED,
+	## Gewaschen und nachbelichtet
+	CURED,
+	## Ausgearbeitet und poliert
+	POLISHED,
 }
 
 const QUALITY_MIN: int = 0
@@ -23,6 +37,8 @@ const QUALITY_MAX: int = 100
 
 var order_id: int = 0
 var order_type: OrderTypeData
+## Kam als Abdruck statt als Intraoralscan (analoge Route).
+var is_analog: bool = false
 var state: State = State.NONE
 var quality: int = QUALITY_MAX
 ## Gewählter Rohling (erst ab dem Fräsen gesetzt).
@@ -34,11 +50,33 @@ func _init(p_order_id: int = 0, p_order_type: OrderTypeData = null) -> void:
 	order_type = p_order_type
 
 
+## Alle Arbeitsschritte dieses Werkstücks in Reihenfolge.
+func get_route() -> Array[StationData]:
+	if order_type == null:
+		return []
+	return order_type.get_route(is_analog)
+
+
+## Nächster Arbeitsschritt (oder null, wenn keiner mehr kommt).
+func get_current_step() -> StationData:
+	for step: StationData in get_route():
+		if step.input_state == state:
+			return step
+	return null
+
+
+## Arbeitsschritt, der den aktuellen Zustand erzeugt hat (oder null).
+func get_previous_step() -> StationData:
+	for step: StationData in get_route():
+		if step.output_state == state:
+			return step
+	return null
+
+
 ## Liefert den Zustand, den der nächste Arbeitsschritt erzeugt (oder -1, wenn es keinen gibt).
 func get_next_state() -> int:
-	if order_type == null:
-		return -1
-	return order_type.get_next_state(state)
+	var step: StationData = get_current_step()
+	return step.output_state if step != null else -1
 
 
 func can_advance_to(new_state: State) -> bool:

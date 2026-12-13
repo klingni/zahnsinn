@@ -5,6 +5,8 @@ const CROWN: OrderTypeData = preload("res://data/order_types/zirconia_crown.tres
 const CAD: StationData = preload("res://data/stations/cad.tres")
 const MILLING: StationData = preload("res://data/stations/milling.tres")
 const SINTERING: StationData = preload("res://data/stations/sintering.tres")
+const SINTER_SPEED: UpgradeData = preload("res://data/upgrades/sinter_speed.tres")
+const MILL_MAGAZINE: UpgradeData = preload("res://data/upgrades/mill_magazine.tres")
 
 
 func _make_workpiece(state: Workpiece.State, order_id: int = 1) -> Workpiece:
@@ -107,10 +109,9 @@ func test_no_machine_minutes_during_manual_work() -> void:
 func test_faster_data_finishes_running_job() -> void:
 	var p: StationProcessor = StationProcessor.new(SINTERING)
 	var job: StationJob = p.insert(_make_workpiece(Workpiece.State.FINISHED_GREEN))
-	p.advance(100.0, 0.0)
-	var faster: StationData = SINTERING.duplicate() as StationData
-	faster.machine_minutes = 90.0
-	p.set_data(faster)
+	p.advance(SINTERING.machine_minutes * SINTER_SPEED.machine_speed_factor + 1.0, 0.0)
+	assert_false(job.finished)
+	p.apply_upgrades(SINTERING, [SINTER_SPEED])
 	assert_true(job.finished, "Nach dem Speed-Upgrade ist die Krone schon fertig")
 	assert_eq(job.workpiece.state, Workpiece.State.SINTERED)
 
@@ -151,11 +152,11 @@ func test_manual_phase_completed_signal() -> void:
 
 
 func test_sequential_processes_one_after_another() -> void:
-	var data: StationData = MILLING.duplicate() as StationData
-	data.manual_minutes = 0.0
-	data.capacity = 3
-	data.sequential = true
-	var p: StationProcessor = StationProcessor.new(data)
+	var p: StationProcessor = StationProcessor.new(MILLING)
+	p.apply_upgrades(MILLING, [MILL_MAGAZINE])
+	var data: StationData = p.data
+	assert_true(data.sequential)
+	assert_eq(data.manual_minutes, 0.0, "Magazin: kein Einspannen")
 	for i: int in 3:
 		p.insert(_make_workpiece(Workpiece.State.DESIGN, i + 1))
 	var machine: float = p.advance(data.machine_minutes * 1.5, 0.0)
@@ -175,3 +176,25 @@ func test_take_job_takes_specific_workpiece() -> void:
 	assert_eq(p.take_job(second).order_id, 2)
 	assert_null(p.take_job(second), "Schon entnommen")
 	assert_eq(p.jobs.size(), 1)
+
+
+func test_station_accepts_variant_step_with_own_times() -> void:
+	var variant: StationData = CAD.duplicate() as StationData
+	variant.manual_minutes = CAD.manual_minutes * 2.0
+	var t: OrderTypeData = OrderTypeData.new()
+	t.steps = [variant]
+	var w: Workpiece = Workpiece.new(1, t)
+	w.state = Workpiece.State.SCAN
+	var p: StationProcessor = StationProcessor.new(CAD)
+	var job: StationJob = p.insert(w)
+	assert_not_null(job, "Gleiche Stations-ID: Variante wird angenommen")
+	p.advance(CAD.manual_minutes, 1.0)
+	assert_false(job.finished, "Variante dauert doppelt so lange")
+	p.advance(CAD.manual_minutes, 1.0)
+	assert_true(job.finished)
+
+
+func test_station_rejects_step_of_other_station() -> void:
+	var p: StationProcessor = StationProcessor.new(SINTERING)
+	assert_false(p.can_accept(_make_workpiece(Workpiece.State.SCAN)))
+	assert_null(p.get_step_for(_make_workpiece(Workpiece.State.SCAN)))

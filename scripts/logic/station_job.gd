@@ -9,31 +9,32 @@ var finished: bool = false
 ## ID des Mitarbeiters, der dieses Werkstück abholen will (0 = niemand).
 var reserved_by: int = 0
 
-var _data: StationData
+## Arbeitsschritt dieses Werkstücks an der Station (mit angewendeten Ausbauten).
+var step: StationData
 
 
-func _init(p_workpiece: Workpiece, p_data: StationData) -> void:
+func _init(p_workpiece: Workpiece, p_step: StationData) -> void:
 	workpiece = p_workpiece
-	_data = p_data
+	step = p_step
 
 
-## Stationswerte austauschen (z. B. nach einem Ausbau). Der bisherige
+## Schrittwerte austauschen (z. B. nach einem Ausbau). Der bisherige
 ## Fortschritt in Minuten bleibt erhalten.
-func set_data(p_data: StationData) -> void:
-	_data = p_data
-	if not finished and manual_minutes_done >= _data.manual_minutes and machine_minutes_done >= _data.machine_minutes:
+func set_step(p_step: StationData) -> void:
+	step = p_step
+	if not finished and manual_minutes_done >= step.manual_minutes and machine_minutes_done >= step.machine_minutes:
 		finished = true
 
 
 func is_in_manual_phase() -> bool:
-	return not finished and manual_minutes_done < _data.manual_minutes
+	return not finished and manual_minutes_done < step.manual_minutes
 
 
 ## Fortschritt 0.0–1.0 über beide Phasen.
 func get_progress() -> float:
 	if finished:
 		return 1.0
-	var total: float = _data.get_total_minutes()
+	var total: float = step.get_total_minutes()
 	if total <= 0.0:
 		return 1.0
 	return clampf((manual_minutes_done + machine_minutes_done) / total, 0.0, 1.0)
@@ -47,16 +48,16 @@ func advance(minutes: float, operator_speed: float = 0.0) -> float:
 	if is_in_manual_phase():
 		if operator_speed <= 0.0:
 			return remaining
-		var work_needed: float = _data.manual_minutes - manual_minutes_done
+		var work_needed: float = step.manual_minutes - manual_minutes_done
 		var work_possible: float = remaining * operator_speed
 		if work_possible < work_needed:
 			manual_minutes_done += work_possible
 			return 0.0
-		manual_minutes_done = _data.manual_minutes
+		manual_minutes_done = step.manual_minutes
 		remaining -= work_needed / operator_speed
-	var machine_step: float = minf(remaining, _data.machine_minutes - machine_minutes_done)
+	var machine_step: float = minf(remaining, step.machine_minutes - machine_minutes_done)
 	machine_minutes_done += machine_step
 	remaining -= machine_step
-	if machine_minutes_done >= _data.machine_minutes:
+	if machine_minutes_done >= step.machine_minutes:
 		finished = true
 	return remaining

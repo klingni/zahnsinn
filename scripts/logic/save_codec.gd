@@ -14,6 +14,7 @@ static func order_to_dict(order: Order) -> Dictionary:
 		"practice": String(order.practice.id),
 		"tooth": order.tooth,
 		"shade": order.shade,
+		"is_analog": order.is_analog,
 		"arrival": order.arrival,
 		"deadline": order.deadline,
 		"status": order.status,
@@ -37,6 +38,7 @@ static func order_from_dict(data: Dictionary, content: ContentData) -> Order:
 	order.practice = practice
 	order.tooth = int(data.get("tooth", 0))
 	order.shade = str(data.get("shade", ""))
+	order.is_analog = bool(data.get("is_analog", false))
 	order.arrival = int(data.get("arrival", 0))
 	order.deadline = int(data.get("deadline", 0))
 	order.status = int(data.get("status", Order.Status.WAITING)) as Order.Status
@@ -52,6 +54,7 @@ static func workpiece_to_dict(workpiece: Workpiece) -> Dictionary:
 	return {
 		"order_id": workpiece.order_id,
 		"order_type": String(workpiece.order_type.id),
+		"is_analog": workpiece.is_analog,
 		"state": workpiece.state,
 		"quality": workpiece.quality,
 		"material": String(workpiece.material.id) if workpiece.material != null else "",
@@ -63,6 +66,7 @@ static func workpiece_from_dict(data: Dictionary, content: ContentData) -> Workp
 	if order_type == null:
 		return null
 	var workpiece: Workpiece = Workpiece.new(int(data.get("order_id", 0)), order_type)
+	workpiece.is_analog = bool(data.get("is_analog", false))
 	workpiece.state = int(data.get("state", Workpiece.State.NONE)) as Workpiece.State
 	workpiece.quality = int(data.get("quality", Workpiece.QUALITY_MAX))
 	var material_id: String = str(data.get("material", ""))

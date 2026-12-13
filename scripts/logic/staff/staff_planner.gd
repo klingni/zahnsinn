@@ -71,7 +71,7 @@ func can_deliver_to(worker_id: int, employee_type: EmployeeTypeData, workpiece: 
 	if not site.processor.can_accept(workpiece):
 		return false
 	# An Stationen mit Handarbeit muss der Platz frei sein, weil der Mitarbeiter dort gleich arbeitet.
-	if site.processor.data.manual_minutes > 0.0 and not site.is_free_for(worker_id):
+	if site.processor.needs_operator_for(workpiece) and not site.is_free_for(worker_id):
 		return false
 	if site.kind == WorkSite.Kind.MILLING:
 		return get_material_for(workpiece) != null

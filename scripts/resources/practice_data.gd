@@ -7,6 +7,8 @@ extends Resource
 @export var display_name: String = ""
 ## Faktor auf den Grundpreis (z. B. 1.3 = Privatpraxis zahlt 30 % mehr).
 @export_range(0.5, 3.0, 0.05) var price_factor: float = 1.0
+## Anteil der Aufträge, die als Abdruck statt als Intraoralscan kommen (0–1).
+@export_range(0.0, 1.0, 0.05) var analog_share: float = 0.0
 ## Ab diesem Ruf schickt die Praxis Aufträge.
 @export_range(0, 100) var min_reputation: int = 0
 ## Übersetzungsschlüssel für Humor-Sprüche beim Auftragseingang.

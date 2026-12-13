@@ -4,13 +4,21 @@ extends RefCounted
 ##
 ## Verwaltet die Plätze (Kapazität), prüft Eingangszustände und lässt die
 ## Bearbeitung in Spielzeit fortschreiten.
+##
+## Welcher Arbeitsschritt ein Werkstück an dieser Station durchläuft, steht in
+## seiner Route (`Workpiece.get_current_step`). Eine Station nimmt jeden Schritt
+## mit ihrer `StationData.id` an – so kann z. B. der CAD-Platz Kronen und
+## Schienen mit unterschiedlichen Zeiten konstruieren.
 
 ## Wird ausgelöst, sobald ein Werkstück fertig bearbeitet ist (Ausgangszustand gesetzt).
 signal job_finished(job: StationJob)
 ## Wird ausgelöst, wenn die Handarbeit an einem Werkstück abgeschlossen ist.
 signal manual_phase_completed(job: StationJob)
 
+## Stationswerte (Kapazität, Automatisierung, Strom) mit angewendeten Ausbauten.
 var data: StationData
+## Gekaufte Ausbauten; sie gelten auch für die Arbeitsschritte der Werkstücke.
+var upgrades: Array[UpgradeData] = []
 var jobs: Array[StationJob] = []
 
 
@@ -24,9 +32,32 @@ func set_data(p_data: StationData) -> void:
 	data = p_data
 	for job: StationJob in jobs:
 		var was_finished: bool = job.finished
-		job.set_data(data)
+		job.set_step(_resolve(job.workpiece, job.finished))
 		if job.finished and not was_finished:
 			_finish(job)
+
+
+## Ausbauten übernehmen: Stationswerte und laufende Arbeitsschritte anpassen.
+func apply_upgrades(base: StationData, owned: Array[UpgradeData]) -> void:
+	upgrades = owned
+	set_data(UpgradeRules.apply_to_station(base, owned))
+
+
+## Arbeitsschritt, den das Werkstück hier als Nächstes durchlaufen würde
+## (mit Ausbauten), oder null, wenn es nicht an diese Station gehört.
+func get_step_for(workpiece: Workpiece) -> StationData:
+	if workpiece == null:
+		return null
+	var step: StationData = workpiece.get_current_step()
+	if step == null or step.id != data.id:
+		return null
+	return UpgradeRules.apply_to_station(step, upgrades)
+
+
+## Braucht das Werkstück hier Handarbeit (dann muss ein Bediener bleiben)?
+func needs_operator_for(workpiece: Workpiece) -> bool:
+	var step: StationData = get_step_for(workpiece)
+	return step != null and step.manual_minutes > 0.0
 
 
 func has_free_slot() -> bool:
@@ -35,11 +66,7 @@ func has_free_slot() -> bool:
 
 ## Passt das Werkstück zu diesem Arbeitsschritt?
 func is_valid_input(workpiece: Workpiece) -> bool:
-	return (
-		workpiece != null
-		and workpiece.state == data.input_state
-		and workpiece.can_advance_to(data.output_state)
-	)
+	return get_step_for(workpiece) != null
 
 
 func can_accept(workpiece: Workpiece) -> bool:
@@ -50,10 +77,10 @@ func can_accept(workpiece: Workpiece) -> bool:
 func insert(workpiece: Workpiece) -> StationJob:
 	if not can_accept(workpiece):
 		return null
-	var job: StationJob = StationJob.new(workpiece, data)
+	var job: StationJob = StationJob.new(workpiece, get_step_for(workpiece))
 	jobs.append(job)
 	# Schritte ohne Bearbeitungszeit sind sofort fertig.
-	if data.get_total_minutes() <= 0.0:
+	if job.step.get_total_minutes() <= 0.0:
 		_finish(job)
 	return job
 
@@ -162,7 +189,7 @@ func remove_job(job: StationJob) -> void:
 
 ## Legt ein geladenes Werkstück mit Fortschritt ein (ohne Eingangsprüfung).
 func restore_job(workpiece: Workpiece, manual_done: float, machine_done: float, finished: bool) -> StationJob:
-	var job: StationJob = StationJob.new(workpiece, data)
+	var job: StationJob = StationJob.new(workpiece, _resolve(workpiece, finished))
 	job.manual_minutes_done = manual_done
 	job.machine_minutes_done = machine_done
 	job.finished = finished
@@ -192,5 +219,14 @@ func is_manual_work_ready() -> bool:
 
 func _finish(job: StationJob) -> void:
 	job.finished = true
-	job.workpiece.advance_to(data.output_state)
+	job.workpiece.advance_to(job.step.output_state)
 	job_finished.emit(job)
+
+
+## Schritt eines Werkstücks, das schon hier liegt. Ist es fertig, hat es den
+## Schritt bereits hinter sich. Ohne passenden Schritt gelten die Stationswerte.
+func _resolve(workpiece: Workpiece, finished: bool) -> StationData:
+	var step: StationData = workpiece.get_previous_step() if finished else workpiece.get_current_step()
+	if step == null or step.id != data.id:
+		return data
+	return UpgradeRules.apply_to_station(step, upgrades)

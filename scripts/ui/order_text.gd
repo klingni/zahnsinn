@@ -2,6 +2,10 @@ class_name OrderText
 extends RefCounted
 ## Formatiert Aufträge für Auftragstafel und Auftragsliste.
 
+## FDI-Kiefercodes 01 (Oberkiefer) und 02 (Unterkiefer).
+const FDI_UPPER_JAW: int = 1
+const FDI_LOWER_JAW: int = 2
+
 
 ## `line_key`: Übersetzungsschlüssel des Formats (einzeilig für die Liste,
 ## zweizeilig für die Tafel an der Wand).
@@ -23,11 +27,32 @@ static func format_line(
 	return TranslationServer.translate(line_key) % [
 		order.id,
 		tags + TranslationServer.translate(order.practice.display_name),
-		order.tooth,
-		order.shade,
+		describe_work(order),
 		format_deadline(order.deadline, current_day),
 		status,
 	]
+
+
+## Was zu tun ist, z. B. „Zirkonkrone · Zahn 36 · A2 · Abdruck“.
+static func describe_work(order: Order) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	parts.append(TranslationServer.translate(order.order_type.short_name))
+	parts.append(format_tooth(order.tooth))
+	if not order.shade.is_empty():
+		parts.append(order.shade)
+	if order.is_analog:
+		parts.append(TranslationServer.translate("ORDER_TAG_ANALOG"))
+	return " · ".join(parts)
+
+
+## Zahn oder Kiefer nach FDI: 36 → „Zahn 36“, 1 → „Oberkiefer“.
+static func format_tooth(tooth: int) -> String:
+	match tooth:
+		FDI_UPPER_JAW:
+			return TranslationServer.translate("ORDER_JAW_UPPER")
+		FDI_LOWER_JAW:
+			return TranslationServer.translate("ORDER_JAW_LOWER")
+	return TranslationServer.translate("ORDER_TOOTH") % tooth
 
 
 static func format_deadline(deadline: int, current_day: int) -> String:

@@ -76,10 +76,9 @@ func _apply_upgrades() -> void:
 	_operator_zone.monitoring = available
 	work_site.available = available
 	work_site.position = get_operator_position()
-	var effective: StationData = UpgradeRules.apply_to_station(data, GameState.get_owned_upgrades())
-	var capacity_changed: bool = effective.capacity != processor.data.capacity
-	processor.set_data(effective)
-	if capacity_changed:
+	var old_capacity: int = processor.data.capacity
+	processor.apply_upgrades(data, GameState.get_owned_upgrades())
+	if processor.data.capacity != old_capacity:
 		_rebuild_slots()
 	_refresh()
 
@@ -87,9 +86,10 @@ func _apply_upgrades() -> void:
 func get_prompt(player: Player) -> String:
 	var held: Workpiece = player.held
 	if held != null:
-		if processor.is_valid_input(held):
+		var step: StationData = processor.get_step_for(held)
+		if step != null:
 			if processor.has_free_slot():
-				return tr("PROMPT_ACTION") % tr(data.insert_action)
+				return tr("PROMPT_ACTION") % tr(step.insert_action)
 			return tr("STATUS_FULL")
 		if processor.has_finished_job():
 			return tr("STATUS_HANDS_FULL")
@@ -113,8 +113,11 @@ func interact(player: Player) -> void:
 
 ## Legt ein Werkstück ein und aktualisiert die Anzeige.
 func insert_workpiece(workpiece: Workpiece) -> bool:
-	if processor.insert(workpiece) == null:
+	var job: StationJob = processor.insert(workpiece)
+	if job == null:
 		return false
+	if job.step.consumed_material != null:
+		EventBus.material_used.emit(job.step.consumed_material)
 	_refresh()
 	return true
 
@@ -172,7 +175,7 @@ func has_operator() -> bool:
 ## Handwerkliche Schritte von Mitarbeitern kosten je nach Qualifikation Qualität.
 ## Arbeitet der Spieler mit, zählt seine Arbeit.
 func _on_manual_phase_completed(job: StationJob) -> void:
-	if not processor.data.is_craft_step or _player_present or _staff_workers.is_empty():
+	if not job.step.is_craft_step or _player_present or _staff_workers.is_empty():
 		return
 	var penalty: int = 0
 	var best_speed: float = 0.0

@@ -61,3 +61,38 @@ func test_quality_is_clamped() -> void:
 
 func test_state_key() -> void:
 	assert_eq(Workpiece.get_state_key(Workpiece.State.FINISHED_GREEN), "STATE_FINISHED_GREEN")
+
+
+func _make_step(id: StringName, from: Workpiece.State, to: Workpiece.State) -> StationData:
+	var step: StationData = StationData.new()
+	step.id = id
+	step.input_state = from
+	step.output_state = to
+	return step
+
+
+func test_analog_route_replaces_intake() -> void:
+	var t: OrderTypeData = OrderTypeData.new()
+	var intake: StationData = _make_step(&"intake", Workpiece.State.NONE, Workpiece.State.SCAN)
+	var cad: StationData = _make_step(&"cad", Workpiece.State.SCAN, Workpiece.State.DESIGN)
+	var impression: StationData = _make_step(&"intake", Workpiece.State.NONE, Workpiece.State.IMPRESSION)
+	var scanner: StationData = _make_step(&"lab_scanner", Workpiece.State.IMPRESSION, Workpiece.State.SCAN)
+	t.steps = [intake, cad]
+	t.analog_steps = [impression, scanner]
+	assert_eq(t.get_route(false), [intake, cad])
+	assert_eq(t.get_route(true), [impression, scanner, cad])
+	var w: Workpiece = Workpiece.new(1, t)
+	w.is_analog = true
+	assert_eq(w.get_current_step(), impression)
+	assert_true(w.advance_to(Workpiece.State.IMPRESSION))
+	assert_true(w.advance_to(Workpiece.State.SCAN))
+	assert_eq(w.get_previous_step(), scanner)
+	assert_eq(w.get_current_step(), cad)
+
+
+func test_without_analog_steps_route_stays_digital() -> void:
+	var t: OrderTypeData = OrderTypeData.new()
+	var intake: StationData = _make_step(&"intake", Workpiece.State.NONE, Workpiece.State.SCAN)
+	t.steps = [intake]
+	assert_false(t.can_be_analog())
+	assert_eq(t.get_route(true), [intake])

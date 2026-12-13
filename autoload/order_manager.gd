@@ -116,8 +116,14 @@ func add_order(order: Order) -> void:
 func _on_day_started(day: int) -> void:
 	_process_complaints(day)
 	_prune_shipped_orders()
-	for order: Order in _generator.generate_day(day, GameState.reputation, GameState.owned_upgrade_ids):
-		add_order(order)
+	if GameState.is_tutorial_active() and GameState.tutorial_order_id == 0 and CONTENT.tutorial != null:
+		# Geführter erster Tag: nur der eine ruhige Auftrag
+		var tutorial_order: Order = _generator.create_tutorial_order(day, CONTENT.tutorial)
+		add_order(tutorial_order)
+		GameState.tutorial_order_id = tutorial_order.id
+	else:
+		for order: Order in _generator.generate_day(day, GameState.reputation, GameState.owned_upgrade_ids):
+			add_order(order)
 	_process_arrivals(GameClock.to_absolute_minute(day, TimeManager.get_minute_of_day()))
 	EventBus.orders_changed.emit()
 

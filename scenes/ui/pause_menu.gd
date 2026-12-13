@@ -11,6 +11,7 @@ signal main_menu_requested
 @onready var _time_scale: OptionButton = %TimeScaleOption
 @onready var _minigames: CheckButton = %MinigamesToggle
 @onready var _settings_button: Button = %SettingsButton
+@onready var _skip_tutorial_button: Button = %SkipTutorialButton
 @onready var _settings_menu: SettingsMenu = %SettingsMenu
 @onready var _quit_button: Button = %QuitButton
 @onready var _main_menu_button: Button = %MainMenuButton
@@ -30,11 +31,16 @@ func _ready() -> void:
 	_minigames.toggled.connect(func(on: bool) -> void: GameState.minigames_enabled = on)
 	_settings_button.pressed.connect(_settings_menu.open.bind(false))
 	_settings_menu.closed.connect(_settings_button.grab_focus)
+	_skip_tutorial_button.pressed.connect(func() -> void:
+		GameState.set_tutorial_step(TutorialProgress.FINISHED)
+		_skip_tutorial_button.visible = false
+	)
 
 
 func open(is_start_screen: bool, day: int) -> void:
 	_title.text = tr("START_DAY_TITLE") % day if is_start_screen else tr("PAUSE_TITLE")
 	_subtitle.visible = is_start_screen
+	_skip_tutorial_button.visible = GameState.is_tutorial_active()
 	_resume_button.text = tr("START_BUTTON") if is_start_screen else tr("PAUSE_RESUME")
 	_time_scale.selected = maxi(TimeManager.TIME_SCALES.find(TimeManager.get_time_scale()), 0)
 	_minigames.set_pressed_no_signal(GameState.minigames_enabled)

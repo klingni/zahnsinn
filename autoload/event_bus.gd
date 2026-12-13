@@ -45,6 +45,8 @@ signal power_changed(is_on: bool)
 signal materials_changed
 
 # --- Spieler & UI ---
+## Anleitung ist weitergegangen, beendet oder übersprungen.
+signal tutorial_changed
 ## Ein besonderes Geräusch abspielen (Name aus `SoundBoard.SOUNDS`).
 signal sound_requested(sound: StringName)
 ## Einstellungen wurden geändert (Lautstärke, Grafik, Maus, Sprache).

@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scenes/staff/staff_coordinator.gd" id="11_staff"]
 [ext_resource type="Script" path="res://scenes/events/random_event_director.gd" id="12_events"]
 [ext_resource type="PackedScene" path="res://scenes/ui/minigame_host.tscn" id="13_minigames"]
+[ext_resource type="PackedScene" path="res://scenes/tutorial/tutorial_director.tscn" id="14_tutorial"]
 
 [node name="Game" type="Node"]
 process_mode = 3
@@ -34,6 +35,8 @@ player = NodePath("../Player")
 process_mode = 1
 script = ExtResource("12_events")
 visitor_spot = NodePath("../Lab/VisitorSpot")
+
+[node name="Tutorial" parent="." instance=ExtResource("14_tutorial")]
 
 [node name="Hud" parent="." instance=ExtResource("4_hud")]
 process_mode = 1

@@ -94,6 +94,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "MENU_SETTINGS"
 
+[node name="SkipTutorialButton" type="Button" parent="Center/Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSE_SKIP_TUTORIAL"
+
 [node name="MainMenuButton" type="Button" parent="Center/Panel/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2

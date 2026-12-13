@@ -57,8 +57,8 @@ func load_game() -> bool:
 	return true
 
 
-func start_new_game() -> void:
-	GameState.reset()
+func start_new_game(with_tutorial: bool = false) -> void:
+	GameState.reset(with_tutorial)
 	OrderManager.reset()
 	_pending_world = {}
 

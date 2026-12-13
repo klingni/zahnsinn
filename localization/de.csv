@@ -281,3 +281,15 @@ SETTINGS_LANGUAGE_EN,English
 SETTINGS_CLOSE,Fertig
 FORMAT_DECIMAL_SEPARATOR,","
 TIMESCALE_OPTION_PLURAL,%d Spielminuten pro Sekunde
+TUTORIAL_MENTOR,Meister Zahnrad
+TUTORIAL_STEP_INTAKE,"Moin, ich bin Meister Zahnrad! Heute zeige ich dir, wie eine Zirkonkrone entsteht – ganz in Ruhe, der Liefertermin ist erst morgen. Dein erster Auftrag ist gerade reingekommen: Geh zum Auftragseingang (gelber Pfeil) und nimm ihn mit [E] an. Bleib kurz dort stehen, bis der Scan geladen ist."
+TUTORIAL_STEP_CAD,"Sehr gut! Nimm die Arbeitskiste mit [E] heraus und bring sie zum CAD-Platz. Dort konstruierst du die Krone. Handarbeit läuft nur, solange du an der Station stehst – also nicht weglaufen! Tipp: Mit [I] erfährst du an jeder Station, wie das in echt abläuft."
+TUTORIAL_STEP_MILLING,"Jetzt wird gefräst. Leg die Kiste in die Fräsmaschine, wähle eine Ronde in der bestellten Zahnfarbe – hier A2 – und platziere die Krone darin. Während die Maschine fräst, darfst du dich frei bewegen: Maschinen arbeiten allein weiter."
+TUTORIAL_STEP_FINISHING,"Gefräst! Die Krone ist noch kreideweich – ein „Weißling“. Hol sie aus der Fräsmaschine und trenne sie am Ausarbeitungsplatz vorsichtig aus der Ronde: Stege versäubern, Oberfläche glätten."
+TUTORIAL_STEP_SINTERING,"Ab in den Sinterofen! Bei rund 1.500 °C wird das Zirkon hart und schrumpft auf seine endgültige Größe. Das dauert – der Ofen fasst mehrere Kronen, im Alltag sammelt man deshalb gern ein paar. Mit [Tab] siehst du solange die Auftragstafel."
+TUTORIAL_STEP_GLAZING,"Gesintert! Jetzt bekommt die Krone Charakter: Am Malplatz wird sie bemalt und glasiert, danach folgt der Glanzbrand im Keramikofen."
+TUTORIAL_STEP_SHIPPING,"Fast geschafft. Bring die Krone zu Kontrolle & Versand: Passung, Kontakte und Farbe prüfen, verpacken, Lieferschein dazu – und ab zur Praxis. Dafür gibt es Geld und Ruf."
+TUTORIAL_STEP_DONE,"Deine erste Krone ist unterwegs – stark! Ab morgen kommen mehr Aufträge, manche als Eilauftrag per Telefon. Nach Feierabend kannst du im Shop Geräte, Ausbauten und Mitarbeiter kaufen. Bis dahin: Ich trink jetzt erst mal einen Kaffee."
+TUTORIAL_SKIP_HINT,Esc → Pause: Anleitung beenden
+PAUSE_SKIP_TUTORIAL,Anleitung beenden
+MENU_TUTORIAL,Mit Anleitung (geführter erster Tag)

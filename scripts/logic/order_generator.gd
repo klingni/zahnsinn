@@ -64,6 +64,20 @@ func create_order(day: int, reputation: int, is_rush: bool, order_type: OrderTyp
 	return order
 
 
+## Der ruhige Auftrag des geführten ersten Tages: digital, kein Eilauftrag,
+## großzügiger Liefertermin.
+func create_tutorial_order(day: int, tutorial: TutorialData) -> Order:
+	var order: Order = Order.new()
+	order.order_type = tutorial.order_type
+	order.practice = tutorial.practice
+	order.tooth = tutorial.tooth
+	order.shade = tutorial.shade
+	order.status = Order.Status.SCHEDULED
+	order.arrival = GameClock.to_absolute_minute(day, NORMAL_ARRIVAL_MINUTE)
+	order.deadline = GameClock.to_absolute_minute(day + tutorial.deadline_day_offset, tutorial.deadline_minute)
+	return order
+
+
 ## Kostenlose Neuanfertigung nach einer Reklamation – geht sofort ein.
 func create_remake(original: Order, day: int, arrival_minute: int) -> Order:
 	var order: Order = Order.new()

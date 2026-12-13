@@ -281,3 +281,15 @@ SETTINGS_LANGUAGE_EN,English
 SETTINGS_CLOSE,Done
 FORMAT_DECIMAL_SEPARATOR,.
 TIMESCALE_OPTION_PLURAL,%d game minutes per second
+TUTORIAL_MENTOR,Master Cog
+TUTORIAL_STEP_INTAKE,"Morning, I'm Master Cog! Today I'll show you how a zirconia crown is made – nice and easy, it isn't due until tomorrow. Your first order has just come in: go to the order intake (yellow arrow) and accept it with [E]. Stay there for a moment until the scan has loaded."
+TUTORIAL_STEP_CAD,"Very good! Take the work box out with [E] and bring it to the CAD workstation, where you design the crown. Manual work only progresses while you stand at the station – so don't wander off! Tip: press [I] at any station to learn how it works for real."
+TUTORIAL_STEP_MILLING,"Time to mill. Put the box into the milling machine, choose a disc in the ordered shade – A2 here – and nest the crown in it. While the machine is milling you can move around freely: machines keep working on their own."
+TUTORIAL_STEP_FINISHING,"Milled! The crown is still soft as chalk – it's in the “green state”. Take it out of the milling machine and carefully separate it from the disc at the finishing bench: trim the connectors, smooth the surface."
+TUTORIAL_STEP_SINTERING,"Into the sintering furnace! At about 1,500 °C the zirconia becomes hard and shrinks to its final size. That takes a while – the furnace holds several crowns, so in everyday work you'd usually collect a few. Meanwhile, [Tab] shows the order board."
+TUTORIAL_STEP_GLAZING,"Sintered! Now the crown gets some character: at the staining bench it is stained and glazed, followed by the glaze firing in the ceramic furnace."
+TUTORIAL_STEP_SHIPPING,"Almost done. Bring the crown to quality check & shipping: check fit, contacts and shade, pack it, add the delivery note – and off it goes to the practice. That earns you money and reputation."
+TUTORIAL_STEP_DONE,"Your first crown is on its way – great job! From tomorrow more orders will come in, some as rush orders by phone. After closing time you can buy machines, upgrades and staff in the shop. Until then: I'm off to get a coffee."
+TUTORIAL_SKIP_HINT,Esc → pause: end tutorial
+PAUSE_SKIP_TUTORIAL,End tutorial
+MENU_TUTORIAL,With tutorial (guided first day)

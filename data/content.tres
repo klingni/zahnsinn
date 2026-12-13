@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://data/practices/karies.tres" id="9_4gjb7"]
 [ext_resource type="Resource" path="res://data/practices/lueckenlos.tres" id="10_acf6y"]
 [ext_resource type="Script" path="res://scripts/resources/content_data.gd" id="11_lvnhj"]
+[ext_resource type="Resource" path="res://data/tutorial/crown_tutorial.tres" id="tut_crown"]
 [ext_resource type="Resource" path="res://data/practices/strahlemann.tres" id="13_lvnhj"]
 [ext_resource type="Script" path="res://scripts/resources/upgrade_data.gd" id="15_d1hif"]
 [ext_resource type="Resource" path="res://data/upgrades/blank_storage.tres" id="16_u3p84"]
@@ -48,3 +49,4 @@ max_staff = 6
 random_events = Array[ExtResource("32_eventdata")]([ExtResource("33_power"), ExtResource("34_tool"), ExtResource("35_delay"), ExtResource("36_visit")])
 daily_event_chance = 0.35
 rent_per_day = 150
+tutorial = ExtResource("tut_crown")

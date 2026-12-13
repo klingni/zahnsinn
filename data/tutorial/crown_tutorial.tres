@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="TutorialData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/tutorial_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/resources/tutorial_step_data.gd" id="2_step"]
+[ext_resource type="Resource" path="res://data/order_types/zirconia_crown.tres" id="3_crown"]
+[ext_resource type="Resource" path="res://data/practices/karies.tres" id="4_practice"]
+
+[sub_resource type="Resource" id="step_0"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_INTAKE"
+target_station = &"intake"
+goal_state = 1
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_CAD"
+target_station = &"cad"
+goal_state = 2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_MILLING"
+target_station = &"milling"
+goal_state = 3
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_FINISHING"
+target_station = &"finishing"
+goal_state = 4
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_SINTERING"
+target_station = &"sintering"
+goal_state = 5
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_GLAZING"
+target_station = &"glazing"
+goal_state = 6
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_SHIPPING"
+target_station = &"shipping"
+goal_state = 7
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("2_step")
+text = "TUTORIAL_STEP_DONE"
+wait_for_day_end = true
+
+[resource]
+script = ExtResource("1_data")
+mentor_name = "TUTORIAL_MENTOR"
+steps = Array[ExtResource("2_step")]([SubResource("step_0"), SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7")])
+order_type = ExtResource("3_crown")
+practice = ExtResource("4_practice")
+tooth = 36
+shade = "A2"
+deadline_day_offset = 1
+deadline_minute = 720

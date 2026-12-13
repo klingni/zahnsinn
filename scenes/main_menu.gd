@@ -7,6 +7,7 @@ const GAME_SCENE: String = "res://scenes/game.tscn"
 @onready var _continue_button: Button = %ContinueButton
 @onready var _new_game_button: Button = %NewGameButton
 @onready var _new_game_hint: Label = %NewGameHint
+@onready var _tutorial_toggle: CheckButton = %TutorialToggle
 @onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
 @onready var _settings_menu: SettingsMenu = %SettingsMenu
@@ -39,5 +40,5 @@ func _on_continue_pressed() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	SaveManager.start_new_game()
+	SaveManager.start_new_game(_tutorial_toggle.button_pressed)
 	get_tree().change_scene_to_file(GAME_SCENE)

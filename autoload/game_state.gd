@@ -22,6 +22,10 @@ var power_on: bool = true
 var delayed_shades: PackedStringArray = PackedStringArray()
 ## Minispiele an den Stationen (im Pausenmenü abschaltbar).
 var minigames_enabled: bool = true
+## Aktueller Schritt der Anleitung (TutorialProgress.FINISHED = keine Anleitung).
+var tutorial_step: int = TutorialProgress.FINISHED
+## Auftrag, an dem die Anleitung entlangführt (0 = noch keiner).
+var tutorial_order_id: int = 0
 var _next_staff_id: int = 1
 
 
@@ -36,8 +40,10 @@ func _ready() -> void:
 	EventBus.expense_incurred.connect(_on_expense_incurred)
 
 
-## Neues Spiel: alles auf Anfang.
-func reset() -> void:
+## Neues Spiel: alles auf Anfang, wahlweise mit geführtem ersten Tag.
+func reset(with_tutorial: bool = false) -> void:
+	tutorial_step = 0 if with_tutorial else TutorialProgress.FINISHED
+	tutorial_order_id = 0
 	money = START_MONEY
 	reputation = START_REPUTATION
 	day = FIRST_DAY
@@ -51,6 +57,18 @@ func reset() -> void:
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.upgrades_changed.emit()
 	EventBus.staff_changed.emit()
+
+
+## Läuft die Anleitung gerade?
+func is_tutorial_active() -> bool:
+	return tutorial_step != TutorialProgress.FINISHED
+
+
+func set_tutorial_step(step: int) -> void:
+	if tutorial_step == step:
+		return
+	tutorial_step = step
+	EventBus.tutorial_changed.emit()
 
 
 func advance_day() -> void:
@@ -191,6 +209,7 @@ func to_dict() -> Dictionary:
 	return {
 		"money": money, "reputation": reputation, "day": day, "upgrades": upgrade_names,
 		"staff": staff_data, "next_staff_id": _next_staff_id, "minigames": minigames_enabled,
+		"tutorial_step": tutorial_step, "tutorial_order": tutorial_order_id,
 	}
 
 
@@ -216,6 +235,8 @@ func from_dict(data: Dictionary) -> void:
 			_next_staff_id = maxi(_next_staff_id, member.id + 1)
 	_next_staff_id = maxi(_next_staff_id, int(data.get("next_staff_id", 1)))
 	minigames_enabled = bool(data.get("minigames", true))
+	tutorial_step = int(data.get("tutorial_step", TutorialProgress.FINISHED))
+	tutorial_order_id = int(data.get("tutorial_order", 0))
 	EventBus.money_changed.emit(money)
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.upgrades_changed.emit()

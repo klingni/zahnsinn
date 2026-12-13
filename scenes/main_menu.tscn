@@ -71,6 +71,13 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "MENU_NEW_GAME"
 
+[node name="TutorialToggle" type="CheckButton" parent="Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+button_pressed = true
+text = "MENU_TUTORIAL"
+
 [node name="NewGameHint" type="Label" parent="Center/Content"]
 unique_name_in_owner = true
 layout_mode = 2

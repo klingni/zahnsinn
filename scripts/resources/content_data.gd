@@ -12,6 +12,8 @@ extends Resource
 ## Zufallsereignisse und die Wahrscheinlichkeit, dass an einem Tag eines passiert.
 @export var random_events: Array[RandomEventData] = []
 @export_range(0.0, 1.0, 0.05) var daily_event_chance: float = 0.0
+## Geführter erster Arbeitstag.
+@export var tutorial: TutorialData
 ## Miete pro Arbeitstag in Euro.
 @export_range(0, 10000, 1, "suffix:€") var rent_per_day: int = 0
 

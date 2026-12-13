@@ -1,12 +1,15 @@
 extends Control
-## Hauptmenü: Weiterspielen (falls ein Spielstand existiert), Neues Spiel, Beenden.
+## Hauptmenü: Weiterspielen (falls ein Spielstand existiert), Neues Spiel,
+## Einstellungen, Beenden.
 
 const GAME_SCENE: String = "res://scenes/game.tscn"
 
 @onready var _continue_button: Button = %ContinueButton
 @onready var _new_game_button: Button = %NewGameButton
 @onready var _new_game_hint: Label = %NewGameHint
+@onready var _settings_button: Button = %SettingsButton
 @onready var _quit_button: Button = %QuitButton
+@onready var _settings_menu: SettingsMenu = %SettingsMenu
 
 
 func _ready() -> void:
@@ -20,6 +23,10 @@ func _ready() -> void:
 		_continue_button.text = tr("MENU_CONTINUE") % SaveManager.get_saved_day()
 	_continue_button.pressed.connect(_on_continue_pressed)
 	_new_game_button.pressed.connect(_on_new_game_pressed)
+	_settings_button.pressed.connect(_settings_menu.open.bind(true))
+	_settings_menu.closed.connect(_settings_button.grab_focus)
+	# Neue Sprache: Menü neu aufbauen, damit alle Texte wechseln.
+	_settings_menu.language_changed.connect(func() -> void: get_tree().reload_current_scene())
 	# Im Browser gibt es nichts zu beenden.
 	_quit_button.visible = not OS.has_feature("web")
 	_quit_button.pressed.connect(func() -> void: get_tree().quit())

@@ -45,6 +45,8 @@ signal power_changed(is_on: bool)
 signal materials_changed
 
 # --- Spieler & UI ---
+## Einstellungen wurden geändert (Lautstärke, Grafik, Maus, Sprache).
+signal settings_changed
 signal held_workpiece_changed(workpiece: Workpiece)
 ## Was der Spieler gerade anschaut. Leerer Titel = nichts Interaktives im Blick.
 signal interaction_prompt_changed(title: String, prompt: String, has_info: bool)

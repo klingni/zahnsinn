@@ -43,8 +43,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion != null and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-motion.relative.x * mouse_sensitivity)
-		_head.rotate_x(-motion.relative.y * mouse_sensitivity)
+		var sensitivity: float = mouse_sensitivity * Settings.mouse_sensitivity
+		rotate_y(-motion.relative.x * sensitivity)
+		_head.rotate_x(-motion.relative.y * sensitivity)
 		var max_pitch: float = deg_to_rad(max_pitch_degrees)
 		_head.rotation.x = clampf(_head.rotation.x, -max_pitch, max_pitch)
 		return

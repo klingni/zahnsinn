@@ -266,3 +266,16 @@ MINIGAME_NESTING_INSTRUCTIONS,Die Krone (Kreis an der Maus) muss ganz in die Ron
 MINIGAME_SHADE_TITLE,Farbnahme
 MINIGAME_SHADE_INSTRUCTIONS,"Der Patient ist zur Farbnahme gekommen. Vergleiche seinen Zahn mit der Farbskala und klicke das passende Muster an – nicht zu lange starren, das Auge ermüdet."
 MINIGAME_SHADE_PATIENT,Der Nachbarzahn des Patienten. „Bitte schön weiß machen!“ – aber passend soll es sein.
+MENU_SETTINGS,Einstellungen
+SETTINGS_TITLE,Einstellungen
+SETTINGS_MASTER_VOLUME,Gesamtlautstärke
+SETTINGS_EFFECTS_VOLUME,Geräusche
+SETTINGS_MOUSE,Maus-Empfindlichkeit
+SETTINGS_RENDER_SCALE,3D-Auflösung
+SETTINGS_SHADOWS,Schatten
+SETTINGS_FULLSCREEN,Vollbild
+SETTINGS_LANGUAGE,Sprache
+SETTINGS_LANGUAGE_AUTO,Automatisch (Systemsprache)
+SETTINGS_LANGUAGE_DE,Deutsch
+SETTINGS_LANGUAGE_EN,English
+SETTINGS_CLOSE,Fertig

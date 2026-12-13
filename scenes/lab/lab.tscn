@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/stations/plaster_station.tscn" id="31_plaster_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/model_station.tscn" id="32_model_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/lab_scanner_station.tscn" id="33_lab_scanner_station"]
-[ext_resource type="Script" path="res://scripts/components/power_dimmer.gd" id="34_dimmer"]
+[ext_resource type="Script" path="res://scripts/components/lab_light.gd" id="34_dimmer"]
 
 [sub_resource type="StandardMaterial3D" id="mat_floor"]
 albedo_color = Color(0.42, 0.47, 0.52, 1)

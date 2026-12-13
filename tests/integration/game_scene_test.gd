@@ -16,6 +16,8 @@ func before_each() -> void:
 	SaveManager.delete_save()
 	SaveManager.start_new_game()
 	GameState.minigames_enabled = true
+	# Tests prüfen deutsche Texte – unabhängig von Systemsprache und Spieler-Einstellung.
+	Settings.language = "de"
 	await start_game()
 	OrderManager.reset()
 

@@ -23,6 +23,7 @@ TimeManager="*res://autoload/time_manager.gd"
 GameState="*res://autoload/game_state.gd"
 OrderManager="*res://autoload/order_manager.gd"
 SaveManager="*res://autoload/save_manager.gd"
+Settings="*res://autoload/settings.gd"
 
 [debug]
 

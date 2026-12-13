@@ -1,6 +1,7 @@
 [gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
 
 [node name="PauseMenu" type="Control"]
 process_mode = 3
@@ -88,6 +89,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "PAUSE_MINIGAMES"
 
+[node name="SettingsButton" type="Button" parent="Center/Panel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_SETTINGS"
+
 [node name="MainMenuButton" type="Button" parent="Center/Panel/Margin/Content"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -106,3 +112,7 @@ text = "PAUSE_SAVE_HINT"
 unique_name_in_owner = true
 layout_mode = 2
 text = "PAUSE_QUIT"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+layout_mode = 1

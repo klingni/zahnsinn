@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_0"]
+albedo_color = Color(0.3, 0.45, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_1"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+
+[sub_resource type="CylinderMesh" id="mesh_0"]
+material = SubResource("mat_0")
+top_radius = 0.16
+bottom_radius = 0.14
+height = 0.45
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_1"]
+material = SubResource("mat_1")
+top_radius = 0.165
+bottom_radius = 0.165
+height = 0.03
+radial_segments = 10
+rings = 1
+
+[node name="BinModel" type="Node3D"]
+
+[node name="Part0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("mesh_0")
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("mesh_1")

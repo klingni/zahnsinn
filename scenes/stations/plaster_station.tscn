@@ -2,56 +2,16 @@
 
 [ext_resource type="PackedScene" path="res://scenes/stations/station.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://data/stations/plaster.tres" id="2_data"]
-
-[sub_resource type="StandardMaterial3D" id="mat_body"]
-albedo_color = Color(0.78, 0.78, 0.74, 1)
-
-[sub_resource type="BoxMesh" id="mesh_body"]
-material = SubResource("mat_body")
-size = Vector3(1.2, 0.9, 0.7)
+[ext_resource type="PackedScene" path="res://scenes/models/plaster_model.tscn" id="model"]
 
 [sub_resource type="BoxShape3D" id="shape_body"]
 size = Vector3(1.2, 0.9, 0.7)
-
-[sub_resource type="StandardMaterial3D" id="mat_decor_0"]
-albedo_color = Color(0.35, 0.55, 0.85, 1)
-
-[sub_resource type="BoxMesh" id="mesh_decor_0"]
-material = SubResource("mat_decor_0")
-size = Vector3(0.26, 0.1, 0.22)
-
-[sub_resource type="StandardMaterial3D" id="mat_decor_1"]
-albedo_color = Color(0.4, 0.4, 0.42, 1)
-
-[sub_resource type="BoxMesh" id="mesh_decor_1"]
-material = SubResource("mat_decor_1")
-size = Vector3(0.16, 0.32, 0.16)
-
-[sub_resource type="StandardMaterial3D" id="mat_decor_2"]
-albedo_color = Color(0.95, 0.95, 0.9, 1)
-
-[sub_resource type="CylinderMesh" id="mesh_decor_2"]
-material = SubResource("mat_decor_2")
-top_radius = 0.06
-bottom_radius = 0.06
-height = 0.12
-radial_segments = 12
-
-[sub_resource type="StandardMaterial3D" id="mat_decor_3"]
-albedo_color = Color(0.9, 0.85, 0.7, 1)
-
-[sub_resource type="CylinderMesh" id="mesh_decor_3"]
-material = SubResource("mat_decor_3")
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.25
-radial_segments = 12
 
 [node name="PlasterStation" instance=ExtResource("1_base")]
 data = ExtResource("2_data")
 
 [node name="Body" parent="."]
-mesh = SubResource("mesh_body")
+visible = false
 
 [node name="Collision" parent="."]
 shape = SubResource("shape_body")
@@ -62,18 +22,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.9, 0.1)
 [node name="Display" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 
-[node name="Decor1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.95, -0.12)
-mesh = SubResource("mesh_decor_0")
-
-[node name="Decor2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.06, -0.15)
-mesh = SubResource("mesh_decor_1")
-
-[node name="Decor3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.28, -0.15)
-mesh = SubResource("mesh_decor_2")
-
-[node name="Decor4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.3, -0.5)
-mesh = SubResource("mesh_decor_3")
+[node name="Model" parent="." instance=ExtResource("model")]

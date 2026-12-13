@@ -14,15 +14,23 @@ static func get_penalty(score: float, max_penalty: int) -> int:
 	return roundi((1.0 - clampf(score, 0.0, 1.0)) * max_penalty)
 
 
-## Gips anmischen: Volle Punkte innerhalb der Toleranz um die Herstellerangabe,
-## danach linear bis 0 bei `zero_at` Milliliter Abweichung.
-static func score_plaster(water_ml: float, target_ml: float, tolerance_ml: float, zero_at_ml: float) -> float:
-	var deviation: float = absf(water_ml - target_ml)
-	if deviation <= tolerance_ml:
+## Abmessen (Wasser, Pulver, Rührzeit): Volle Punkte innerhalb der Toleranz um
+## den Zielwert, danach linear bis 0 bei `zero_at` Abweichung.
+static func score_tolerance(value: float, target: float, tolerance: float, zero_at: float) -> float:
+	var deviation: float = absf(value - target)
+	if deviation <= tolerance:
 		return 1.0
-	if deviation >= zero_at_ml:
+	if deviation >= zero_at:
 		return 0.0
-	return 1.0 - (deviation - tolerance_ml) / (zero_at_ml - tolerance_ml)
+	return 1.0 - (deviation - tolerance) / (zero_at - tolerance)
+
+
+## Rührzeit im Vakuum: volle Punkte im empfohlenen Bereich, danach linear bis 0
+## bei `zero_after` Sekunden außerhalb.
+static func score_range(value: float, low: float, high: float, zero_after: float) -> float:
+	var center: float = (low + high) * 0.5
+	var half: float = (high - low) * 0.5
+	return score_tolerance(value, center, half, half + zero_after)
 
 
 ## Krone in der Ronde platzieren: `clearance` = kleinster Abstand zwischen

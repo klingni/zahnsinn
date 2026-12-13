@@ -88,3 +88,23 @@ Ziel: Ein kompletter Auftrag lässt sich in einem Arbeitstag durchspielen.
 - [x] Tutorial / erster Arbeitstag mit Anleitung
 - [x] Englische Übersetzung
 - [x] Einstellungen (Grafik, Maus-Empfindlichkeit, Lautstärke)
+
+## Etappe 6 – Modellherstellung im Detail
+
+Analoger Weg Schritt für Schritt, fachlich abgestimmt (Zeiser-System, Superhartgips Typ 4 für das Sägemodell, Hartgips für Gegenkiefer und Situationsmodelle).
+
+### 6a – Gips und Situationsmodell
+- [x] Abformung desinfizieren (Desinfektionsbad, Einwirkzeit läuft nebenher)
+- [x] Gipsarten als Material: Superhartgips (20–22 ml/100 g), Hartgips (30 ml/100 g)
+- [x] Minispiel-Ketten: mehrere kurze Minispiele hintereinander an einer Station
+- [x] Gipsplatz: Pulver abwiegen, Wasser abmessen, im Vakuum anrühren, auf dem Rüttler ausgießen (Blasen im Stumpf → neu ausgießen)
+- [x] Nasstrimmer: Modelle trimmen (Sägemodell nur Außenkontur)
+- [x] Neue Stationen im Labor, Azubi darf alle Gipsarbeiten
+
+### 6b – Zeiser-Sägemodell
+- [ ] Pinbohrgerät: Löcher in die Zeiser-Platte bohren, 2 Pins pro Segment (vor dem Ausgießen)
+- [ ] Segmente bis zur Platte sägen
+- [ ] Präparationsgrenze freilegen (ohne Anzeichnen, ohne Stumpflack)
+
+### 6c – Artikulator
+- [ ] Modelle mit Zeiser-Platten und Bissregistrat einartikulieren, danach scannen

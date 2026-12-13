@@ -28,7 +28,7 @@ extends Resource
 @export var needs_power: bool = true
 ## Verbrauchsmaterial, das beim Einlegen berechnet wird (z. B. Gips, Druckharz).
 ## Rohlinge an der Fräsmaschine werden dort gewählt und gehören nicht hierher.
-@export var consumed_material: MaterialData
+@export var consumed_materials: Array[MaterialData] = []
 
 ## Minispiel, das die Handarbeit des Spielers ersetzt (leer = keines).
 @export var minigame: MinigameData

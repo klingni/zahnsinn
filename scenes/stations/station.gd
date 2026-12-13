@@ -127,10 +127,14 @@ func _insert_job(workpiece: Workpiece) -> StationJob:
 	var job: StationJob = processor.insert(workpiece)
 	if job == null:
 		return null
-	if job.step.consumed_material != null:
-		EventBus.material_used.emit(job.step.consumed_material)
+	_charge_materials(job.step)
 	_refresh()
 	return job
+
+
+func _charge_materials(step: StationData) -> void:
+	for material: MaterialData in step.consumed_materials:
+		EventBus.material_used.emit(material)
 
 
 ## Standpunkt des Bedieners vor der Station (auf dem Boden).
@@ -204,10 +208,15 @@ func _begin_insert(player: Player) -> void:
 	var workpiece: Workpiece = player.held
 	var step: StationData = processor.get_step_for(workpiece)
 	if step != null and step.minigame != null:
-		_play_minigame(step.minigame, {}, func(score: float) -> void:
-			if _can_still_insert(player, workpiece):
-				player.take_held()
-				_apply_minigame_result(_insert_job(workpiece), step.minigame, score)
+		var context: Dictionary = {}
+		_play_minigame(step.minigame, context, func(score: float) -> void:
+			if not _can_still_insert(player, workpiece):
+				return
+			if bool(context.get(Minigame.CONTEXT_FAILED, false)):
+				_on_step_failed(step, context)
+				return
+			player.take_held()
+			_apply_minigame_result(_insert_job(workpiece), step.minigame, score)
 		)
 		return
 	insert_workpiece(player.take_held())
@@ -256,6 +265,15 @@ func _apply_minigame_result(job: StationJob, minigame: MinigameData, score: floa
 			tr("MSG_MINIGAME_RESULT") % [tr(minigame.title), roundi(score * 100.0), penalty]
 		)
 	_refresh()
+
+
+## Minispiel misslungen (z. B. Blase im Stumpf): Material ist verbraucht, das
+## Werkstück bleibt in der Hand und der Schritt muss wiederholt werden.
+func _on_step_failed(step: StationData, context: Dictionary) -> void:
+	_charge_materials(step)
+	var message: String = str(context.get(Minigame.CONTEXT_FAILED_MESSAGE, "MSG_STEP_FAILED"))
+	EventBus.notification_posted.emit(tr(message))
+	EventBus.sound_requested.emit(&"error")
 
 
 ## Interaktion mit leeren Händen, wenn nichts zum Entnehmen bereitliegt.
@@ -393,6 +411,8 @@ func load_save_data(save_data: Dictionary, content: ContentData) -> void:
 		var workpiece: Workpiece = SaveCodec.workpiece_from_dict(job_data.get("workpiece", {}) as Dictionary, content)
 		if workpiece == null:
 			continue
+		if not bool(job_data.get("finished", false)):
+			workpiece.adapt_to_station(data.id)
 		processor.restore_job(
 			workpiece,
 			float(job_data.get("manual_done", 0.0)),

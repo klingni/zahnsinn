@@ -30,6 +30,10 @@ enum State {
 	CURED,
 	## Ausgearbeitet und poliert
 	POLISHED,
+	## Abformung desinfiziert, bereit zum Ausgießen
+	DISINFECTED,
+	## Gipsmodell getrimmt
+	TRIMMED,
 }
 
 const QUALITY_MIN: int = 0
@@ -90,6 +94,19 @@ func advance_to(new_state: State) -> bool:
 		return false
 	state = new_state
 	return true
+
+
+## Nach einem Spiel-Update kann sich die Route geändert haben (z. B. neuer
+## Zwischenschritt). Liegt das Werkstück unfertig an einer Station, deren Schritt
+## einen anderen Eingangszustand erwartet, wird es auf diesen Eingang gesetzt.
+func adapt_to_station(station_id: StringName) -> void:
+	var current: StationData = get_current_step()
+	if current != null and current.id == station_id:
+		return
+	for step: StationData in get_route():
+		if step.id == station_id:
+			state = step.input_state
+			return
 
 
 func reduce_quality(amount: int) -> void:

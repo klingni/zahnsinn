@@ -215,11 +215,11 @@ MATERIAL_RESIN_SPLINT_NAME,Schienenharz „Beißfest“ klar
 UPGRADE_PRINTER_NAME,3D-Drucker „Schichtwerk 3000“
 UPGRADE_PRINTER_DESC,"Druckt Aufbissschienen aus Kunststoffharz, samt Wasch- und Lichtstation. Ab jetzt bestellen Praxen auch Schienen für ihre nächtlichen Zähneknirscher."
 STATION_PLASTER_NAME,Gipsplatz „Rüttel-Rudi“
-STATION_PLASTER_ACTION,Abdruck desinfizieren und ausgießen
-STATION_PLASTER_INFO,"Ein Abdruck kommt direkt aus einem Patientenmund – deshalb wird er zuerst desinfiziert. Dann wird Superhartgips genau nach Pulver-Wasser-Verhältnis angemischt, meist im Vakuum-Anmischgerät, damit keine Luftblasen entstehen. Auf dem Rüttler fließt der Gips blasenfrei in den Abdruck. Danach heißt es warten: Bis der Gips abgebunden hat, vergeht etwa eine Dreiviertelstunde."
+STATION_PLASTER_ACTION,Abdruck ausgießen
+STATION_PLASTER_INFO,"Gips ist nicht gleich Gips: Für das Sägemodell nimmt man Superhartgips (Typ 4, sehr fest und maßgenau), für den Gegenkiefer reicht Hartgips (Typ 3). Pulver und Wasser werden genau abgewogen – beim Superhartgips etwa 20–22 ml auf 100 g, beim Hartgips etwa 30 ml. Zu viel Wasser macht den Gips weich, zu wenig lässt Lücken. Kurz von Hand vorspateln, dann 30–45 Sekunden im Vakuum rühren, damit keine Luftblasen bleiben. Auf dem Rüttler läuft der Gips von einer Seite langsam in den Abdruck – eine Blase im präparierten Stumpf macht das Modell unbrauchbar. Danach bindet der Gips etwa eine Dreiviertelstunde ab."
 STATION_MODEL_NAME,Modellplatz mit Sägetisch
-STATION_MODEL_ACTION,Sägemodell herstellen
-STATION_MODEL_INFO,"Aus dem Gipsmodell wird ein Sägemodell: Der Zahnkranz wird getrimmt, unter jeden präparierten Zahn kommt ein Pin, dann wird gesockelt. Anschließend sägt der Zahntechniker den Stumpf links und rechts heraus, sodass er sich einzeln aus dem Modell nehmen lässt, und legt die Präparationsgrenze frei. So kann er später ringsum an den Rand der Krone heran."
+STATION_MODEL_ACTION,Segmente sägen und Stümpfe freilegen
+STATION_MODEL_INFO,"Im Zeiser-System sitzen unter jedem Segment zwei Pins in der Zeiser-Platte – sie werden schon vor dem Ausgießen gesetzt. Nach dem Abbinden sägt der Zahntechniker die Segmente bis zur Platte durch, sodass sich der Stumpf einzeln herausnehmen und genau wieder einsetzen lässt. Dann legt er die Präparationsgrenze frei: Unterhalb des Randes wird der Gips vorsichtig weggefräst, damit die Grenze für den Scan sauber sichtbar ist – ohne sie zu verletzen."
 STATION_LAB_SCANNER_NAME,Laborscanner „Blitzblick“
 STATION_LAB_SCANNER_ACTION,Modell einscannen
 STATION_LAB_SCANNER_INFO,"Im Laborscanner wird das Modell von allen Seiten mit Licht abgetastet. Bei Sägemodellen scannt man den Stumpf zusätzlich einzeln, damit die Präparationsgrenze ganz genau erfasst wird. Heraus kommt derselbe Datensatz, den ein Intraoralscanner liefern würde – ab hier geht es digital weiter."
@@ -255,12 +255,11 @@ MSG_TOOL_DULL,Der Fräser wird stumpf (%d %% Verschleiß). Die Oberflächen werd
 MSG_TOOL_WORN_OUT,"Der Fräser war so verschlissen, dass er gebrochen ist. Neuer Fräser: %d €."
 MILLING_CHANGE_TOOL,Fräser wechseln (%d €) – Verschleiß %d %%
 MINIGAME_TIME_LEFT,Noch %d s
-MINIGAME_PLASTER_TITLE,Gips anmischen
-MINIGAME_PLASTER_INSTRUCTIONS,"Wasser dosieren: [E] oder den Knopf gedrückt halten. Je länger du hältst, desto schneller läuft es. Dann „Anmischen“."
-MINIGAME_PLASTER_RECIPE,"100 g Superhartgips. Herstellerangabe: %.0f ml Wasser. Zu viel Wasser macht das Modell weich, zu wenig lässt Blasen und Lücken."
+MINIGAME_PLASTER_TITLE,Wasser abmessen
+MINIGAME_PLASTER_INSTRUCTIONS,"Wasser dosieren: [E] oder den Knopf gedrückt halten. Je länger du hältst, desto schneller läuft es. Dann „Fertig“."
+MINIGAME_PLASTER_RECIPE,"%d g %s. Herstellerangabe: %s ml auf 100 g – also %s ml. Zu viel Wasser macht das Modell weich, zu wenig lässt Blasen und Lücken."
 MINIGAME_PLASTER_AMOUNT,%s ml
 MINIGAME_PLASTER_POUR,Wasser zugeben (halten)
-MINIGAME_PLASTER_MIX,Anmischen
 MINIGAME_NESTING_TITLE,Krone in der Ronde platzieren
 MINIGAME_NESTING_INSTRUCTIONS,Die Krone (Kreis an der Maus) muss ganz in die Ronde passen und darf keine schon gefräste Stelle (grau) berühren. Grün = genug Platz für die Haltestege. Klicken zum Setzen.
 MINIGAME_SHADE_TITLE,Farbnahme
@@ -305,3 +304,57 @@ SETTINGS_TOUCH_AUTO,Automatisch (Handy/Tablet)
 SETTINGS_TOUCH_ON,An
 SETTINGS_TOUCH_OFF,Aus
 TOUCH_KEY_QUOTE,„%s“
+STATE_DISINFECTED,Abdruck (desinfiziert)
+STATE_TRIMMED,Gipsmodell (getrimmt)
+STATION_DISINFECTION_NAME,Desinfektionsbad „Keimfrei-Karla“
+STATION_DISINFECTION_ACTION,Abdruck desinfizieren
+STATION_DISINFECTION_INFO,"Ein Abdruck kommt direkt aus einem Patientenmund – mit Speichel und manchmal Blut. Deshalb wird er im Labor zuerst abgespült und in eine Desinfektionslösung getaucht. Die Einwirkzeit steht auf der Lösung; erst danach wird der Abdruck wieder abgespült, trocken geblasen und ausgegossen. So schützt sich das Labor vor Keimen."
+STATION_TRIMMER_NAME,Nasstrimmer „Trimm-dich 2000“
+STATION_TRIMMER_ACTION,Modelle trimmen
+STATION_TRIMMER_INFO,"Der Nasstrimmer ist eine große Schleifscheibe mit Wasserspülung. Daran bekommen die Gipsmodelle ihre Form: Überstände kommen weg, die Außenkontur wird sauber – ohne in die Zähne oder die Umschlagfalte zu schleifen. Beim Sägemodell im Zeiser-System wird nur die Außenkontur getrimmt, denn die Unterseite bildet die Zeiser-Platte. Das Wasser bindet den Gipsstaub – trotzdem ist der Trimmer der lauteste Platz im Labor."
+MATERIAL_HARD_STONE_NAME,Hartgips „Blauer Klaus“
+MSG_STEP_FAILED,Das ist misslungen – bitte noch einmal.
+MSG_CAST_DIE_BUBBLE,Blase im Stumpf! Das Modell ist unbrauchbar – Abdruck noch einmal ausgießen.
+MINIGAME_DONE,Fertig
+MINIGAME_GRAMS,%s g
+MINIGAME_PERCENT,%d %%
+MINIGAME_STAGE,Schritt %d von %d · %s
+MINIGAME_STAGE_LABEL,%s: %s
+MINIGAME_STAGE_SO_FAR, – bisher %s
+MINIGAME_WEIGH_TITLE,Pulver abwiegen
+MINIGAME_WEIGH_INSTRUCTIONS,"Gips mit der Schaufel auf die Waage geben, dann mit „Nachrieseln“ ([E] halten) fein dosieren. Keine Schaufel ist gleich voll!"
+MINIGAME_WEIGH_TARGET,Ziel: %d g %s
+MINIGAME_WEIGH_SCOOP,Schaufel
+MINIGAME_WEIGH_TRICKLE,Nachrieseln (halten)
+MINIGAME_WEIGH_REMOVE,Etwas zurück
+MINIGAME_VACUUM_TITLE,Im Vakuum anrühren
+MINIGAME_VACUUM_INSTRUCTIONS,"Erst von Hand vorspateln, bis alles Pulver nass ist. Dann Deckel drauf, Vakuum und Rührwerk starten – und im empfohlenen Zeitfenster stoppen. [E] macht jeweils den nächsten Schritt."
+MINIGAME_VACUUM_RECIPE,Herstellerangabe %s: %d–%d s im Vakuum rühren.
+MINIGAME_VACUUM_TIMER,Rührzeit: %d s
+MINIGAME_VACUUM_SPATULA,Vorspateln (%d/%d)
+MINIGAME_VACUUM_START,Vakuum & Rühren starten
+MINIGAME_VACUUM_STOP,Stopp
+MINIGAME_POUR_TITLE,Auf dem Rüttler ausgießen
+MINIGAME_POUR_INSTRUCTIONS,"Gips zugeben ([E] oder Knopf halten): Er läuft von links Zahn für Zahn in den Abdruck. Gießt du schneller nach, als er fließt, schließt du Luft ein. Stärker rütteln fließt schneller, entmischt aber den Gips."
+MINIGAME_POUR_POUR,Gips zugeben (halten)
+MINIGAME_POUR_VIBRATION,Rüttler:
+MINIGAME_POUR_VIB_OFF,Aus
+MINIGAME_POUR_VIB_MEDIUM,Mittel
+MINIGAME_POUR_VIB_STRONG,Stark
+MINIGAME_POUR_DIE,Stumpf
+MINIGAME_TRIM_TITLE,Außenkontur trimmen
+MINIGAME_TRIM_INSTRUCTIONS,Modell drehen (Knöpfe oder A/D) und an die Scheibe drücken ([E] halten). Überstände bis zur grünen Linie weg – nicht über die rote Grenze!
+MINIGAME_TRIM_LEFT,◀ Drehen
+MINIGAME_TRIM_RIGHT,Drehen ▶
+MINIGAME_TRIM_PRESS,Andrücken (halten)
+MINIGAME_PLASTER_CHAIN_TITLE,Gips anmischen und ausgießen
+MINIGAME_PLASTER_CHAIN_INSTRUCTIONS,
+MINIGAME_TRIM_CHAIN_TITLE,Modelle trimmen
+MINIGAME_TRIM_CHAIN_INSTRUCTIONS,
+MINIGAME_LABEL_DIE_MODEL,Sägemodell (Superhartgips)
+MINIGAME_LABEL_ANTAGONIST,Gegenkiefer (Hartgips)
+MINIGAME_LABEL_ANTAGONIST_PLAIN,Gegenkiefer
+MINIGAME_LABEL_DIE_CONTOUR,Sägemodell (Zeiser)
+MINIGAME_LABEL_BOTH_JAWS,Ober- und Unterkiefer (Hartgips)
+MINIGAME_LABEL_UPPER,Oberkiefer
+MINIGAME_LABEL_LOWER,Unterkiefer

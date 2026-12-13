@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="1_wjmus"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="2_ph4v1"]
+[ext_resource type="Resource" path="res://data/minigames/trim.tres" id="3_50ghf"]
+
+[sub_resource type="Resource" id="Resource_fsu6f"]
+script = ExtResource("2_ph4v1")
+minigame = ExtResource("3_50ghf")
+parameters = Dictionary[String, Variant]({
+"label": "MINIGAME_LABEL_UPPER"
+})
+
+[sub_resource type="Resource" id="Resource_0lq0t"]
+script = ExtResource("2_ph4v1")
+minigame = ExtResource("3_50ghf")
+parameters = Dictionary[String, Variant]({
+"label": "MINIGAME_LABEL_LOWER"
+})
+
+[resource]
+script = ExtResource("1_wjmus")
+id = &"trim_situation"
+title = "MINIGAME_TRIM_CHAIN_TITLE"
+instructions = "MINIGAME_TRIM_CHAIN_INSTRUCTIONS"
+stages = Array[ExtResource("2_ph4v1")]([SubResource("Resource_fsu6f"), SubResource("Resource_0lq0t")])
+max_quality_penalty = 10

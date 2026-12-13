@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StationData" format=3]
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_scancast"]
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_u7qv0"]
 [ext_resource type="AudioStream" path="res://audio/loop_keyboard.wav" id="snd_loop_keyboard"]
 [ext_resource type="AudioStream" path="res://audio/loop_scanner.wav" id="snd_loop_scanner"]
 [ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="snd_machine_done"]
@@ -11,8 +12,7 @@ id = &"lab_scanner"
 display_name = "STATION_LAB_SCANNER_NAME"
 insert_action = "STATION_LAB_SCANNER_ACTION"
 info_text = "STATION_LAB_SCANNER_INFO"
-input_state = 9
-output_state = 1
+input_state = 15
 manual_minutes = 3.0
 machine_minutes = 12.0
 power_cost_per_hour = 0.3

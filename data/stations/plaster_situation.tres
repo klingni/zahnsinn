@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_bu2tb"]
+[ext_resource type="Resource" path="res://data/materials/hard_stone.tres" id="2_upyl7"]
+[ext_resource type="AudioStream" path="res://audio/loop_vibrator.wav" id="3_pqo4s"]
+[ext_resource type="Resource" path="res://data/minigames/plaster_situation.tres" id="4_uqy7l"]
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="5_ynst7"]
+
+[resource]
+script = ExtResource("5_ynst7")
+id = &"plaster"
+display_name = "STATION_PLASTER_NAME"
+insert_action = "STATION_PLASTER_ACTION"
+info_text = "STATION_PLASTER_INFO"
+input_state = 14
+output_state = 9
+manual_minutes = 15.0
+machine_minutes = 45.0
+capacity = 3
+needs_power = false
+consumed_materials = Array[ExtResource("1_bu2tb")]([ExtResource("2_upyl7"), ExtResource("2_upyl7")])
+minigame = ExtResource("4_uqy7l")
+manual_sound = ExtResource("3_pqo4s")

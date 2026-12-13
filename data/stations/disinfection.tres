@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_6cnr0"]
+[ext_resource type="AudioStream" path="res://audio/machine_done.wav" id="2_wux27"]
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="3_mthv7"]
+
+[resource]
+script = ExtResource("3_mthv7")
+id = &"disinfection"
+display_name = "STATION_DISINFECTION_NAME"
+insert_action = "STATION_DISINFECTION_ACTION"
+info_text = "STATION_DISINFECTION_INFO"
+input_state = 8
+output_state = 14
+manual_minutes = 2.0
+machine_minutes = 10.0
+capacity = 4
+needs_power = false
+finish_sound = ExtResource("2_wux27")

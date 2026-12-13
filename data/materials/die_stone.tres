@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="MaterialData" format=3]
+[gd_resource type="Resource" script_class="GypsumData" format=3]
 
-[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_stone"]
+[ext_resource type="Script" path="res://scripts/resources/gypsum_data.gd" id="1_stone"]
 
 [resource]
 script = ExtResource("1_stone")
@@ -8,3 +8,6 @@ id = &"die_stone"
 display_name = "MATERIAL_DIE_STONE_NAME"
 cost_per_unit = 3
 preview_color = Color(0.86, 0.72, 0.45, 1)
+water_ml_per_100g = 21.0
+mix_seconds_min = 30.0
+mix_seconds_max = 45.0

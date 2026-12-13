@@ -12,9 +12,15 @@ func test_penalty_scales_with_score() -> void:
 
 
 func test_plaster_score() -> void:
-	assert_eq(MinigameRules.score_plaster(23.5, 23.0, 0.8, 5.0), 1.0, "Innerhalb der Toleranz")
-	assert_eq(MinigameRules.score_plaster(30.0, 23.0, 0.8, 5.0), 0.0, "Viel zu viel Wasser")
-	assert_almost_eq(MinigameRules.score_plaster(25.9, 23.0, 0.8, 5.0), 0.5, 0.001)
+	assert_eq(MinigameRules.score_tolerance(23.5, 23.0, 0.8, 5.0), 1.0, "Innerhalb der Toleranz")
+	assert_eq(MinigameRules.score_tolerance(30.0, 23.0, 0.8, 5.0), 0.0, "Viel zu viel Wasser")
+	assert_almost_eq(MinigameRules.score_tolerance(25.9, 23.0, 0.8, 5.0), 0.5, 0.001)
+
+
+func test_mixing_time_range() -> void:
+	assert_eq(MinigameRules.score_range(38.0, 30.0, 45.0, 20.0), 1.0, "Im empfohlenen Bereich")
+	assert_almost_eq(MinigameRules.score_range(55.0, 30.0, 45.0, 20.0), 0.5, 0.001)
+	assert_eq(MinigameRules.score_range(5.0, 30.0, 45.0, 20.0), 0.0, "Viel zu kurz gerührt")
 
 
 func test_nesting_score() -> void:

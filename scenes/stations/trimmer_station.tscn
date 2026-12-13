@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/stations/station.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/stations/trimmer.tres" id="2_data"]
+[ext_resource type="PackedScene" path="res://scenes/models/trimmer_model.tscn" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(1.2, 0.9, 0.7)
+
+[node name="TrimmerStation" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Body" parent="."]
+visible = false
+
+[node name="Collision" parent="."]
+shape = SubResource("shape_body")
+
+[node name="SlotAnchor" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.9, 0.1)
+
+[node name="Display" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+
+[node name="Model" parent="." instance=ExtResource("model")]

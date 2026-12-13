@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" path="res://scenes/stations/plaster_station.tscn" id="31_plaster_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/model_station.tscn" id="32_model_station"]
 [ext_resource type="PackedScene" path="res://scenes/stations/lab_scanner_station.tscn" id="33_lab_scanner_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/disinfection_station.tscn" id="40_disinfection_station"]
+[ext_resource type="PackedScene" path="res://scenes/stations/trimmer_station.tscn" id="41_trimmer_station"]
 [ext_resource type="Script" path="res://scripts/components/lab_light.gd" id="34_dimmer"]
 [ext_resource type="PackedScene" path="res://scenes/models/window_model.tscn" id="deco_window"]
 [ext_resource type="PackedScene" path="res://scenes/models/coffee_corner_model.tscn" id="deco_coffee_corner"]
@@ -282,7 +284,7 @@ mesh = SubResource("mesh_wall_short")
 shape = SubResource("shape_wall_short")
 
 [node name="Door" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.05, 4.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.05, 4.98)
 mesh = SubResource("mesh_door")
 
 [node name="Decor" type="Node3D" parent="." groups=["navigation_source"]]
@@ -340,7 +342,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("shape_plant")
 
 [node name="Bin" parent="Decor" instance=ExtResource("deco_bin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 0, 4.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.75, 0, 4.7)
 
 [node name="Clock" parent="Decor" instance=ExtResource("deco_clock")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 2.6, -4.97)
@@ -392,14 +394,20 @@ required_upgrade = ExtResource("30_printer")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, 0, -3.35)
 required_upgrade = ExtResource("30_printer")
 
+[node name="DisinfectionStation" parent="Stations" instance=ExtResource("40_disinfection_station")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.95, 0, 4.55)
+
 [node name="PlasterStation" parent="Stations" instance=ExtResource("31_plaster_station")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.7, 0, 4.55)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.75, 0, 4.55)
+
+[node name="TrimmerStation" parent="Stations" instance=ExtResource("41_trimmer_station")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.5, 0, 4.55)
 
 [node name="ModelStation" parent="Stations" instance=ExtResource("32_model_station")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.1, 0, 4.55)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.75, 0, 4.55)
 
 [node name="LabScannerStation" parent="Stations" instance=ExtResource("33_lab_scanner_station")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.5, 0, 4.55)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.0, 0, 4.55)
 
 [node name="OrderBoard" parent="." instance=ExtResource("20_board")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.65, -4.97)
@@ -408,10 +416,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.65, -4.97)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 
 [node name="VisitorSpot" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 4.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 4.3)
 
 [node name="StaffSpawn" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 4.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, 3.4)
 
 [node name="Navigation" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("navmesh")

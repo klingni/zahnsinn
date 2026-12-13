@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_plaster"]
 [ext_resource type="Resource" path="res://data/materials/die_stone.tres" id="2_plaster"]
-
-[ext_resource type="Resource" path="res://data/minigames/plaster_mix.tres" id="3_plaster"]
+[ext_resource type="Resource" path="res://data/materials/hard_stone.tres" id="3_aoy5t"]
+[ext_resource type="Resource" path="res://data/minigames/plaster_crown.tres" id="5_c2km1"]
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="mat_script"]
 [ext_resource type="AudioStream" path="res://audio/loop_vibrator.wav" id="snd_loop_vibrator"]
 
 [resource]
@@ -12,12 +13,12 @@ id = &"plaster"
 display_name = "STATION_PLASTER_NAME"
 insert_action = "STATION_PLASTER_ACTION"
 info_text = "STATION_PLASTER_INFO"
-input_state = 8
+input_state = 14
 output_state = 9
-manual_minutes = 10.0
+manual_minutes = 15.0
 machine_minutes = 45.0
 capacity = 3
-consumed_material = ExtResource("2_plaster")
 needs_power = false
-minigame = ExtResource("3_plaster")
+consumed_materials = Array[ExtResource("mat_script")]([ExtResource("2_plaster"), ExtResource("3_aoy5t")])
+minigame = ExtResource("5_c2km1")
 manual_sound = ExtResource("snd_loop_vibrator")

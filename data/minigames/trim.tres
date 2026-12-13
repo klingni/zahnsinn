@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigames/trim_minigame.tscn" id="1_toepw"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="2_1j73v"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="3_0j5rg"]
+
+[resource]
+script = ExtResource("2_1j73v")
+id = &"trim"
+title = "MINIGAME_TRIM_TITLE"
+instructions = "MINIGAME_TRIM_INSTRUCTIONS"
+scene = ExtResource("1_toepw")
+max_quality_penalty = 10

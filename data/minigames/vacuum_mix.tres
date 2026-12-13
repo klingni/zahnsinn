@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigames/vacuum_mix_minigame.tscn" id="1_8k5lc"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="2_215vv"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="3_v106e"]
+
+[resource]
+script = ExtResource("2_215vv")
+id = &"vacuum_mix"
+title = "MINIGAME_VACUUM_TITLE"
+instructions = "MINIGAME_VACUUM_INSTRUCTIONS"
+scene = ExtResource("1_8k5lc")
+max_quality_penalty = 15

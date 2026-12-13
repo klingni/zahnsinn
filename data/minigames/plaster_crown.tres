@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="1_0db5x"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="2_unqlj"]
+[ext_resource type="Resource" path="res://data/minigames/plaster_mix.tres" id="3_qoxbi"]
+[ext_resource type="Resource" path="res://data/materials/hard_stone.tres" id="4_xkmc6"]
+[ext_resource type="Resource" path="res://data/minigames/powder_weigh.tres" id="5_37e2p"]
+[ext_resource type="Resource" path="res://data/materials/die_stone.tres" id="6_fqts2"]
+[ext_resource type="Resource" path="res://data/minigames/vacuum_mix.tres" id="7_hbdl8"]
+[ext_resource type="Resource" path="res://data/minigames/cast_pour.tres" id="8_uol55"]
+
+[sub_resource type="Resource" id="Resource_eg1fh"]
+script = ExtResource("2_unqlj")
+minigame = ExtResource("3_qoxbi")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("4_xkmc6"),
+"label": "MINIGAME_LABEL_ANTAGONIST",
+"powder_g": 100.0
+})
+
+[sub_resource type="Resource" id="Resource_rf78i"]
+script = ExtResource("2_unqlj")
+minigame = ExtResource("5_37e2p")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("6_fqts2"),
+"label": "MINIGAME_LABEL_DIE_MODEL",
+"powder_g": 100.0
+})
+
+[sub_resource type="Resource" id="Resource_q81k8"]
+script = ExtResource("2_unqlj")
+minigame = ExtResource("3_qoxbi")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("6_fqts2"),
+"label": "MINIGAME_LABEL_DIE_MODEL",
+"powder_g": 100.0
+})
+
+[sub_resource type="Resource" id="Resource_hh8mn"]
+script = ExtResource("2_unqlj")
+minigame = ExtResource("7_hbdl8")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("6_fqts2"),
+"label": "MINIGAME_LABEL_DIE_MODEL",
+"powder_g": 100.0
+})
+
+[sub_resource type="Resource" id="Resource_bi3dd"]
+script = ExtResource("2_unqlj")
+minigame = ExtResource("8_uol55")
+parameters = Dictionary[String, Variant]({
+"has_die": true,
+"label": "MINIGAME_LABEL_DIE_MODEL"
+})
+
+[resource]
+script = ExtResource("1_0db5x")
+id = &"plaster_crown"
+title = "MINIGAME_PLASTER_CHAIN_TITLE"
+instructions = "MINIGAME_PLASTER_CHAIN_INSTRUCTIONS"
+stages = Array[ExtResource("2_unqlj")]([SubResource("Resource_eg1fh"), SubResource("Resource_rf78i"), SubResource("Resource_q81k8"), SubResource("Resource_hh8mn"), SubResource("Resource_bi3dd")])
+max_quality_penalty = 15

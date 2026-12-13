@@ -3,6 +3,9 @@ extends GutTest
 ## Gemeinsame Basis für Integrationstests mit der echten Spielszene.
 ## Startet ein neues Spiel mit leerer, kontrollierter Auftragsliste.
 
+## Sicherheitsgrenze beim Durchklicken von Minispiel-Ketten.
+const MAX_CHAIN_STAGES: int = 20
+
 const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
 const CONTENT: ContentData = preload("res://data/content.tres")
 const TEST_SAVE_PATH: String = "user://test_savegame.json"
@@ -88,12 +91,14 @@ func minigame_host() -> MinigameHost:
 	return game.get_node("UI/MinigameHost") as MinigameHost
 
 
-## Beendet ein offenes Minispiel mit dem angegebenen Ergebnis.
+## Beendet ein offenes Minispiel (bei Ketten alle Abschnitte) mit dem angegebenen Ergebnis.
 func finish_minigame(score: float = 1.0) -> void:
 	var host: MinigameHost = minigame_host()
 	assert_true(host.is_open(), "Ein Minispiel sollte offen sein")
-	if host.is_open():
+	var guard: int = 0
+	while host.is_open() and guard < MAX_CHAIN_STAGES:
 		host.get_game()._finish(score)
+		guard += 1
 
 
 ## Legt das Werkstück aus der Hand ein und arbeitet so lange, wie sein

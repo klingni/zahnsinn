@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="1_r7hv2"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="2_7kfdq"]
+[ext_resource type="Resource" path="res://data/minigames/powder_weigh.tres" id="3_1vyhs"]
+[ext_resource type="Resource" path="res://data/materials/hard_stone.tres" id="4_yhjya"]
+[ext_resource type="Resource" path="res://data/minigames/plaster_mix.tres" id="5_0cix5"]
+[ext_resource type="Resource" path="res://data/minigames/vacuum_mix.tres" id="6_pcwn7"]
+[ext_resource type="Resource" path="res://data/minigames/cast_pour.tres" id="7_aepo5"]
+
+[sub_resource type="Resource" id="Resource_l6e76"]
+script = ExtResource("2_7kfdq")
+minigame = ExtResource("3_1vyhs")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("4_yhjya"),
+"label": "MINIGAME_LABEL_BOTH_JAWS",
+"powder_g": 200.0
+})
+
+[sub_resource type="Resource" id="Resource_arf8g"]
+script = ExtResource("2_7kfdq")
+minigame = ExtResource("5_0cix5")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("4_yhjya"),
+"label": "MINIGAME_LABEL_BOTH_JAWS",
+"powder_g": 200.0
+})
+
+[sub_resource type="Resource" id="Resource_tl5e8"]
+script = ExtResource("2_7kfdq")
+minigame = ExtResource("6_pcwn7")
+parameters = Dictionary[String, Variant]({
+"gypsum": ExtResource("4_yhjya"),
+"label": "MINIGAME_LABEL_BOTH_JAWS",
+"powder_g": 200.0
+})
+
+[sub_resource type="Resource" id="Resource_2ixym"]
+script = ExtResource("2_7kfdq")
+minigame = ExtResource("7_aepo5")
+parameters = Dictionary[String, Variant]({
+"has_die": false,
+"label": "MINIGAME_LABEL_UPPER"
+})
+
+[sub_resource type="Resource" id="Resource_c172i"]
+script = ExtResource("2_7kfdq")
+minigame = ExtResource("7_aepo5")
+parameters = Dictionary[String, Variant]({
+"has_die": false,
+"label": "MINIGAME_LABEL_LOWER"
+})
+
+[resource]
+script = ExtResource("1_r7hv2")
+id = &"plaster_situation"
+title = "MINIGAME_PLASTER_CHAIN_TITLE"
+instructions = "MINIGAME_PLASTER_CHAIN_INSTRUCTIONS"
+stages = Array[ExtResource("2_7kfdq")]([SubResource("Resource_l6e76"), SubResource("Resource_arf8g"), SubResource("Resource_tl5e8"), SubResource("Resource_2ixym"), SubResource("Resource_c172i")])
+max_quality_penalty = 15

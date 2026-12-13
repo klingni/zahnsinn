@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_4h0qb"]
+[ext_resource type="AudioStream" path="res://audio/loop_grinder.wav" id="2_bp4y7"]
+[ext_resource type="Resource" path="res://data/minigames/trim_situation.tres" id="3_iy03l"]
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="4_thbn2"]
+
+[resource]
+script = ExtResource("4_thbn2")
+id = &"trimmer"
+display_name = "STATION_TRIMMER_NAME"
+insert_action = "STATION_TRIMMER_ACTION"
+info_text = "STATION_TRIMMER_INFO"
+input_state = 9
+output_state = 15
+manual_minutes = 8.0
+power_cost_per_hour = 0.2
+minigame = ExtResource("3_iy03l")
+manual_sound = ExtResource("2_bp4y7")

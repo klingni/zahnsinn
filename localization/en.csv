@@ -215,11 +215,11 @@ MATERIAL_RESIN_SPLINT_NAME,Splint resin “BiteRight” clear
 UPGRADE_PRINTER_NAME,3D printer “Layer Cake 3000”
 UPGRADE_PRINTER_DESC,"Prints occlusal splints from resin, including a wash and cure station. From now on practices also order splints for their night-time teeth grinders."
 STATION_PLASTER_NAME,Plaster bench “Shaky Steve”
-STATION_PLASTER_ACTION,Disinfect and pour impression
-STATION_PLASTER_INFO,"An impression comes straight out of a patient's mouth – so it is disinfected first. Then die stone is mixed at exactly the right powder-to-water ratio, usually in a vacuum mixer to avoid air bubbles. On the vibrator the stone flows into the impression without bubbles. Then it's time to wait: the stone needs about three quarters of an hour to set."
+STATION_PLASTER_ACTION,Pour impression
+STATION_PLASTER_INFO,"Not all stone is the same: the sectioned die model is made from die stone (type 4, very hard and dimensionally accurate); for the opposing jaw, dental stone (type 3) is enough. Powder and water are weighed exactly – about 20–22 ml per 100 g for die stone, about 30 ml for dental stone. Too much water makes it soft, too little leaves gaps. A quick hand-spatulation, then 30–45 seconds of mixing under vacuum so no air bubbles remain. On the vibrator the stone slowly flows into the impression from one side – a bubble in the prepared die ruins the model. Then the stone sets for about three quarters of an hour."
 STATION_MODEL_NAME,Model bench with saw table
-STATION_MODEL_ACTION,Make sectioned model
-STATION_MODEL_INFO,"The plaster cast becomes a sectioned model: the dental arch is trimmed, a pin goes under every prepared tooth, then the base is added. Next the technician saws the die out on the left and right so it can be taken out of the model on its own, and exposes the preparation margin. That way they can later reach the crown margin all the way round."
+STATION_MODEL_ACTION,Saw segments and trim dies
+STATION_MODEL_INFO,"In the Zeiser system every segment sits on two pins in the Zeiser plate – they are set before pouring. Once the stone has set, the technician saws the segments down to the plate so the die can be taken out on its own and put back exactly. Then the preparation margin is exposed: stone below the margin is carefully ground away so the margin shows up cleanly in the scan – without damaging it."
 STATION_LAB_SCANNER_NAME,Lab scanner “Flashlook”
 STATION_LAB_SCANNER_ACTION,Scan model
 STATION_LAB_SCANNER_INFO,In the lab scanner the model is scanned with light from all sides. With sectioned models the die is also scanned separately so the preparation margin is captured very precisely. The result is the same data set an intraoral scanner would deliver – from here on everything is digital.
@@ -255,12 +255,11 @@ MSG_TOOL_DULL,The bur is getting dull (%d %% wear). Surfaces are getting rougher
 MSG_TOOL_WORN_OUT,The bur was so worn that it broke. New bur: €%d.
 MILLING_CHANGE_TOOL,Change bur (€%d) – wear %d %%
 MINIGAME_TIME_LEFT,%d s left
-MINIGAME_PLASTER_TITLE,Mix die stone
-MINIGAME_PLASTER_INSTRUCTIONS,"Add water: hold [E] or the button. The longer you hold, the faster it flows. Then “Mix”."
-MINIGAME_PLASTER_RECIPE,"100 g die stone. Manufacturer's instructions: %.0f ml water. Too much water makes the model soft, too little leaves bubbles and voids."
+MINIGAME_PLASTER_TITLE,Measure water
+MINIGAME_PLASTER_INSTRUCTIONS,"Dose the water: hold [E] or the button. The longer you hold, the faster it runs. Then “Done”."
+MINIGAME_PLASTER_RECIPE,"%d g %s. Manufacturer: %s ml per 100 g – so %s ml. Too much water makes the model soft, too little leaves bubbles and gaps."
 MINIGAME_PLASTER_AMOUNT,%s ml
 MINIGAME_PLASTER_POUR,Add water (hold)
-MINIGAME_PLASTER_MIX,Mix
 MINIGAME_NESTING_TITLE,Nest the crown in the disc
 MINIGAME_NESTING_INSTRUCTIONS,The crown (circle at the mouse) must fit completely inside the disc and must not touch an already milled area (grey). Green = enough room for the connectors. Click to place.
 MINIGAME_SHADE_TITLE,Shade taking
@@ -305,3 +304,57 @@ SETTINGS_TOUCH_AUTO,Automatic (phone/tablet)
 SETTINGS_TOUCH_ON,On
 SETTINGS_TOUCH_OFF,Off
 TOUCH_KEY_QUOTE,“%s”
+STATE_DISINFECTED,Impression (disinfected)
+STATE_TRIMMED,Stone model (trimmed)
+STATION_DISINFECTION_NAME,Disinfection bath “Germ-Free Gerda”
+STATION_DISINFECTION_ACTION,Disinfect impression
+STATION_DISINFECTION_INFO,"An impression comes straight out of a patient's mouth – with saliva and sometimes blood. So the lab first rinses it and dips it into a disinfecting solution. The contact time is printed on the bottle; only then is the impression rinsed again, blown dry and poured. That's how the lab protects itself from germs."
+STATION_TRIMMER_NAME,Wet trimmer “Trim-o-Matic 2000”
+STATION_TRIMMER_ACTION,Trim models
+STATION_TRIMMER_INFO,"The wet trimmer is a large grinding wheel with water flushing. This is where stone models get their shape: excess stone is removed and the outer contour cleaned up – without grinding into the teeth or the vestibular fold. With a Zeiser die model only the outer contour is trimmed, because the Zeiser plate forms the base. The water binds the stone dust – still, the trimmer is the loudest spot in the lab."
+MATERIAL_HARD_STONE_NAME,Dental stone “Blue Steel”
+MSG_STEP_FAILED,That went wrong – please try again.
+MSG_CAST_DIE_BUBBLE,Bubble in the die! The model is useless – pour the impression again.
+MINIGAME_DONE,Done
+MINIGAME_GRAMS,%s g
+MINIGAME_PERCENT,%d %%
+MINIGAME_STAGE,Step %d of %d · %s
+MINIGAME_STAGE_LABEL,%s: %s
+MINIGAME_STAGE_SO_FAR, – so far %s
+MINIGAME_WEIGH_TITLE,Weigh powder
+MINIGAME_WEIGH_INSTRUCTIONS,"Scoop stone onto the scale, then fine-tune with “Trickle” (hold [E]). No two scoops are the same!"
+MINIGAME_WEIGH_TARGET,Target: %d g %s
+MINIGAME_WEIGH_SCOOP,Scoop
+MINIGAME_WEIGH_TRICKLE,Trickle (hold)
+MINIGAME_WEIGH_REMOVE,Take some out
+MINIGAME_VACUUM_TITLE,Mix under vacuum
+MINIGAME_VACUUM_INSTRUCTIONS,"First spatulate by hand until all the powder is wet. Then lid on, start vacuum and mixer – and stop within the recommended window. [E] does the next step."
+MINIGAME_VACUUM_RECIPE,Manufacturer %s: mix %d–%d s under vacuum.
+MINIGAME_VACUUM_TIMER,Mixing time: %d s
+MINIGAME_VACUUM_SPATULA,Spatulate (%d/%d)
+MINIGAME_VACUUM_START,Start vacuum & mixer
+MINIGAME_VACUUM_STOP,Stop
+MINIGAME_POUR_TITLE,Pour on the vibrator
+MINIGAME_POUR_INSTRUCTIONS,"Add stone (hold [E] or the button): it flows into the impression from the left, tooth by tooth. Pour faster than it flows and you trap air. Stronger vibration flows faster but makes the stone separate."
+MINIGAME_POUR_POUR,Add stone (hold)
+MINIGAME_POUR_VIBRATION,Vibrator:
+MINIGAME_POUR_VIB_OFF,Off
+MINIGAME_POUR_VIB_MEDIUM,Medium
+MINIGAME_POUR_VIB_STRONG,Strong
+MINIGAME_POUR_DIE,Die
+MINIGAME_TRIM_TITLE,Trim outer contour
+MINIGAME_TRIM_INSTRUCTIONS,Turn the model (buttons or A/D) and press it against the wheel (hold [E]). Remove excess down to the green line – never past the red limit!
+MINIGAME_TRIM_LEFT,◀ Turn
+MINIGAME_TRIM_RIGHT,Turn ▶
+MINIGAME_TRIM_PRESS,Press (hold)
+MINIGAME_PLASTER_CHAIN_TITLE,Mix and pour stone
+MINIGAME_PLASTER_CHAIN_INSTRUCTIONS,
+MINIGAME_TRIM_CHAIN_TITLE,Trim models
+MINIGAME_TRIM_CHAIN_INSTRUCTIONS,
+MINIGAME_LABEL_DIE_MODEL,Die model (die stone)
+MINIGAME_LABEL_ANTAGONIST,Opposing jaw (dental stone)
+MINIGAME_LABEL_ANTAGONIST_PLAIN,Opposing jaw
+MINIGAME_LABEL_DIE_CONTOUR,Die model (Zeiser)
+MINIGAME_LABEL_BOTH_JAWS,Upper and lower jaw (dental stone)
+MINIGAME_LABEL_UPPER,Upper jaw
+MINIGAME_LABEL_LOWER,Lower jaw

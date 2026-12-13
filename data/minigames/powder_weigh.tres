@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/minigames/powder_weigh_minigame.tscn" id="1_r0of2"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="2_uxymi"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="3_o6nej"]
+
+[resource]
+script = ExtResource("2_uxymi")
+id = &"powder_weigh"
+title = "MINIGAME_WEIGH_TITLE"
+instructions = "MINIGAME_WEIGH_INSTRUCTIONS"
+scene = ExtResource("1_r0of2")
+max_quality_penalty = 10

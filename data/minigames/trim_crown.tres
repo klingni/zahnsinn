@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="1_a56da"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="2_nhuhc"]
+[ext_resource type="Resource" path="res://data/minigames/trim.tres" id="3_fusdk"]
+
+[sub_resource type="Resource" id="Resource_mcpdu"]
+script = ExtResource("2_nhuhc")
+minigame = ExtResource("3_fusdk")
+parameters = Dictionary[String, Variant]({
+"label": "MINIGAME_LABEL_DIE_CONTOUR"
+})
+
+[sub_resource type="Resource" id="Resource_k8yoh"]
+script = ExtResource("2_nhuhc")
+minigame = ExtResource("3_fusdk")
+parameters = Dictionary[String, Variant]({
+"label": "MINIGAME_LABEL_ANTAGONIST_PLAIN"
+})
+
+[resource]
+script = ExtResource("1_a56da")
+id = &"trim_crown"
+title = "MINIGAME_TRIM_CHAIN_TITLE"
+instructions = "MINIGAME_TRIM_CHAIN_INSTRUCTIONS"
+stages = Array[ExtResource("2_nhuhc")]([SubResource("Resource_mcpdu"), SubResource("Resource_k8yoh")])
+max_quality_penalty = 10

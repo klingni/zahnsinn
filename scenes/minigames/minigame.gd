@@ -11,6 +11,20 @@ const CONTEXT_ACTUAL_SHADE: String = "actual_shade"
 const CONTEXT_SHADE_SCALE: String = "shade_scale"
 const CONTEXT_CHOSEN_SHADE: String = "chosen_shade"
 const CONTEXT_MATERIAL_COLOR: String = "material_color"
+## Gipsarbeiten: Gipsart (`GypsumData`) und Pulvermenge in Gramm.
+const CONTEXT_GYPSUM: String = "gypsum"
+const CONTEXT_POWDER_G: String = "powder_g"
+## Übersetzungsschlüssel, worum es in diesem Abschnitt geht (z. B. „Gegenkiefer“).
+const CONTEXT_LABEL: String = "label"
+## Ausgießen: Liegt ein präparierter Stumpf in der Abformung?
+const CONTEXT_HAS_DIE: String = "has_die"
+## Misslungen (z. B. Blase im Stumpf): Das Werkstück wird nicht eingelegt, der
+## Schritt muss wiederholt werden. Die Meldung ist ein Übersetzungsschlüssel.
+const CONTEXT_FAILED: String = "failed"
+const CONTEXT_FAILED_MESSAGE: String = "failed_message"
+
+const DEFAULT_GYPSUM: GypsumData = preload("res://data/materials/die_stone.tres")
+const DEFAULT_POWDER_G: float = 100.0
 
 ## Platz, den das Minispiel im Fenster braucht.
 @export var game_size: Vector2 = Vector2(520, 300)
@@ -29,6 +43,23 @@ func begin(p_context: Dictionary) -> void:
 ## Wird beim Start aufgerufen; hier baut das Minispiel seinen Zustand auf.
 func _start() -> void:
 	pass
+
+
+## Gipsart aus dem Kontext (Standard: Superhartgips).
+func get_gypsum() -> GypsumData:
+	var gypsum: GypsumData = context.get(CONTEXT_GYPSUM) as GypsumData
+	return gypsum if gypsum != null else DEFAULT_GYPSUM
+
+
+func get_powder_g() -> float:
+	return float(context.get(CONTEXT_POWDER_G, DEFAULT_POWDER_G))
+
+
+## Abschnitt als misslungen markieren (siehe `CONTEXT_FAILED`).
+func _fail(message_key: String) -> void:
+	context[CONTEXT_FAILED] = true
+	context[CONTEXT_FAILED_MESSAGE] = message_key
+	_finish(0.0)
 
 
 func _finish(score: float) -> void:

@@ -7,7 +7,7 @@ extends Control
 const MARGIN: float = 12.0
 const SEPARATION: int = 6
 ## Auf dem Handy bleibt rechts Platz für die Knöpfe.
-const TASK_WIDTH: float = 700.0
+const TASK_WIDTH: float = 800.0
 
 var _title: Label
 var _goal: Label
@@ -15,6 +15,7 @@ var _action_row: HBoxContainer
 var _action_cap: PanelContainer
 var _action: Label
 var _hint: Label
+var _confirm: Label
 
 
 func _init() -> void:
@@ -67,6 +68,12 @@ func set_action(action: String, hint: String = "") -> void:
 	_hint.visible = not hint.is_empty()
 
 
+## Beschriftung der Abschluss-Taste („[F] Deckel drauf“).
+func set_confirm(text: String) -> void:
+	if _confirm != null:
+		_confirm.text = KeyHint.split(text)[1]
+
+
 func get_action_text() -> String:
 	return _action.text
 
@@ -110,4 +117,7 @@ func _add_keys() -> void:
 		var row: HBoxContainer = HBoxContainer.new()
 		pill.add_child(row)
 		row.add_child(KeyHint.make_cap(parts[0]))
-		_add_label(row, &"HudHint").text = parts[1]
+		var label: Label = _add_label(row, &"HudHint")
+		label.text = parts[1]
+		if _confirm == null:
+			_confirm = label

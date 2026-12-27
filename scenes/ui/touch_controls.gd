@@ -38,6 +38,7 @@ var _pressed_buttons: Dictionary[int, StringName] = {}
 var _has_target: bool = false
 ## Arbeit in 3D: eigene Knöpfe, Wischen dosiert statt umzusehen.
 var _bench_active: bool = false
+var _bench_confirm_key: String = BenchMinigame.TOUCH_CONFIRM_KEY
 ## Lauf-Aktionen, die der Joystick gerade hält (nur diese gibt er wieder frei,
 ## damit die Tastatur unberührt bleibt).
 var _held_moves: Array[StringName] = []
@@ -53,6 +54,11 @@ func _ready() -> void:
 	)
 	EventBus.settings_changed.connect(_update_visibility)
 	EventBus.bench_input_changed.connect(_on_bench_input_changed)
+	EventBus.bench_confirm_changed.connect(
+		func(label_key: String) -> void:
+			_bench_confirm_key = label_key
+			queue_redraw()
+	)
 	resized.connect(queue_redraw)
 	_update_visibility()
 
@@ -206,7 +212,7 @@ func _get_buttons() -> Dictionary[StringName, Array]:
 	if _bench_active:
 		return {
 			&"interact": [use_center, USE_RADIUS, "TOUCH_USE"],
-			&"bench_confirm": [use_center + Vector2(10.0, -gap), SMALL_RADIUS, "TOUCH_DONE"],
+			&"bench_confirm": [use_center + Vector2(10.0, -gap), SMALL_RADIUS, _bench_confirm_key],
 			&"drop": [Vector2(MARGIN + SMALL_RADIUS, area.y - MARGIN - SMALL_RADIUS), SMALL_RADIUS, "TOUCH_LEAVE"],
 		}
 	return {

@@ -10,6 +10,7 @@ signal cancelled
 
 ## Arbeitsfläche der Werkbänke (m).
 const BENCH_HEIGHT: float = 0.9
+const TOUCH_CONFIRM_KEY: String = "TOUCH_DONE"
 const LOOP_BUS: StringName = &"Effects"
 const LOOP_VOLUME_DB: float = -10.0
 const DRAG_SENSITIVITY: float = 0.0035
@@ -37,6 +38,7 @@ func begin(p_context: Dictionary) -> void:
 	stage.global_transform = view.global_transform
 	overlay = BenchOverlay.new()
 	add_child(overlay)
+	EventBus.bench_confirm_changed.emit(TOUCH_CONFIRM_KEY)
 	EventBus.bench_dragged.connect(drag)
 	EventBus.bench_input_changed.connect(_on_input_enabled_changed)
 	_start()
@@ -71,13 +73,20 @@ func _on_released() -> void:
 	pass
 
 
+## Beschriftung der zweiten Taste: „[F] …“ am PC, Kurztext auf dem Handy.
+func set_confirm(text_key: String, touch_key: String) -> void:
+	overlay.set_confirm(tr(text_key))
+	EventBus.bench_confirm_changed.emit(touch_key)
+
+
 ## Arbeitsgeräusch vorbereiten (läuft nur, solange `set_loop_playing(true)` gilt).
 func add_loop_sound(stream: AudioStream) -> void:
-	_loop = AudioStreamPlayer.new()
+	if _loop == null:
+		_loop = AudioStreamPlayer.new()
+		_loop.bus = LOOP_BUS
+		_loop.volume_db = LOOP_VOLUME_DB
+		add_child(_loop)
 	_loop.stream = stream
-	_loop.bus = LOOP_BUS
-	_loop.volume_db = LOOP_VOLUME_DB
-	add_child(_loop)
 
 
 func set_loop_playing(is_playing: bool) -> void:

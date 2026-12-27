@@ -27,6 +27,8 @@ const CONTEXT_FAILED_MESSAGE: String = "failed_message"
 const CONTEXT_STATION: String = "station"
 const CONTEXT_BENCH_VIEW: String = "bench_view"
 const CONTEXT_STAGE_TEXT: String = "stage_text"
+## Restliche Verarbeitungszeit des angemischten Gipses (Gerätesekunden).
+const CONTEXT_WORKING_SECONDS: String = "working_seconds"
 
 const DEFAULT_GYPSUM: GypsumData = preload("res://data/materials/die_stone.tres")
 const DEFAULT_POWDER_G: float = 100.0

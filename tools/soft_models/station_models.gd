@@ -289,6 +289,8 @@ static func plaster_tools() -> SoftMeshBuilder:
 	var h: float = SoftParts.BENCH_HEIGHT
 	_measuring_cylinder(b, _at(-0.03, h, -0.2))
 	_scale(b, _at(0.45, h, 0.17, Vector3(0, -10, 0)))
+	_mixer_cup(b, _at(0.47, h, -0.19, Vector3(0, -8, 0)))
+	_vibrator_tray(b, _at(0.19, h, -0.14, Vector3(0, -4, 0)))
 	return b
 
 
@@ -472,6 +474,10 @@ static func _vibrator(b: SoftMeshBuilder, base: Transform3D) -> void:
 	SoftParts.eyes(b, base * _at(0, 0.1, 0.125), 0.14, 0.034)
 	SoftParts.smile(b, base * _at(0, 0.052, 0.124), 0.08)
 	b.box(Vector3(0.28, 0.032, 0.21), 0.015, base * _at(0, 0.19, 0), SoftParts.PETROL.lightened(0.12))
+
+
+## Abformung auf dem Rüttler (beim Ausgießen in 3D ersetzt).
+static func _vibrator_tray(b: SoftMeshBuilder, base: Transform3D) -> void:
 	# Abdrucklöffel mit rosa Abformung
 	b.box(Vector3(0.15, 0.03, 0.12), 0.014, base * _at(-0.01, 0.222, 0), SoftParts.STEEL, SoftParts.GLOSS)
 	b.box(Vector3(0.13, 0.034, 0.1), 0.016, base * _at(-0.01, 0.243, 0), Color(0.98, 0.66, 0.72))
@@ -489,11 +495,16 @@ static func _mixer(b: SoftMeshBuilder, base: Transform3D) -> void:
 	b.box(Vector3(0.13, 0.4, 0.1), 0.045, base * _at(0, 0.23, -0.07), SoftParts.CREAM, SoftParts.GLOSS)
 	b.box(Vector3(0.2, 0.15, 0.24), 0.06, base * _at(0, 0.42, 0), SoftParts.MINT, SoftParts.GLOSS, 3)
 	b.cylinder(0.022, 0.022, 0.06, 0.005, base * _at(0, 0.29, 0.04), SoftParts.STEEL, SoftParts.GLOSS, 10)
-	b.cylinder(0.062, 0.076, 0.15, 0.014, base * _at(0, 0.058, 0.04), SoftParts.WHITE, SoftParts.GLOSS, 18)
-	b.cylinder(0.082, 0.078, 0.028, 0.01, base * _at(0, 0.2, 0.04), SoftParts.GUM, SoftParts.GLOSS, 18)
 	var dial: Transform3D = base * _at(0, 0.425, 0.115, Vector3(90, 0, 0))
 	b.cylinder(0.056, 0.052, 0.02, 0.007, dial, SoftParts.BRASS, SoftParts.GLOSS, 18, 0.0)
 	b.cylinder(0.043, 0.043, 0.006, 0.002, dial * _at(0, 0.017, 0), SoftParts.WHITE, SoftParts.MATTE, 18, 0.0)
+
+
+## Becher und Zeiger des Anmischgeräts (beim Anmischen in 3D ersetzt).
+static func _mixer_cup(b: SoftMeshBuilder, base: Transform3D) -> void:
+	b.cylinder(0.062, 0.076, 0.15, 0.014, base * _at(0, 0.058, 0.04), SoftParts.WHITE, SoftParts.GLOSS, 18)
+	b.cylinder(0.082, 0.078, 0.028, 0.01, base * _at(0, 0.2, 0.04), SoftParts.GUM, SoftParts.GLOSS, 18)
+	var dial: Transform3D = base * _at(0, 0.425, 0.115, Vector3(90, 0, 0))
 	b.box(Vector3(0.006, 0.004, 0.036), 0.002, dial * _at(0.008, 0.024, -0.009, Vector3(0, -38, 0)), SoftParts.GUM, SoftParts.MATTE, 1, 0.0)
 	b.ball(Vector3(0.008, 0.006, 0.008), dial * _at(0, 0.024, 0), SoftParts.PETROL, SoftParts.MATTE, 6, 0.0)
 

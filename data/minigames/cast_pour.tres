@@ -8,5 +8,4 @@
 script = ExtResource("2_o52m4")
 id = &"cast_pour"
 title = "MINIGAME_POUR_TITLE"
-instructions = "MINIGAME_POUR_INSTRUCTIONS"
 scene = ExtResource("1_g6c27")

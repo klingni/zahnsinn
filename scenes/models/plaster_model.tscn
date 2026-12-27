@@ -2,7 +2,7 @@
 
 [ext_resource type="ArrayMesh" path="res://scenes/models/meshes/plaster_model.res" id="1_y5m2v"]
 
-[node name="PlasterModel" type="Node3D" unique_id=493461885]
+[node name="PlasterModel" type="Node3D" unique_id=840354291]
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1400550804]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1018633407]
 mesh = ExtResource("1_y5m2v")

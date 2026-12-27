@@ -8,6 +8,5 @@
 script = ExtResource("2_215vv")
 id = &"vacuum_mix"
 title = "MINIGAME_VACUUM_TITLE"
-instructions = "MINIGAME_VACUUM_INSTRUCTIONS"
 scene = ExtResource("1_8k5lc")
 max_quality_penalty = 15

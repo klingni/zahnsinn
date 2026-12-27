@@ -8,6 +8,5 @@
 script = ExtResource("2_1j73v")
 id = &"trim"
 title = "MINIGAME_TRIM_TITLE"
-instructions = "MINIGAME_TRIM_INSTRUCTIONS"
 scene = ExtResource("1_toepw")
 max_quality_penalty = 10

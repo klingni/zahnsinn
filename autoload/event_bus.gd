@@ -72,6 +72,8 @@ signal modal_ui_changed(is_open: bool)
 signal bench_work_changed(is_active: bool)
 ## Nimmt der Arbeitsplatz gerade Eingaben an? (Nein, solange z. B. der Tagesabschluss darüberliegt.)
 signal bench_input_changed(is_enabled: bool)
+## Die zweite Taste am Arbeitsplatz ([F]) macht jetzt etwas anderes; Kurztext für den Touch-Knopf.
+signal bench_confirm_changed(label_key: String)
 ## Wischen auf dem Touchscreen während der Arbeit in 3D (Pixel).
 signal bench_dragged(relative: Vector2)
 

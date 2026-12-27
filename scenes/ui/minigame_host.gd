@@ -118,7 +118,7 @@ func _leave_bench() -> void:
 		_bench_view.leave()
 
 
-## „Schritt 2 von 6 · Gegenkiefer: Wasser abmessen – bisher 100 %, 80 %“
+## „Schritt 2 von 6 · Gegenkiefer: Wasser abmessen – bisher 90 %“
 func _get_stage_text(game_data: MinigameData) -> String:
 	var name_text: String = tr(game_data.title)
 	var label: String = str(_context.get(Minigame.CONTEXT_LABEL, ""))
@@ -126,10 +126,8 @@ func _get_stage_text(game_data: MinigameData) -> String:
 		name_text = tr("MINIGAME_STAGE_LABEL") % [tr(label), name_text]
 	var text: String = tr("MINIGAME_STAGE") % [_stage_index + 1, _data.stages.size(), name_text]
 	if not _stage_scores.is_empty():
-		var parts: PackedStringArray = PackedStringArray()
-		for score: float in _stage_scores:
-			parts.append(tr("MINIGAME_PERCENT") % roundi(score * 100.0))
-		text += tr("MINIGAME_STAGE_SO_FAR") % ", ".join(parts)
+		var average: int = roundi(MinigameData.combine_scores(_stage_scores) * 100.0)
+		text += tr("MINIGAME_STAGE_SO_FAR") % (tr("MINIGAME_PERCENT") % average)
 	return text
 
 

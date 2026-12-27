@@ -319,25 +319,12 @@ MINIGAME_STAGE_LABEL,%s: %s
 MINIGAME_STAGE_SO_FAR, – so far %s
 MINIGAME_WEIGH_TITLE,Weigh powder
 MINIGAME_VACUUM_TITLE,Mix under vacuum
-MINIGAME_VACUUM_INSTRUCTIONS,"First spatulate by hand until all the powder is wet. Then lid on, start vacuum and mixer – and stop within the recommended window. [E] does the next step."
-MINIGAME_VACUUM_RECIPE,Manufacturer %s: mix %d–%d s under vacuum.
-MINIGAME_VACUUM_TIMER,Mixing time: %d s
-MINIGAME_VACUUM_SPATULA,Spatulate (%d/%d)
-MINIGAME_VACUUM_START,Start vacuum & mixer
-MINIGAME_VACUUM_STOP,Stop
 MINIGAME_POUR_TITLE,Pour on the vibrator
-MINIGAME_POUR_INSTRUCTIONS,"Add stone (hold [E] or the button): it flows into the impression from the left, tooth by tooth. Pour faster than it flows and you trap air. Stronger vibration flows faster but makes the stone separate."
-MINIGAME_POUR_POUR,Add stone (hold)
-MINIGAME_POUR_VIBRATION,Vibrator:
 MINIGAME_POUR_VIB_OFF,Off
 MINIGAME_POUR_VIB_MEDIUM,Medium
 MINIGAME_POUR_VIB_STRONG,Strong
 MINIGAME_POUR_DIE,Die
 MINIGAME_TRIM_TITLE,Trim outer contour
-MINIGAME_TRIM_INSTRUCTIONS,Turn the model (buttons or A/D) and press it against the wheel (hold [E]). Remove excess down to the green line – never past the red limit!
-MINIGAME_TRIM_LEFT,« Turn
-MINIGAME_TRIM_RIGHT,Turn »
-MINIGAME_TRIM_PRESS,Press (hold)
 MINIGAME_PLASTER_CHAIN_TITLE,Mix and pour stone
 MINIGAME_PLASTER_CHAIN_INSTRUCTIONS,
 MINIGAME_TRIM_CHAIN_TITLE,Trim models
@@ -370,3 +357,28 @@ BENCH_WEIGH_RETURN,[E] Too much! Return the rest to the tub
 BENCH_WEIGH_REMOVE,[E] Too much! Take some back
 TOUCH_DONE,Done
 TOUCH_LEAVE,Back
+BENCH_CONFIRM_LID,[F] Lid on
+BENCH_CONFIRM_STOP,[F] Stop
+BENCH_CONFIRM_VIBRATOR,[F] Change vibration
+TOUCH_LID,Lid
+TOUCH_STOP,Stop
+TOUCH_VIBRATOR,Vibrator
+BENCH_MIX_GOAL,"Sprinkle in and let it soak, then spatulate by hand"
+BENCH_MIX_RECIPE,Manufacturer's spec %s: mix %d–%d s under vacuum
+BENCH_MIX_SPRINKLE,[E] hold: sprinkle powder into the water
+BENCH_MIX_SOAK,Letting it soak briefly …
+BENCH_MIX_STIR,[E] hold: spatulate
+BENCH_MIX_STIR_MOUSE,Move the mouse in circles: faster
+BENCH_MIX_STIR_TOUCH,Circle with your other finger: faster
+BENCH_MIX_LID,[E] All wet – lid on and mix
+BENCH_MIX_STOP,[E] Stop the mixer
+BENCH_MIX_TIMER,%d s
+BENCH_POUR_GOAL,Vibrator: %s · stone workable for %d:%02d min
+BENCH_POUR_POUR,[E] hold: add stone
+BENCH_POUR_TOO_FAST,[E] Too fast – that traps air!
+BENCH_POUR_FULL,Full!
+BENCH_POUR_SET,The stone is setting!
+BENCH_TRIM_GOAL,Trim down to the green line – not past the red one
+BENCH_TRIM_PRESS,[E] hold: press against the disc
+BENCH_TRIM_TURN_MOUSE,Mouse left/right or [A]/[D]: turn the model
+BENCH_TRIM_TURN_TOUCH,Swipe left/right: turn the model

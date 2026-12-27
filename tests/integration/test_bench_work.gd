@@ -130,9 +130,111 @@ func test_day_end_over_bench_takes_input() -> void:
 	assert_false(minigame_host().is_open())
 
 
+## Kette aus einem Handgriff am Tisch und einem Kartenspiel.
 func test_card_stage_after_bench_shows_window() -> void:
-	_open_weigh()._finish(1.0)
+	var chain: MinigameData = MinigameData.new()
+	for path: String in ["plaster_mix", "shade_taking"]:
+		var stage: MinigameStageData = MinigameStageData.new()
+		stage.minigame = load("res://data/minigames/%s.tres" % path)
+		chain.stages.append(stage)
 	var host: MinigameHost = minigame_host()
+	var context: Dictionary = {Minigame.CONTEXT_STATION: station("PlasterStation")}
+	EventBus.minigame_requested.emit(chain, context, func(_score: float) -> void: pass)
+	host.get_game()._finish(1.0)
 	assert_false(host.get_game() is BenchMinigame)
 	assert_true((host.get_node("Center") as Control).visible)
 	assert_true(station("PlasterStation").bench_tools.visible)
+	host._close(MinigameHost.CANCELLED)
+
+
+func _open_stage(type: Script) -> BenchMinigame:
+	_open_water()
+	var host: MinigameHost = minigame_host()
+	while host.is_open() and host.get_game().get_script() != type:
+		host.get_game()._finish(1.0)
+	return host.get_game() as BenchMinigame
+
+
+func _run(bench: BenchMinigame, seconds: float) -> void:
+	for i: int in roundi(seconds / FRAME):
+		bench._process(FRAME)
+
+
+func test_mixing_goes_from_powder_to_vacuum() -> void:
+	var mixer: VacuumMixMinigame = _open_stage(VacuumMixMinigame) as VacuumMixMinigame
+	_press(&"bench_confirm")
+	assert_eq(mixer.phase, VacuumMixMinigame.Phase.POWDER, "Ohne Pulver kein Deckel")
+	_press(&"interact")
+	_run(mixer, 4.5)
+	assert_eq(mixer.phase, VacuumMixMinigame.Phase.SPATULA, "Eingestreut und eingesumpft")
+	mixer.drag(Vector2(200, 0))
+	assert_gt(mixer.strokes, 0.0)
+	_run(mixer, 8.0)
+	assert_true(mixer.is_wetted())
+	_press(&"interact", false)
+	_press(&"interact")
+	assert_eq(mixer.phase, VacuumMixMinigame.Phase.MIXING)
+	await wait_seconds(VacuumMixMinigame.DOCK_SECONDS + 0.3)
+	mixer.device_seconds = 38.0
+	assert_almost_eq(mixer.get_score(), 1.0, 0.001)
+	_press(&"bench_confirm")
+	var pour: CastPourMinigame = minigame_host().get_game() as CastPourMinigame
+	assert_not_null(pour, "Danach wird ausgegossen")
+	assert_lt(pour._working_seconds, CastPourMinigame.WORKING_SECONDS, "Verarbeitungszeit läuft seit dem Rühren")
+
+
+func test_pouring_with_care_fills_without_bubbles() -> void:
+	var pour: CastPourMinigame = _open_stage(CastPourMinigame) as CastPourMinigame
+	var guard: int = 0
+	while not pour.simulation.is_full() and guard < 60:
+		pour.set_holding(true)
+		_run(pour, 0.8)
+		pour.set_holding(false)
+		_run(pour, 0.3)
+		if pour._is_refilling:
+			await wait_seconds(CastPourMinigame.MOVE_SECONDS * 5.0 + 0.1)
+		guard += 1
+	assert_true(pour.simulation.is_full())
+	assert_almost_eq(pour.simulation.get_score(), 1.0, 0.001)
+
+
+func test_pouring_too_fast_traps_air() -> void:
+	var pour: CastPourMinigame = _open_stage(CastPourMinigame) as CastPourMinigame
+	pour.set_holding(true)
+	pour.drag(Vector2(0, 400))
+	_run(pour, 0.7)
+	assert_true(pour.is_too_fast())
+	assert_gt(pour.simulation.air[0], 0.0)
+
+
+func test_confirm_key_switches_vibrator() -> void:
+	var pour: CastPourMinigame = _open_stage(CastPourMinigame) as CastPourMinigame
+	_press(&"bench_confirm")
+	assert_eq(pour.simulation.vibration, PourSimulation.Vibration.STRONG)
+	_press(&"bench_confirm")
+	assert_eq(pour.simulation.vibration, PourSimulation.Vibration.OFF)
+	assert_true(minigame_host().is_open())
+
+
+func test_plaster_sets_when_time_runs_out() -> void:
+	var pour: CastPourMinigame = _open_stage(CastPourMinigame) as CastPourMinigame
+	_run(pour, CastPourMinigame.WORKING_SECONDS / CastPourMinigame.WORKING_SPEED + CastPourMinigame.END_SECONDS + 0.5)
+	assert_false(minigame_host().is_open(), "Fest gewordener Gips beendet das Ausgießen")
+
+
+func test_trimming_presses_only_while_held() -> void:
+	add_waiting_order("A2", false, null, true)
+	take_scan()
+	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("PlasterStation"))
+	station("TrimmerStation").interact(player)
+	var trim: TrimMinigame = minigame_host().get_game() as TrimMinigame
+	var before: float = trim.simulation.excess[0]
+	trim.drag(Vector2(100, 0))
+	_run(trim, 0.5)
+	assert_almost_eq(trim.angle, 100.0 * TrimMinigame.DRAG_TURN, 0.001, "Drehen geht auch ohne Andrücken")
+	assert_eq(trim.simulation.excess[0], before)
+	trim.angle = 0.0
+	_press(&"interact")
+	_run(trim, 0.5)
+	assert_lt(trim.simulation.excess[0], before, "Angedrückt wird Gips abgetragen")

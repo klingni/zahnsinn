@@ -319,25 +319,12 @@ MINIGAME_STAGE_LABEL,%s: %s
 MINIGAME_STAGE_SO_FAR, – bisher %s
 MINIGAME_WEIGH_TITLE,Pulver abwiegen
 MINIGAME_VACUUM_TITLE,Im Vakuum anrühren
-MINIGAME_VACUUM_INSTRUCTIONS,"Erst von Hand vorspateln, bis alles Pulver nass ist. Dann Deckel drauf, Vakuum und Rührwerk starten – und im empfohlenen Zeitfenster stoppen. [E] macht jeweils den nächsten Schritt."
-MINIGAME_VACUUM_RECIPE,Herstellerangabe %s: %d–%d s im Vakuum rühren.
-MINIGAME_VACUUM_TIMER,Rührzeit: %d s
-MINIGAME_VACUUM_SPATULA,Vorspateln (%d/%d)
-MINIGAME_VACUUM_START,Vakuum & Rühren starten
-MINIGAME_VACUUM_STOP,Stopp
 MINIGAME_POUR_TITLE,Auf dem Rüttler ausgießen
-MINIGAME_POUR_INSTRUCTIONS,"Gips zugeben ([E] oder Knopf halten): Er läuft von links Zahn für Zahn in den Abdruck. Gießt du schneller nach, als er fließt, schließt du Luft ein. Stärker rütteln fließt schneller, entmischt aber den Gips."
-MINIGAME_POUR_POUR,Gips zugeben (halten)
-MINIGAME_POUR_VIBRATION,Rüttler:
 MINIGAME_POUR_VIB_OFF,Aus
 MINIGAME_POUR_VIB_MEDIUM,Mittel
 MINIGAME_POUR_VIB_STRONG,Stark
 MINIGAME_POUR_DIE,Stumpf
 MINIGAME_TRIM_TITLE,Außenkontur trimmen
-MINIGAME_TRIM_INSTRUCTIONS,Modell drehen (Knöpfe oder A/D) und an die Scheibe drücken ([E] halten). Überstände bis zur grünen Linie weg – nicht über die rote Grenze!
-MINIGAME_TRIM_LEFT,« Drehen
-MINIGAME_TRIM_RIGHT,Drehen »
-MINIGAME_TRIM_PRESS,Andrücken (halten)
 MINIGAME_PLASTER_CHAIN_TITLE,Gips anmischen und ausgießen
 MINIGAME_PLASTER_CHAIN_INSTRUCTIONS,
 MINIGAME_TRIM_CHAIN_TITLE,Modelle trimmen
@@ -370,3 +357,28 @@ BENCH_WEIGH_RETURN,[E] Zu viel! Rest zurück in den Eimer
 BENCH_WEIGH_REMOVE,[E] Zu viel! Etwas zurücknehmen
 TOUCH_DONE,Fertig
 TOUCH_LEAVE,Zurück
+BENCH_CONFIRM_LID,[F] Deckel drauf
+BENCH_CONFIRM_STOP,[F] Stopp
+BENCH_CONFIRM_VIBRATOR,[F] Rüttler verstellen
+TOUCH_LID,Deckel
+TOUCH_STOP,Stopp
+TOUCH_VIBRATOR,Rüttler
+BENCH_MIX_GOAL,"Erst einstreuen und einsumpfen lassen, dann von Hand vorspateln"
+BENCH_MIX_RECIPE,Herstellerangabe %s: %d–%d s im Vakuum rühren
+BENCH_MIX_SPRINKLE,[E] halten: Pulver ins Wasser streuen
+BENCH_MIX_SOAK,Kurz einsumpfen lassen …
+BENCH_MIX_STIR,[E] halten: vorspateln
+BENCH_MIX_STIR_MOUSE,Maus im Kreis bewegen: schneller
+BENCH_MIX_STIR_TOUCH,Dabei mit dem anderen Finger kreisen: schneller
+BENCH_MIX_LID,[E] Alles nass – Deckel drauf und rühren
+BENCH_MIX_STOP,[E] Rührwerk stoppen
+BENCH_MIX_TIMER,%d s
+BENCH_POUR_GOAL,Rüttler: %s · Gips noch %d:%02d min verarbeitbar
+BENCH_POUR_POUR,[E] halten: Gips zugeben
+BENCH_POUR_TOO_FAST,[E] Zu schnell – das schließt Luft ein!
+BENCH_POUR_FULL,Voll!
+BENCH_POUR_SET,Der Gips zieht an!
+BENCH_TRIM_GOAL,Überstände bis zur grünen Linie weg – nicht über die rote
+BENCH_TRIM_PRESS,[E] halten: an die Scheibe drücken
+BENCH_TRIM_TURN_MOUSE,Maus links/rechts oder [A]/[D]: Modell drehen
+BENCH_TRIM_TURN_TOUCH,Links/rechts wischen: Modell drehen

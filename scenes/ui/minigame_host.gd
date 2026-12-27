@@ -6,6 +6,9 @@ extends Control
 ## Ketten (`MinigameData.stages`) laufen Abschnitt für Abschnitt im selben
 ## Fenster; gemeldet wird der Durchschnitt. Ist ein Abschnitt misslungen
 ## (`Minigame.CONTEXT_FAILED`), endet die Kette sofort.
+##
+## Handgriffe in 3D (`BenchMinigame`) laufen ohne Fenster direkt an der Station;
+## die gemeinsame Arbeitsansicht bleibt dabei über mehrere Abschnitte offen.
 
 const CANCELLED: float = -1.0
 
@@ -15,7 +18,10 @@ var _data: MinigameData
 var _context: Dictionary = {}
 var _stage_index: int = 0
 var _stage_scores: Array[float] = []
+var _bench_view: BenchView
 
+@onready var _dim: Control = $Dim
+@onready var _center: Control = $Center
 @onready var _title: Label = %Title
 @onready var _stage: Label = %Stage
 @onready var _instructions: Label = %Instructions
@@ -60,8 +66,9 @@ func _open(data: MinigameData, context: Dictionary, on_finished: Callable) -> vo
 	_stage_scores.clear()
 	_title.text = tr(data.title)
 	visible = true
-	EventBus.modal_ui_changed.emit(true)
+	# Erst der Arbeitsplatz, dann das „Fenster“ – so bleibt die Maus durchgehend gefangen
 	_start_stage()
+	EventBus.modal_ui_changed.emit(true)
 
 
 func _start_stage() -> void:
@@ -74,9 +81,41 @@ func _start_stage() -> void:
 		_stage.text = _get_stage_text(game_data)
 	_instructions.text = tr(game_data.instructions)
 	_game = game_data.scene.instantiate() as Minigame
-	_slot.add_child(_game)
+	var bench_game: BenchMinigame = _game as BenchMinigame
+	_set_bench_layout(bench_game != null)
+	if bench_game != null:
+		_context[Minigame.CONTEXT_BENCH_VIEW] = _get_bench_view()
+		_context[Minigame.CONTEXT_STAGE_TEXT] = _stage.text if _data.is_chain() else tr(_data.title)
+		add_child(bench_game)
+		bench_game.cancelled.connect(_close.bind(CANCELLED))
+	else:
+		_leave_bench()
+		_slot.add_child(_game)
 	_game.finished.connect(_on_game_finished)
 	_game.begin(_context)
+
+
+## Fenster zeigen oder den Blick auf den Arbeitsplatz freigeben.
+func _set_bench_layout(is_bench: bool) -> void:
+	_dim.visible = not is_bench
+	_center.visible = not is_bench
+	mouse_filter = Control.MOUSE_FILTER_IGNORE if is_bench else Control.MOUSE_FILTER_STOP
+
+
+func _get_bench_view() -> BenchView:
+	if is_instance_valid(_bench_view) and not _bench_view.is_leaving():
+		return _bench_view
+	if is_instance_valid(_bench_view):
+		_bench_view.finish_leaving()
+	_bench_view = BenchView.new()
+	add_child(_bench_view)
+	_bench_view.open(_context.get(Minigame.CONTEXT_STATION) as Station)
+	return _bench_view
+
+
+func _leave_bench() -> void:
+	if is_instance_valid(_bench_view):
+		_bench_view.leave()
 
 
 ## „Schritt 2 von 6 · Gegenkiefer: Wasser abmessen – bisher 100 %, 80 %“
@@ -110,7 +149,7 @@ func _on_game_finished(score: float) -> void:
 func _remove_game() -> void:
 	if _game == null:
 		return
-	_slot.remove_child(_game)
+	_game.get_parent().remove_child(_game)
 	_game.queue_free()
 	_game = null
 
@@ -121,6 +160,7 @@ func _close(score: float) -> void:
 	visible = false
 	EventBus.modal_ui_changed.emit(false)
 	_remove_game()
+	_leave_bench()
 	var callback: Callable = _callback
 	_callback = Callable()
 	if callback.is_valid():

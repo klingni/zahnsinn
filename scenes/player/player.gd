@@ -34,11 +34,13 @@ var _step_player: AudioStreamPlayer
 
 @onready var _head: Node3D = $Head
 @onready var _ray: RayCast3D = $Head/Camera/InteractionRay
+@onready var _hand: Node3D = $Head/Camera/Hand
 @onready var _hand_visual: WorkpieceVisual = $Head/Camera/Hand/WorkpieceVisual
 
 
 func _ready() -> void:
 	_hand_visual.visible = false
+	EventBus.bench_work_changed.connect(func(is_active: bool) -> void: _hand.visible = not is_active)
 	_step_player = AudioStreamPlayer.new()
 	_step_player.stream = STEP_SOUND
 	_step_player.bus = &"Effects"

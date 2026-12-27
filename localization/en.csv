@@ -256,10 +256,6 @@ MSG_TOOL_WORN_OUT,The bur was so worn that it broke. New bur: €%d.
 MILLING_CHANGE_TOOL,Change bur (€%d) – wear %d %%
 MINIGAME_TIME_LEFT,%d s left
 MINIGAME_PLASTER_TITLE,Measure water
-MINIGAME_PLASTER_INSTRUCTIONS,"Dose the water: hold [E] or the button. The longer you hold, the faster it runs. Then “Done”."
-MINIGAME_PLASTER_RECIPE,"%d g %s. Manufacturer: %s ml per 100 g – so %s ml. Too much water makes the model soft, too little leaves bubbles and gaps."
-MINIGAME_PLASTER_AMOUNT,%s ml
-MINIGAME_PLASTER_POUR,Add water (hold)
 MINIGAME_NESTING_TITLE,Nest the crown in the disc
 MINIGAME_NESTING_INSTRUCTIONS,The crown (circle at the mouse) must fit completely inside the disc and must not touch an already milled area (grey). Green = enough room for the connectors. Click to place.
 MINIGAME_SHADE_TITLE,Shade taking
@@ -322,11 +318,6 @@ MINIGAME_STAGE,Step %d of %d · %s
 MINIGAME_STAGE_LABEL,%s: %s
 MINIGAME_STAGE_SO_FAR, – so far %s
 MINIGAME_WEIGH_TITLE,Weigh powder
-MINIGAME_WEIGH_INSTRUCTIONS,"Scoop stone onto the scale, then fine-tune with “Trickle” (hold [E]). No two scoops are the same!"
-MINIGAME_WEIGH_TARGET,Target: %d g %s
-MINIGAME_WEIGH_SCOOP,Scoop
-MINIGAME_WEIGH_TRICKLE,Trickle (hold)
-MINIGAME_WEIGH_REMOVE,Take some out
 MINIGAME_VACUUM_TITLE,Mix under vacuum
 MINIGAME_VACUUM_INSTRUCTIONS,"First spatulate by hand until all the powder is wet. Then lid on, start vacuum and mixer – and stop within the recommended window. [E] does the next step."
 MINIGAME_VACUUM_RECIPE,Manufacturer %s: mix %d–%d s under vacuum.
@@ -365,3 +356,17 @@ PAUSE_SLIP_TIME,Time
 PAUSE_SLIP_MONEY,Cash
 PAUSE_SLIP_REPUTATION,Reputation
 PAUSE_SLIP_ORDERS,Open orders
+BENCH_CONFIRM,[F] Done
+BENCH_LEAVE,[Q] Step away
+BENCH_DRAG_MOUSE,Mouse down: faster · mouse up: finer
+BENCH_DRAG_TOUCH,Swipe meanwhile – down: faster · up: finer
+BENCH_WATER_GOAL,%s ml of water for %d g %s – up to the red ring
+BENCH_WATER_POUR,[E] hold: pour water
+BENCH_WEIGH_GOAL,Weigh out %d g of %s
+BENCH_WEIGH_SCOOP,[E] Scoop up stone
+BENCH_WEIGH_TRICKLE,[E] hold: trickle in
+BENCH_WEIGH_MOVING,One moment …
+BENCH_WEIGH_RETURN,[E] Too much! Return the rest to the tub
+BENCH_WEIGH_REMOVE,[E] Too much! Take some back
+TOUCH_DONE,Done
+TOUCH_LEAVE,Back

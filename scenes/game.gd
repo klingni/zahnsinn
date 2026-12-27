@@ -7,6 +7,9 @@ const MAIN_MENU_SCENE: String = "res://scenes/main_menu.tscn"
 
 var _modal_count: int = 0
 var _day_running: bool = false
+## Arbeitet der Spieler gerade in 3D an einem Platz? Dann bleibt die Maus gefangen.
+var _bench_active: bool = false
+var _bench_input: bool = false
 ## Wurde die Maus seit dem letzten Fortsetzen tatsächlich gefangen?
 ## (Im Browser geht das erst nach einem Klick – siehe `_watch_mouse_capture`.)
 var _was_captured: bool = false
@@ -23,6 +26,7 @@ func _ready() -> void:
 	_player.global_transform = _spawn.global_transform
 	WorldPersistence.apply(get_tree(), _player, SaveManager.take_pending_world(), CONTENT)
 	EventBus.modal_ui_changed.connect(_on_modal_ui_changed)
+	EventBus.bench_work_changed.connect(_on_bench_work_changed)
 	EventBus.day_ended.connect(_on_day_ended)
 	_pause_menu.resume_requested.connect(_resume)
 	_pause_menu.main_menu_requested.connect(_go_to_main_menu)
@@ -42,7 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("open_orders") and _is_playing():
 		EventBus.order_board_requested.emit()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and _is_playing() and not Settings.is_touch_enabled():
+	elif event is InputEventMouseButton and (_is_playing() or _bench_input) and not Settings.is_touch_enabled():
 		# Maus erneut fangen, falls sie verloren ging (z. B. Fensterwechsel)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -92,12 +96,28 @@ func _apply_input_state() -> void:
 	_player.input_enabled = playing
 	_was_captured = false
 	# Mit Touch-Steuerung bleibt der Zeiger frei (kein Zeigerfang auf dem Handy).
-	var capture: bool = playing and not Settings.is_touch_enabled()
+	_update_bench_input()
+	var capture: bool = (playing or _bench_input) and not Settings.is_touch_enabled()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
+
+
+## Der Arbeitsplatz zählt selbst als ein Fenster; liegt noch eines darüber
+## (z. B. der Tagesabschluss), gehören Maus und Tasten diesem.
+func _update_bench_input() -> void:
+	var is_enabled: bool = _bench_active and _modal_count <= 1 and not get_tree().paused
+	if is_enabled == _bench_input:
+		return
+	_bench_input = is_enabled
+	EventBus.bench_input_changed.emit(is_enabled)
 
 
 func _on_modal_ui_changed(is_open: bool) -> void:
 	_modal_count = maxi(_modal_count + (1 if is_open else -1), 0)
+	_apply_input_state()
+
+
+func _on_bench_work_changed(is_active: bool) -> void:
+	_bench_active = is_active
 	_apply_input_state()
 
 

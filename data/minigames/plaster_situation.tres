@@ -56,5 +56,5 @@ script = ExtResource("1_r7hv2")
 id = &"plaster_situation"
 title = "MINIGAME_PLASTER_CHAIN_TITLE"
 instructions = "MINIGAME_PLASTER_CHAIN_INSTRUCTIONS"
-stages = Array[ExtResource("2_7kfdq")]([SubResource("Resource_l6e76"), SubResource("Resource_arf8g"), SubResource("Resource_tl5e8"), SubResource("Resource_2ixym"), SubResource("Resource_c172i")])
+stages = Array[ExtResource("2_7kfdq")]([SubResource("Resource_arf8g"), SubResource("Resource_l6e76"), SubResource("Resource_tl5e8"), SubResource("Resource_2ixym"), SubResource("Resource_c172i")])
 max_quality_penalty = 15

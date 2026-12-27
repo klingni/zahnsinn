@@ -100,6 +100,9 @@ Analoger Weg Schritt für Schritt, fachlich abgestimmt (Zeiser-System, Superhart
 - [x] Gipsplatz: Pulver abwiegen, Wasser abmessen, im Vakuum anrühren, auf dem Rüttler ausgießen (Blasen im Stumpf → neu ausgießen)
 - [x] Nasstrimmer: Modelle trimmen (Sägemodell nur Außenkontur)
 - [x] Neue Stationen im Labor, Azubi darf alle Gipsarbeiten
+- [ ] Handgriffe direkt in 3D am Arbeitsplatz statt als Karte
+  - [x] Probe: Wasser abmessen, Pulver abwiegen (Arbeitsansicht mit eigenen Händen, PC und Handy)
+  - [ ] Anmischen, Ausgießen, Trimmen
 
 ### 6b – Zeiser-Sägemodell
 - [ ] Pinbohrgerät: Löcher in die Zeiser-Platte bohren, 2 Pins pro Segment (vor dem Ausgießen)

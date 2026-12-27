@@ -7,7 +7,6 @@
 script = ExtResource("1_mg")
 id = &"plaster_mix"
 title = "MINIGAME_PLASTER_TITLE"
-instructions = "MINIGAME_PLASTER_INSTRUCTIONS"
 scene = ExtResource("2_mg")
 max_quality_penalty = 15
 default_score = 0.7

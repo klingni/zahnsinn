@@ -1,105 +1,136 @@
 class_name PlasterMixMinigame
-extends Minigame
-## Wasser abmessen: Wasser für die abgewogene Gipsmenge nach Herstellerangabe
-## dosieren. Je länger man die Taste hält, desto schneller läuft es – kurze
-## Stöße sind genauer.
+extends BenchMinigame
+## Wasser abmessen: am Gipsplatz mit der Kanne in den Messzylinder gießen und
+## die Menge an der Skala ablesen. Der rote Ring sitzt auf der Sollmenge nach
+## Herstellerangabe. Je stärker die Kanne kippt, desto schneller läuft es.
 
 ## Toleranz und Nullpunkt relativ zur Wassermenge (bei 21 ml: ±0,8 ml, 0 ab 4,6 ml).
 const TOLERANCE_RATIO: float = 0.04
 const ZERO_RATIO: float = 0.22
-## Messzylinder fasst so viel mehr als nötig.
-const BEAKER_RATIO: float = 1.7
-## Durchfluss in ml/s bei 21 ml Zielmenge: Startwert plus Beschleunigung beim Halten.
-## Bei größeren Mengen läuft es entsprechend schneller.
+## Messzylinder in ml; genommen wird der kleinste, der reichlich Platz lässt.
+const CYLINDER_SIZES: Array[float] = [50.0, 100.0, 250.0]
+const MAX_FILL_RATIO: float = 0.7
+## Durchfluss in ml/s bei ganz gekippter Kanne und 21 ml Zielmenge.
 const REFERENCE_ML: float = 21.0
-const BASE_FLOW: float = 2.0
-const FLOW_ACCELERATION: float = 5.0
-## Zeitlimit in echten Sekunden.
-const TIME_LIMIT: float = 15.0
-const BEAKER_SIZE: Vector2 = Vector2(110, 230)
-const WATER_COLOR: Color = Color(0.45, 0.7, 0.95)
-const TARGET_COLOR: Color = Color(0.3, 0.85, 0.4, 0.45)
-const GLASS_COLOR: Color = Color(0.9, 0.93, 0.97)
-const GLASS_WIDTH: float = 3.0
+const MAX_FLOW: float = 9.0
+const FLOW_EXPONENT: float = 1.6
+## Ab dieser Kippung (0–1) läuft Wasser aus dem Ausguss.
+const POUR_START: float = 0.25
+const TILT_MIN: float = 0.36
+const TILT_DEFAULT: float = 0.55
+const TILT_SPEED: float = 3.5
+const TILT_DEGREES: float = 64.0
+
+const CYLINDER_POSITION: Vector3 = Vector3(-0.02, BENCH_HEIGHT, 0.12)
+## Ausguss über dem Messzylinder.
+const SPOUT_OFFSET: Vector3 = Vector3(0.012, 0.35, 0.0)
+const REST_OFFSET: Vector3 = Vector3(0.075, 0.0, 0.03)
+const LEFT_HAND_Y: float = 0.052
+const EYE: Vector3 = Vector3(0.05, 1.23, 0.95)
+const LOOK_AT: Vector3 = Vector3(0.05, 1.09, 0.12)
+const FOV: float = 47.0
+const WATER_RADIUS: float = BenchProps.CYLINDER_RADIUS - 0.003
+const STREAM_RADIUS: float = 0.0042
+const WATER_SOUND: AudioStream = preload("res://audio/loop_water.wav")
 
 var water_ml: float = 0.0
 var target_ml: float = REFERENCE_ML
-var max_ml: float = REFERENCE_ML * BEAKER_RATIO
-var _pouring: bool = false
-var _hold_time: float = 0.0
-var _time_left: float = TIME_LIMIT
-var _beaker: Control
-var _amount_label: Label
-var _time_label: Label
+## Fassungsvermögen des Messzylinders.
+var max_ml: float = CYLINDER_SIZES[0]
+var _tilt: float = 0.0
+var _tilt_level: float = TILT_DEFAULT
+var _pitcher: Node3D
+var _water: MeshInstance3D
+var _stream: MeshInstance3D
 
 
 func _start() -> void:
 	var gypsum: GypsumData = get_gypsum()
 	target_ml = gypsum.water_ml_per_100g * get_powder_g() / 100.0
-	max_ml = target_ml * BEAKER_RATIO
-	var row: HBoxContainer = MinigameUi.row(self)
-	_beaker = MinigameUi.canvas(row, BEAKER_SIZE + Vector2(20, 20), _draw_beaker)
-	var side: VBoxContainer = MinigameUi.side(row)
-	MinigameUi.text(side, tr("MINIGAME_PLASTER_RECIPE") % [
-		roundi(get_powder_g()), tr(gypsum.display_name),
-		TextFormat.decimal(gypsum.water_ml_per_100g), TextFormat.decimal(target_ml),
+	max_ml = get_cylinder_size(target_ml)
+	view.focus(EYE, LOOK_AT, FOV)
+	overlay.set_task(str(context.get(CONTEXT_STAGE_TEXT, "")), tr("BENCH_WATER_GOAL") % [
+		TextFormat.decimal(target_ml), roundi(get_powder_g()), tr(gypsum.display_name),
 	])
-	_amount_label = MinigameUi.big_text(side)
-	_time_label = MinigameUi.text(side, "")
-	var pour_button: Button = MinigameUi.button(side, tr("MINIGAME_PLASTER_POUR"), Callable())
-	pour_button.button_down.connect(func() -> void: _pouring = true)
-	pour_button.button_up.connect(_stop_pouring)
-	MinigameUi.button(side, tr("MINIGAME_DONE"), mix)
-	_update_labels()
+	overlay.set_action(tr("BENCH_WATER_POUR"), _get_drag_hint())
+	_build_tools()
+	add_loop_sound(WATER_SOUND)
+
+
+static func get_cylinder_size(ml: float) -> float:
+	for capacity: float in CYLINDER_SIZES:
+		if ml <= capacity * MAX_FILL_RATIO:
+			return capacity
+	return CYLINDER_SIZES[-1]
+
+
+func _build_tools() -> void:
+	var cylinder: Node3D = BenchProps.measuring_cylinder(max_ml, target_ml)
+	cylinder.position = CYLINDER_POSITION
+	stage.add_child(cylinder)
+	_water = BenchProps.unit_column(WATER_RADIUS, BenchProps.WATER)
+	_water.position.y = BenchProps.SCALE_ZERO_Y
+	cylinder.add_child(_water)
+	_stream = BenchProps.unit_column(STREAM_RADIUS, BenchProps.WATER)
+	_stream.position = Vector3(SPOUT_OFFSET.x - STREAM_RADIUS, 0.0, 0.0)
+	cylinder.add_child(_stream)
+	var left: BenchHand = BenchHand.create(BenchHand.HandSide.LEFT, BenchProps.CYLINDER_RADIUS + 0.002)
+	left.position.y = LEFT_HAND_Y
+	cylinder.add_child(left)
+	_pitcher = Node3D.new()
+	stage.add_child(_pitcher)
+	_pitcher.add_child(BenchProps.pitcher())
+	var right: BenchHand = BenchHand.create(BenchHand.HandSide.RIGHT, BenchProps.PITCHER_HANDLE_RADIUS)
+	right.position = BenchProps.PITCHER_HANDLE
+	_pitcher.add_child(right)
+	_update_tools()
+
+
+func drag(relative: Vector2) -> void:
+	if _holding:
+		_tilt_level = clampf(_tilt_level + relative.y * DRAG_SENSITIVITY, TILT_MIN, 1.0)
 
 
 func _process(delta: float) -> void:
 	if _done:
 		return
-	_time_left -= delta
-	if _pouring or Input.is_action_pressed("interact"):
-		_hold_time += delta
-		var flow_scale: float = target_ml / REFERENCE_ML
-		pour(delta * (BASE_FLOW + FLOW_ACCELERATION * _hold_time) * flow_scale)
-	else:
-		_hold_time = 0.0
-	if _time_left <= 0.0 or water_ml >= max_ml:
+	_tilt = move_toward(_tilt, _tilt_level if _holding else 0.0, TILT_SPEED * delta)
+	pour(get_flow(_tilt) * delta)
+	_update_tools()
+	if water_ml >= max_ml:
 		mix()
-	_update_labels()
 
 
-func _stop_pouring() -> void:
-	_pouring = false
-	_hold_time = 0.0
+## Durchfluss in ml/s bei dieser Kippung (0–1).
+func get_flow(tilt: float) -> float:
+	var opening: float = clampf((tilt - POUR_START) / (1.0 - POUR_START), 0.0, 1.0)
+	return MAX_FLOW * target_ml / REFERENCE_ML * pow(opening, FLOW_EXPONENT)
+
+
+func _update_tools() -> void:
+	var is_flowing: bool = _tilt > POUR_START
+	var lift: float = 1.0 - smoothstep(0.0, POUR_START, _tilt)
+	_pitcher.position = CYLINDER_POSITION + SPOUT_OFFSET + REST_OFFSET * lift
+	_pitcher.rotation.z = deg_to_rad(TILT_DEGREES) * _tilt
+	var level: float = BenchProps.get_scale_y(water_ml, max_ml)
+	_water.visible = water_ml > 0.0
+	_water.scale.y = maxf(level - BenchProps.SCALE_ZERO_Y, 0.001)
+	_stream.visible = is_flowing
+	_stream.position.y = level
+	_stream.scale.y = maxf(SPOUT_OFFSET.y - level, 0.001)
+	set_loop_playing(is_flowing)
 
 
 ## Wasser zugeben (auch von Tests aufrufbar).
 func pour(ml: float) -> void:
 	water_ml = minf(water_ml + ml, max_ml)
-	_beaker.queue_redraw()
+
+
+func confirm() -> void:
+	if water_ml > 0.0:
+		mix()
 
 
 ## Fertig: bewerten.
 func mix() -> void:
 	_finish(MinigameRules.score_tolerance(water_ml, target_ml, target_ml * TOLERANCE_RATIO, target_ml * ZERO_RATIO))
-
-
-func _update_labels() -> void:
-	_amount_label.text = tr("MINIGAME_PLASTER_AMOUNT") % TextFormat.decimal(water_ml)
-	_time_label.text = tr("MINIGAME_TIME_LEFT") % maxi(ceili(_time_left), 0)
-
-
-func _draw_beaker() -> void:
-	var origin: Vector2 = Vector2(10, 10)
-	var per_ml: float = BEAKER_SIZE.y / max_ml
-	var bottom: float = origin.y + BEAKER_SIZE.y
-	# Zielbereich (Toleranz) als grünes Band
-	var tolerance: float = target_ml * TOLERANCE_RATIO
-	var band_top: float = bottom - (target_ml + tolerance) * per_ml
-	_beaker.draw_rect(Rect2(origin.x, band_top, BEAKER_SIZE.x, 2.0 * tolerance * per_ml), TARGET_COLOR)
-	var water_height: float = water_ml * per_ml
-	_beaker.draw_rect(Rect2(origin.x, bottom - water_height, BEAKER_SIZE.x, water_height), WATER_COLOR)
-	_beaker.draw_polyline(PackedVector2Array([
-		origin, Vector2(origin.x, bottom), Vector2(origin.x + BEAKER_SIZE.x, bottom),
-		Vector2(origin.x + BEAKER_SIZE.x, origin.y),
-	]), GLASS_COLOR, GLASS_WIDTH)

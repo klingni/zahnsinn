@@ -256,10 +256,6 @@ MSG_TOOL_WORN_OUT,"Der Fräser war so verschlissen, dass er gebrochen ist. Neuer
 MILLING_CHANGE_TOOL,Fräser wechseln (%d €) – Verschleiß %d %%
 MINIGAME_TIME_LEFT,Noch %d s
 MINIGAME_PLASTER_TITLE,Wasser abmessen
-MINIGAME_PLASTER_INSTRUCTIONS,"Wasser dosieren: [E] oder den Knopf gedrückt halten. Je länger du hältst, desto schneller läuft es. Dann „Fertig“."
-MINIGAME_PLASTER_RECIPE,"%d g %s. Herstellerangabe: %s ml auf 100 g – also %s ml. Zu viel Wasser macht das Modell weich, zu wenig lässt Blasen und Lücken."
-MINIGAME_PLASTER_AMOUNT,%s ml
-MINIGAME_PLASTER_POUR,Wasser zugeben (halten)
 MINIGAME_NESTING_TITLE,Krone in der Ronde platzieren
 MINIGAME_NESTING_INSTRUCTIONS,Die Krone (Kreis an der Maus) muss ganz in die Ronde passen und darf keine schon gefräste Stelle (grau) berühren. Grün = genug Platz für die Haltestege. Klicken zum Setzen.
 MINIGAME_SHADE_TITLE,Farbnahme
@@ -322,11 +318,6 @@ MINIGAME_STAGE,Schritt %d von %d · %s
 MINIGAME_STAGE_LABEL,%s: %s
 MINIGAME_STAGE_SO_FAR, – bisher %s
 MINIGAME_WEIGH_TITLE,Pulver abwiegen
-MINIGAME_WEIGH_INSTRUCTIONS,"Gips mit der Schaufel auf die Waage geben, dann mit „Nachrieseln“ ([E] halten) fein dosieren. Keine Schaufel ist gleich voll!"
-MINIGAME_WEIGH_TARGET,Ziel: %d g %s
-MINIGAME_WEIGH_SCOOP,Schaufel
-MINIGAME_WEIGH_TRICKLE,Nachrieseln (halten)
-MINIGAME_WEIGH_REMOVE,Etwas zurück
 MINIGAME_VACUUM_TITLE,Im Vakuum anrühren
 MINIGAME_VACUUM_INSTRUCTIONS,"Erst von Hand vorspateln, bis alles Pulver nass ist. Dann Deckel drauf, Vakuum und Rührwerk starten – und im empfohlenen Zeitfenster stoppen. [E] macht jeweils den nächsten Schritt."
 MINIGAME_VACUUM_RECIPE,Herstellerangabe %s: %d–%d s im Vakuum rühren.
@@ -365,3 +356,17 @@ PAUSE_SLIP_TIME,Uhrzeit
 PAUSE_SLIP_MONEY,Kasse
 PAUSE_SLIP_REPUTATION,Ruf
 PAUSE_SLIP_ORDERS,Offene Aufträge
+BENCH_CONFIRM,[F] Fertig
+BENCH_LEAVE,[Q] Vom Tisch weggehen
+BENCH_DRAG_MOUSE,Maus runter: schneller · Maus hoch: feiner
+BENCH_DRAG_TOUCH,Dabei wischen – runter: schneller · hoch: feiner
+BENCH_WATER_GOAL,%s ml Wasser für %d g %s – bis zum roten Ring
+BENCH_WATER_POUR,[E] halten: Wasser eingießen
+BENCH_WEIGH_GOAL,%d g %s abwiegen
+BENCH_WEIGH_SCOOP,[E] Gips schöpfen
+BENCH_WEIGH_TRICKLE,[E] halten: einrieseln lassen
+BENCH_WEIGH_MOVING,Moment …
+BENCH_WEIGH_RETURN,[E] Zu viel! Rest zurück in den Eimer
+BENCH_WEIGH_REMOVE,[E] Zu viel! Etwas zurücknehmen
+TOUCH_DONE,Fertig
+TOUCH_LEAVE,Zurück

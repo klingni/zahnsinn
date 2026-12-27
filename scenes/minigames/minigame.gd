@@ -23,6 +23,11 @@ const CONTEXT_HAS_DIE: String = "has_die"
 const CONTEXT_FAILED: String = "failed"
 const CONTEXT_FAILED_MESSAGE: String = "failed_message"
 
+## Arbeit in 3D: die Station, die gemeinsame Arbeitsansicht und der Text zum Abschnitt.
+const CONTEXT_STATION: String = "station"
+const CONTEXT_BENCH_VIEW: String = "bench_view"
+const CONTEXT_STAGE_TEXT: String = "stage_text"
+
 const DEFAULT_GYPSUM: GypsumData = preload("res://data/materials/die_stone.tres")
 const DEFAULT_POWDER_G: float = 100.0
 

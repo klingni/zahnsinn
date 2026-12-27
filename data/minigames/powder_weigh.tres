@@ -8,6 +8,5 @@
 script = ExtResource("2_uxymi")
 id = &"powder_weigh"
 title = "MINIGAME_WEIGH_TITLE"
-instructions = "MINIGAME_WEIGH_INSTRUCTIONS"
 scene = ExtResource("1_r0of2")
 max_quality_penalty = 10

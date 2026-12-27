@@ -254,6 +254,33 @@ def scanner_loop():
     return seamless(out)
 
 
+def water_loop():
+    """Plätschern: Rauschen mit Blasen in zufälliger Tonhöhe."""
+    lp = LowPass(1400)
+    out = [0.35 * lp(noise()) for _ in range(samples(2.0))]
+    t = 0.0
+    while t < 1.9:
+        freq = random.uniform(420, 1100)
+        start = samples(t)
+        for i in range(samples(0.06)):
+            k = i / RATE
+            if start + i < len(out):
+                out[start + i] += 0.22 * sine(freq * (1.0 + 3.0 * k), k) * env_ad(k, 0.004, 0.018)
+        t += random.uniform(0.02, 0.07)
+    return seamless(out)
+
+
+def powder_loop():
+    """Rieseln: helles, unregelmäßig pulsierendes Rauschen."""
+    low = LowPass(2200)
+    wobble = LowPass(12)
+    out = []
+    for _ in range(samples(2.0)):
+        n = noise()
+        out.append((n - low(n)) * (0.5 + 6.0 * abs(wobble(noise()))))
+    return seamless(out)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     write("click", click(), volume=0.5)
@@ -276,6 +303,8 @@ def main():
     write("loop_grinder", grinder_loop(), loop=True, volume=0.4)
     write("loop_keyboard", keyboard_loop(), loop=True, volume=0.5)
     write("loop_scanner", scanner_loop(), loop=True, volume=0.4)
+    write("loop_water", water_loop(), loop=True, volume=0.5)
+    write("loop_powder", powder_loop(), loop=True, volume=0.25)
 
 
 if __name__ == "__main__":

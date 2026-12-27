@@ -35,12 +35,13 @@ func test_plaster_chain_uses_right_gypsum_per_stage() -> void:
 	assert_almost_eq(water.target_ml, HARD_STONE.water_ml_per_100g, 0.01, "Hartgips: 30 ml auf 100 g")
 	water.pour(water.target_ml)
 	water.mix()
-	var weigh: PowderWeighMinigame = minigame_host().get_game() as PowderWeighMinigame
-	assert_not_null(weigh, "Dann Superhartgips abwiegen")
-	weigh.add_powder(100.0)
-	weigh.done()
 	var die_water: PlasterMixMinigame = minigame_host().get_game() as PlasterMixMinigame
 	assert_almost_eq(die_water.target_ml, DIE_STONE.water_ml_per_100g, 0.01, "Superhartgips: 21 ml")
+	die_water.pour(die_water.target_ml)
+	die_water.mix()
+	var weigh: PowderWeighMinigame = minigame_host().get_game() as PowderWeighMinigame
+	assert_not_null(weigh, "Erst das Wasser, dann das Pulver")
+	assert_eq(weigh.get_gypsum(), DIE_STONE)
 
 
 func test_plaster_too_much_water_costs_quality() -> void:

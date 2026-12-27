@@ -36,6 +36,8 @@ var _roles: Dictionary[int, Role] = {}
 ## Finger → gedrückter Knopf (Aktionsname).
 var _pressed_buttons: Dictionary[int, StringName] = {}
 var _has_target: bool = false
+## Arbeit in 3D: eigene Knöpfe, Wischen dosiert statt umzusehen.
+var _bench_active: bool = false
 ## Lauf-Aktionen, die der Joystick gerade hält (nur diese gibt er wieder frei,
 ## damit die Tastatur unberührt bleibt).
 var _held_moves: Array[StringName] = []
@@ -50,6 +52,7 @@ func _ready() -> void:
 			queue_redraw()
 	)
 	EventBus.settings_changed.connect(_update_visibility)
+	EventBus.bench_input_changed.connect(_on_bench_input_changed)
 	resized.connect(queue_redraw)
 	_update_visibility()
 
@@ -72,7 +75,18 @@ static func replace_key_hints(text: String) -> String:
 
 
 func is_active() -> bool:
-	return visible and player != null and player.input_enabled
+	return visible and _is_wanted()
+
+
+func _is_wanted() -> bool:
+	return player != null and (player.input_enabled or _bench_active)
+
+
+func _on_bench_input_changed(is_enabled: bool) -> void:
+	_release_all()
+	_bench_active = is_enabled
+	_update_visibility()
+	queue_redraw()
 
 
 func _process(_delta: float) -> void:
@@ -80,7 +94,7 @@ func _process(_delta: float) -> void:
 
 
 func _update_visibility() -> void:
-	var show: bool = Settings.is_touch_enabled() and player != null and player.input_enabled
+	var show: bool = Settings.is_touch_enabled() and _is_wanted()
 	if show != visible:
 		visible = show
 		if not show:
@@ -106,7 +120,10 @@ func _input(event: InputEvent) -> void:
 				joystick.drag(drag.position)
 				queue_redraw()
 			Role.LOOK:
-				player.look(drag.relative, LOOK_FACTOR)
+				if _bench_active:
+					EventBus.bench_dragged.emit(drag.relative)
+				else:
+					player.look(drag.relative, LOOK_FACTOR)
 		get_viewport().set_input_as_handled()
 
 
@@ -116,7 +133,7 @@ func _on_touch_down(index: int, position: Vector2) -> void:
 		_roles[index] = Role.BUTTON
 		_pressed_buttons[index] = action
 		_send_action(action, true)
-	elif _in_joystick_zone(position) and not joystick.active:
+	elif not _bench_active and _in_joystick_zone(position) and not joystick.active:
 		_roles[index] = Role.JOYSTICK
 		joystick.press(position)
 	else:
@@ -186,6 +203,12 @@ func _get_buttons() -> Dictionary[StringName, Array]:
 	var area: Vector2 = size
 	var use_center: Vector2 = Vector2(area.x - MARGIN - USE_RADIUS, area.y - MARGIN - USE_RADIUS)
 	var gap: float = USE_RADIUS + SMALL_RADIUS + 12.0
+	if _bench_active:
+		return {
+			&"interact": [use_center, USE_RADIUS, "TOUCH_USE"],
+			&"bench_confirm": [use_center + Vector2(10.0, -gap), SMALL_RADIUS, "TOUCH_DONE"],
+			&"drop": [Vector2(MARGIN + SMALL_RADIUS, area.y - MARGIN - SMALL_RADIUS), SMALL_RADIUS, "TOUCH_LEAVE"],
+		}
 	return {
 		&"interact": [use_center, USE_RADIUS, "TOUCH_USE"],
 		&"drop": [use_center + Vector2(-gap, 18.0), SMALL_RADIUS, "TOUCH_DROP"],
@@ -215,7 +238,7 @@ func _draw() -> void:
 		var radius: float = buttons[action][1]
 		var pressed: bool = _pressed_buttons.values().has(action)
 		var fill: Color = FILL_PRESSED if pressed else FILL
-		if action == &"interact" and _has_target and not pressed:
+		if action == &"interact" and (_has_target or _bench_active) and not pressed:
 			fill = FILL_TARGET
 		draw_circle(center, radius, fill)
 		draw_arc(center, radius, 0.0, TAU, 32, OUTLINE, 2.0, true)
@@ -227,7 +250,7 @@ func _draw() -> void:
 		draw_circle(joystick.center, JOYSTICK_RADIUS, FILL)
 		draw_arc(joystick.center, JOYSTICK_RADIUS, 0.0, TAU, 32, OUTLINE, 2.0, true)
 		draw_circle(joystick.knob, JOYSTICK_RADIUS * 0.4, Color(1, 1, 1, 0.5))
-	else:
+	elif not _bench_active:
 		# Hinweis, wo der Joystick liegt
 		var hint_center: Vector2 = Vector2(MARGIN + JOYSTICK_RADIUS, size.y - MARGIN - JOYSTICK_RADIUS)
 		draw_arc(hint_center, JOYSTICK_RADIUS, 0.0, TAU, 32, Color(1, 1, 1, 0.25), 2.0, true)

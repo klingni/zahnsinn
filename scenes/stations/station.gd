@@ -29,6 +29,8 @@ const NO_MINIGAME: float = -2.0
 @export var required_upgrade: UpgradeData
 ## Abstand der Werkstück-Plätze entlang der lokalen X-Achse des `SlotAnchor`.
 @export var slot_spacing: float = 0.28
+## Werkzeuge auf dem Tisch, die beim Arbeiten in 3D durch bewegliche ersetzt werden.
+@export var bench_tools: Node3D
 
 var processor: StationProcessor
 var work_site: WorkSite
@@ -235,12 +237,20 @@ func _play_minigame(
 	if not GameState.minigames_enabled:
 		on_score.call(NO_MINIGAME)
 		return
+	context[Minigame.CONTEXT_STATION] = self
 	EventBus.minigame_requested.emit(minigame, context, func(score: float) -> void:
 		if score >= 0.0:
 			on_score.call(score)
 		elif cancel_as_default:
 			on_score.call(NO_MINIGAME)
 	)
+
+
+## Der Spieler arbeitet in 3D an dieser Station: Tisch für die Werkzeuge frei machen.
+func set_bench_mode(is_active: bool) -> void:
+	_slot_anchor.visible = not is_active
+	if bench_tools != null:
+		bench_tools.visible = not is_active
 
 
 ## Darf das Werkstück nach Menü oder Minispiel noch eingelegt werden?

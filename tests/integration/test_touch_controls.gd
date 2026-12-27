@@ -95,3 +95,27 @@ func test_mouse_clicks_do_not_interact_in_touch_mode() -> void:
 	player._current_interactable = intake.get_node("Interactable") as Interactable
 	player._unhandled_input(click)
 	assert_false(intake.processor.jobs.size() > 0, "Ein Tipp ins Bild darf nichts auslösen")
+
+
+func test_bench_buttons_and_swipe_for_dosing() -> void:
+	add_waiting_order("A2", false, null, true)
+	take_scan()
+	process_held_at(station("DisinfectionStation"))
+	station("PlasterStation").interact(player)
+	var water: PlasterMixMinigame = minigame_host().get_game() as PlasterMixMinigame
+	assert_true(touch().is_active(), "Knöpfe bleiben beim Arbeiten sichtbar")
+	assert_true(touch()._get_buttons().has(&"bench_confirm"))
+	water.set_holding(true)
+	var tilt: float = water._tilt_level
+	var spot: Vector2 = touch().size * 0.5
+	var direction: float = player.rotation.y
+	finger(1, spot, true)
+	swipe(1, spot + Vector2(0, 60), Vector2(0, 60))
+	finger(1, spot, false)
+	assert_gt(water._tilt_level, tilt, "Wischen kippt die Kanne stärker")
+	assert_eq(player.rotation.y, direction, "Blickrichtung bleibt")
+	EventBus.modal_ui_changed.emit(true)
+	assert_false(touch().is_active(), "Unter einem Fenster keine Touch-Knöpfe")
+	EventBus.modal_ui_changed.emit(false)
+	minigame_host()._close(MinigameHost.CANCELLED)
+	assert_false(touch()._get_buttons().has(&"bench_confirm"))

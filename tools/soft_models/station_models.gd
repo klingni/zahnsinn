@@ -275,13 +275,20 @@ static func plaster() -> SoftMeshBuilder:
 		b.contact(Vector2(0.18, 0.14), 0.05, Vector3(spot.x, h + 0.003, spot.y), 0.4)
 	_sack(b, _at(-0.45, h, -0.2, Vector3(0, 12, 0)), YELLOW)
 	_sack(b, _at(-0.19, h, -0.21, Vector3(0, -8, 0)).scaled_local(Vector3.ONE * 0.88), SKY)
-	_measuring_cylinder(b, _at(-0.03, h, -0.2))
 	_mixer(b, _at(0.47, h, -0.19, Vector3(0, -8, 0)))
 	_vibrator(b, _at(0.19, h, -0.14, Vector3(0, -4, 0)))
-	_scale(b, _at(0.45, h, 0.17, Vector3(0, -10, 0)))
 	# Gipskleckse: ohne die ist es kein Gipsplatz
 	for blob: Vector3 in [Vector3(0.24, 0.021, 0.16), Vector3(0.29, 0.013, 0.2), Vector3(-0.05, 0.018, 0.27), Vector3(-0.33, 0.012, -0.05)]:
 		b.ball(Vector3(blob.y, 0.005, blob.y * 0.8), _at(blob.x, h, blob.z), SoftParts.PLASTER, SoftParts.MATTE, 8, 0.0)
+	return b
+
+
+## Lose Werkzeuge des Gipsplatzes – beim Arbeiten in 3D werden sie ausgeblendet.
+static func plaster_tools() -> SoftMeshBuilder:
+	var b: SoftMeshBuilder = SoftMeshBuilder.new()
+	var h: float = SoftParts.BENCH_HEIGHT
+	_measuring_cylinder(b, _at(-0.03, h, -0.2))
+	_scale(b, _at(0.45, h, 0.17, Vector3(0, -10, 0)))
 	return b
 
 

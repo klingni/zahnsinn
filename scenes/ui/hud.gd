@@ -25,6 +25,8 @@ const POP_SECONDS: float = 0.35
 @onready var _prompt_text: Label = %PromptText
 @onready var _prompt_info: Label = %PromptInfo
 @onready var _hand_label: Label = %HandLabel
+@onready var _crosshair: Control = %Crosshair
+@onready var _hand_pill: Control = %HandPill
 @onready var _notifications: VBoxContainer = %Notifications
 
 var _action_cap: PanelContainer
@@ -35,6 +37,7 @@ func _ready() -> void:
 	_action_cap = _add_cap(_action_row)
 	_info_cap = _add_cap(_info_row)
 	EventBus.day_started.connect(_on_day_started)
+	EventBus.bench_work_changed.connect(_on_bench_work_changed)
 	EventBus.time_advanced.connect(func(_minutes: float) -> void: _update_time())
 	EventBus.money_changed.connect(_on_money_changed)
 	EventBus.reputation_changed.connect(_on_reputation_changed)
@@ -106,6 +109,12 @@ func _pop(pill: Control) -> void:
 	var tween: Tween = pill.create_tween()
 	tween.tween_property(pill, "scale", Vector2.ONE, POP_SECONDS).from(Vector2.ONE * POP_SCALE) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Beim Arbeiten in 3D stören Fadenkreuz und Handanzeige.
+func _on_bench_work_changed(is_active: bool) -> void:
+	_crosshair.visible = not is_active
+	_hand_pill.visible = not is_active
 
 
 func _on_held_workpiece_changed(workpiece: Workpiece) -> void:

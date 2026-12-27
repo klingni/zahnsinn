@@ -68,5 +68,11 @@ signal material_selection_requested(materials: Array[MaterialData], order_shade:
 signal minigame_requested(data: MinigameData, context: Dictionary, on_finished: Callable)
 ## Ein modales Menü wurde geöffnet/geschlossen (Maus freigeben, Spieler anhalten).
 signal modal_ui_changed(is_open: bool)
+## Der Spieler beugt sich über einen Arbeitsplatz (Handgriffe in 3D) oder richtet sich wieder auf.
+signal bench_work_changed(is_active: bool)
+## Nimmt der Arbeitsplatz gerade Eingaben an? (Nein, solange z. B. der Tagesabschluss darüberliegt.)
+signal bench_input_changed(is_enabled: bool)
+## Wischen auf dem Touchscreen während der Arbeit in 3D (Pixel).
+signal bench_dragged(relative: Vector2)
 
 @warning_ignore_restore("unused_signal")

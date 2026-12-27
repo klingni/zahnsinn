@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/models/meshes/annex_blocker_model.res" id="1_d6pqt"]
+
+[node name="AnnexBlockerModel" type="Node3D" unique_id=593478143]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1840121448]
+cast_shadow = 0
+mesh = ExtResource("1_d6pqt")

@@ -11,7 +11,7 @@
 
 ## Grafik, Sound, Schriften
 
-Keine fremden Assets. Modelle aus Godot-Primitiven, `icon.svg` selbst gezeichnet.
-Runde Modelle entstehen mit `tools/build_soft_models.gd`, Texturen mit `tools/build_textures.py`, die Symbole unter
+Keine fremden Assets. `icon.svg` selbst gezeichnet.
+Alle Modelle entstehen mit `tools/build_soft_models.gd`, Texturen mit `tools/build_textures.py`, die Symbole unter
 `textures/ui/` sind selbst gezeichnet.
 Alle Geräusche unter `audio/` sind synthetisch erzeugt mit `tools/generate_sounds.py` (gehören zum Projekt).

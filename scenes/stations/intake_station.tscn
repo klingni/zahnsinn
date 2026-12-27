@@ -27,6 +27,6 @@ shape = SubResource("shape_body")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, 0.12)
 
 [node name="Display" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, -0.44)
 
 [node name="Model" parent="." instance=ExtResource("model")]

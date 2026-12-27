@@ -2,8 +2,8 @@
 
 [ext_resource type="ArrayMesh" path="res://scenes/models/meshes/ceiling_lamp_model.res" id="1_nyjcg"]
 
-[node name="CeilingLampModel" type="Node3D" unique_id=392217905]
+[node name="CeilingLampModel" type="Node3D" unique_id=1925840983]
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=377231073]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1252849733]
 cast_shadow = 0
 mesh = ExtResource("1_nyjcg")

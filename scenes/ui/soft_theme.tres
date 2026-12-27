@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="FontVariation" path="res://scenes/ui/font_bold.tres" id="bold"]
+[ext_resource type="FontVariation" path="res://scenes/ui/font_heavy.tres" id="heavy"]
 [ext_resource type="Texture2D" path="res://textures/ui/icon_arrow_down.svg" id="arrow"]
 [ext_resource type="Texture2D" path="res://textures/ui/toggle_on.svg" id="on"]
 [ext_resource type="Texture2D" path="res://textures/ui/toggle_off.svg" id="off"]
@@ -290,15 +292,8 @@ content_margin_bottom = 4.0
 color = Color(0.42, 0.76, 0.67, 0.55)
 thickness = 2
 
-[sub_resource type="FontVariation" id="bold"]
-variation_embolden = 0.55
-
-[sub_resource type="FontVariation" id="heavy"]
-variation_embolden = 1.1
-spacing_glyph = 1
-
 [resource]
-default_font = SubResource("bold")
+default_font = ExtResource("bold")
 default_font_size = 18
 Button/colors/font_color = Color(0.13, 0.27, 0.31, 1)
 Button/colors/font_hover_color = Color(0.13, 0.27, 0.31, 1)
@@ -335,7 +330,7 @@ OptionButton/styles/focus = SubResource("focus")
 MainButton/base_type = &"Button"
 MainButton/font_sizes/font_size = 24
 MainButton/constants/icon_max_width = 26
-MainButton/fonts/font = SubResource("heavy")
+MainButton/fonts/font = ExtResource("heavy")
 MainButton/colors/font_color = Color(1, 1, 0.97, 1)
 MainButton/colors/font_hover_color = Color(1, 1, 0.97, 1)
 MainButton/colors/font_pressed_color = Color(1, 1, 0.97, 1)
@@ -387,16 +382,16 @@ ClipHole/styles/panel = SubResource("clip_hole")
 StampLabel/base_type = &"Label"
 StampLabel/colors/font_color = Color(0.87, 0.33, 0.38, 1)
 StampLabel/font_sizes/font_size = 38
-StampLabel/fonts/font = SubResource("heavy")
+StampLabel/fonts/font = ExtResource("heavy")
 StampLabel/styles/normal = SubResource("stamp")
 SlipTitle/base_type = &"Label"
 SlipTitle/colors/font_color = Color(0.15, 0.45, 0.42, 1)
 SlipTitle/font_sizes/font_size = 24
-SlipTitle/fonts/font = SubResource("heavy")
+SlipTitle/fonts/font = ExtResource("heavy")
 SlipValue/base_type = &"Label"
 SlipValue/colors/font_color = Color(0.15, 0.45, 0.42, 1)
 SlipValue/font_sizes/font_size = 20
-SlipValue/fonts/font = SubResource("heavy")
+SlipValue/fonts/font = ExtResource("heavy")
 HintLabel/base_type = &"Label"
 HintLabel/colors/font_color = Color(0.4, 0.42, 0.42, 1)
 HintLabel/font_sizes/font_size = 14

@@ -2,6 +2,7 @@ class_name SoftMeshBuilder
 extends RefCounted
 ## Baukasten für runde, weich schattierte Low-Poly-Modelle.
 ##
+## Wird von den Generatoren in `tools/` und zur Laufzeit für Werkstücke benutzt.
 ## Alle Teile eines Modells landen in EINEM Mesh mit einer Oberfläche je
 ## Materialart – die Farben stecken in den Eckpunkten. Das spart Zeichenaufrufe
 ## und hält das Spiel im Browser flüssig. Zur Unterkante hin wird jedes Teil
@@ -93,6 +94,49 @@ func ball(radii: Vector3, at: Transform3D, color: Color, kind: StringName = MATT
 		var a: float = -PI * 0.5 + PI * i / rings
 		profile.append(Vector2(cos(a), sin(a)))
 	lathe(profile, at * Transform3D(Basis.from_scale(radii), Vector3.ZERO), color, kind, sides, shade)
+
+
+## Flache Vorderseite mit runden Ecken (Richtung +Z), z. B. für Balken.
+func plate(size: Vector3, radius: float, color: Color = Color.WHITE, kind: StringName = GLOW, corner_steps: int = 6) -> void:
+	var tool: SurfaceTool = _get_surface(kind)
+	var inner: Vector2 = Vector2(size.x, size.y) * 0.5 - Vector2.ONE * radius
+	var ring: PackedVector3Array = PackedVector3Array()
+	for corner: int in 4:
+		var center: Vector2 = inner * [Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)][corner]
+		for step: int in corner_steps + 1:
+			var angle: float = PI * 0.5 * (corner + float(step) / corner_steps)
+			ring.append(Vector3(center.x + cos(angle) * radius, center.y + sin(angle) * radius, size.z * 0.5))
+	var middle: Vector3 = Vector3(0, 0, size.z * 0.5)
+	for i: int in ring.size():
+		_triangle(tool, [middle, ring[i], ring[(i + 1) % ring.size()]], [Vector3.BACK, Vector3.BACK, Vector3.BACK], [color, color, color])
+
+
+## Rohr entlang eines Pfades mit runden Enden (Schläuche, Henkel, Schienen).
+func tube(path: PackedVector3Array, radius: float, at: Transform3D, color: Color, kind: StringName = MATTE,
+		sides: int = 10, shade: float = 0.0) -> void:
+	var points: Array[Vector3] = []
+	var normals: Array[Vector3] = []
+	var last: int = path.size() - 1
+	var side: Vector3 = Vector3.ZERO
+	var low: float = INF
+	var high: float = -INF
+	for i: int in path.size():
+		var along: Vector3 = (path[mini(i + 1, last)] - path[maxi(i - 1, 0)]).normalized()
+		# Querrichtung mitführen, damit sich das Rohr nicht verdreht
+		if side == Vector3.ZERO:
+			side = along.cross(Vector3.UP if absf(along.y) < 0.9 else Vector3.RIGHT)
+		side = (side - along * side.dot(along)).normalized()
+		var up: Vector3 = along.cross(side)
+		for s: int in sides + 1:
+			var angle: float = TAU * s / sides
+			var out: Vector3 = side * cos(angle) + up * sin(angle)
+			points.append(path[i] + out * radius)
+			normals.append(out)
+		low = minf(low, path[i].y - radius)
+		high = maxf(high, path[i].y + radius)
+	_grid(points, normals, sides + 1, path.size(), at, color, kind, shade, low, high)
+	for end: int in [0, last]:
+		ball(Vector3.ONE * radius, at * Transform3D(Basis.IDENTITY, path[end]), color, kind, maxi(sides - 2, 6), shade)
 
 
 ## Weicher Kontaktschatten auf einer waagerechten Fläche (y = Höhe).

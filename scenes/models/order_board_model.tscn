@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/models/meshes/order_board_model.res" id="1_dhhtv"]
+
+[node name="OrderBoardModel" type="Node3D" unique_id=1620719766]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1225906946]
+cast_shadow = 0
+mesh = ExtResource("1_dhhtv")

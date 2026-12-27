@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/models/meshes/door_model.res" id="1_jda2u"]
+
+[node name="DoorModel" type="Node3D" unique_id=1946920756]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=829233625]
+cast_shadow = 0
+mesh = ExtResource("1_jda2u")

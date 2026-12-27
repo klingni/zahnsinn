@@ -289,7 +289,7 @@ TUTORIAL_STEP_SINTERING,"Ab in den Sinterofen! Bei rund 1.500 °C wird das Zirko
 TUTORIAL_STEP_GLAZING,"Gesintert! Jetzt bekommt die Krone Charakter: Am Malplatz wird sie bemalt und glasiert, danach folgt der Glanzbrand im Keramikofen."
 TUTORIAL_STEP_SHIPPING,"Fast geschafft. Bring die Krone zu Kontrolle & Versand: Passung, Kontakte und Farbe prüfen, verpacken, Lieferschein dazu – und ab zur Praxis. Dafür gibt es Geld und Ruf."
 TUTORIAL_STEP_DONE,"Deine erste Krone ist unterwegs – stark! Ab morgen kommen mehr Aufträge, manche als Eilauftrag per Telefon. Nach Feierabend kannst du im Shop Geräte, Ausbauten und Mitarbeiter kaufen. Bis dahin: Ich trink jetzt erst mal einen Kaffee."
-TUTORIAL_SKIP_HINT,Pause → Anleitung beenden
+TUTORIAL_SKIP_HINT,Pause: Anleitung beenden
 PAUSE_SKIP_TUTORIAL,Anleitung beenden
 MENU_TUTORIAL,Mit Anleitung (geführter erster Tag)
 LAB_COFFEE_SIGN,Koffein-Tankstelle\n(wichtigster Werkstoff im Labor)
@@ -344,8 +344,8 @@ MINIGAME_POUR_VIB_STRONG,Stark
 MINIGAME_POUR_DIE,Stumpf
 MINIGAME_TRIM_TITLE,Außenkontur trimmen
 MINIGAME_TRIM_INSTRUCTIONS,Modell drehen (Knöpfe oder A/D) und an die Scheibe drücken ([E] halten). Überstände bis zur grünen Linie weg – nicht über die rote Grenze!
-MINIGAME_TRIM_LEFT,◀ Drehen
-MINIGAME_TRIM_RIGHT,Drehen ▶
+MINIGAME_TRIM_LEFT,« Drehen
+MINIGAME_TRIM_RIGHT,Drehen »
 MINIGAME_TRIM_PRESS,Andrücken (halten)
 MINIGAME_PLASTER_CHAIN_TITLE,Gips anmischen und ausgießen
 MINIGAME_PLASTER_CHAIN_INSTRUCTIONS,

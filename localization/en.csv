@@ -289,7 +289,7 @@ TUTORIAL_STEP_SINTERING,"Into the sintering furnace! At about 1,500 °C the zirc
 TUTORIAL_STEP_GLAZING,"Sintered! Now the crown gets some character: at the staining bench it is stained and glazed, followed by the glaze firing in the ceramic furnace."
 TUTORIAL_STEP_SHIPPING,"Almost done. Bring the crown to quality check & shipping: check fit, contacts and shade, pack it, add the delivery note – and off it goes to the practice. That earns you money and reputation."
 TUTORIAL_STEP_DONE,"Your first crown is on its way – great job! From tomorrow more orders will come in, some as rush orders by phone. After closing time you can buy machines, upgrades and staff in the shop. Until then: I'm off to get a coffee."
-TUTORIAL_SKIP_HINT,Pause → end tutorial
+TUTORIAL_SKIP_HINT,Pause: end tutorial
 PAUSE_SKIP_TUTORIAL,End tutorial
 MENU_TUTORIAL,With tutorial (guided first day)
 LAB_COFFEE_SIGN,Caffeine station\n(the lab's most important material)
@@ -344,8 +344,8 @@ MINIGAME_POUR_VIB_STRONG,Strong
 MINIGAME_POUR_DIE,Die
 MINIGAME_TRIM_TITLE,Trim outer contour
 MINIGAME_TRIM_INSTRUCTIONS,Turn the model (buttons or A/D) and press it against the wheel (hold [E]). Remove excess down to the green line – never past the red limit!
-MINIGAME_TRIM_LEFT,◀ Turn
-MINIGAME_TRIM_RIGHT,Turn ▶
+MINIGAME_TRIM_LEFT,« Turn
+MINIGAME_TRIM_RIGHT,Turn »
 MINIGAME_TRIM_PRESS,Press (hold)
 MINIGAME_PLASTER_CHAIN_TITLE,Mix and pour stone
 MINIGAME_PLASTER_CHAIN_INSTRUCTIONS,

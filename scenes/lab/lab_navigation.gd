@@ -24,4 +24,7 @@ func request_bake() -> void:
 
 func _bake() -> void:
 	_bake_pending = false
+	# Beim Wechsel vom Hauptmenü ins Spiel ist das alte Labor schon entfernt.
+	if not is_inside_tree():
+		return
 	bake_navigation_mesh(false)

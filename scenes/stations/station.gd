@@ -283,7 +283,7 @@ func _on_step_failed(step: StationData, context: Dictionary) -> void:
 	_charge_materials(step)
 	var message: String = str(context.get(Minigame.CONTEXT_FAILED_MESSAGE, "MSG_STEP_FAILED"))
 	EventBus.notification_posted.emit(tr(message))
-	EventBus.sound_requested.emit(&"error")
+	EventBus.sound_requested.emit(&"complaint")
 
 
 ## Interaktion mit leeren Händen, wenn nichts zum Entnehmen bereitliegt.

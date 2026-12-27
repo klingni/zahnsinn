@@ -1,6 +1,6 @@
 extends Control
 ## Hauptmenü: Weiterspielen (falls ein Spielstand existiert), Neues Spiel,
-## Einstellungen, Beenden.
+## Einstellungen, Beenden. Im Hintergrund steht das echte Labor.
 
 const GAME_SCENE: String = "res://scenes/game.tscn"
 
@@ -20,6 +20,9 @@ func _ready() -> void:
 	var has_save: bool = SaveManager.has_save()
 	_continue_button.visible = has_save
 	_new_game_hint.visible = has_save
+	if not has_save:
+		_new_game_button.theme_type_variation = &"MainButton"
+		_new_game_button.icon = _continue_button.icon
 	if has_save:
 		_continue_button.text = tr("MENU_CONTINUE") % SaveManager.get_saved_day()
 	_continue_button.pressed.connect(_on_continue_pressed)

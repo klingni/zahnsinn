@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/orders_panel.gd" id="1_script"]
 
@@ -6,37 +6,42 @@
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -380.0
+offset_left = -420.0
 offset_top = 70.0
-offset_right = 380.0
+offset_right = 420.0
 offset_bottom = 120.0
 grow_horizontal = 2
 mouse_filter = 2
+theme_type_variation = &"Board"
 script = ExtResource("1_script")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="Content" type="VBoxContainer" parent="Margin"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Title" type="Label" parent="Margin/Content"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "ORDERS_TITLE"
-
-[node name="OrderList" type="Label" parent="Margin/Content"]
+[node name="Header" type="HBoxContainer" parent="Content"]
 unique_name_in_owner = true
 layout_mode = 2
-autowrap_mode = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="Hint" type="Label" parent="Margin/Content"]
+[node name="Title" type="Label" parent="Content/Header"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 15
-text = "ORDERS_HINT"
+size_flags_horizontal = 3
+theme_type_variation = &"DialogTitle"
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+text = "ORDERS_TITLE"
+
+[node name="Empty" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ORDERS_EMPTY"
+
+[node name="Notes" type="GridContainer" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3

@@ -12,25 +12,33 @@ const FDI_LOWER_JAW: int = 2
 static func format_line(
 	order: Order, current_day: int, current_absolute_minute: int, line_key: String = "ORDER_LINE"
 ) -> String:
-	var status: String
-	if order.status == Order.Status.WAITING:
-		status = TranslationServer.translate("STATUS_WAITING_FOR_INTAKE")
-	else:
+	return TranslationServer.translate(line_key) % [
+		order.id,
+		get_tags(order) + TranslationServer.translate(order.practice.display_name),
+		describe_work(order),
+		format_deadline(order.deadline, current_day),
+		get_status(order, current_absolute_minute),
+	]
+
+
+## Bearbeitungsstand, z. B. „Gefräst“, bei Verspätung mit Hinweis.
+static func get_status(order: Order, current_absolute_minute: int) -> String:
+	var status: String = TranslationServer.translate("STATUS_WAITING_FOR_INTAKE")
+	if order.status != Order.Status.WAITING:
 		status = TranslationServer.translate(Workpiece.get_state_key(order.workpiece_state))
 	if order.is_late_at(current_absolute_minute):
 		status += " – " + TranslationServer.translate("ORDER_LATE")
+	return status
+
+
+## Vorangestellte Kennzeichen für Eilaufträge und Neuanfertigungen.
+static func get_tags(order: Order) -> String:
 	var tags: String = ""
 	if order.is_rush:
 		tags += TranslationServer.translate("ORDER_TAG_RUSH")
 	if order.is_remake:
 		tags += TranslationServer.translate("ORDER_TAG_REMAKE")
-	return TranslationServer.translate(line_key) % [
-		order.id,
-		tags + TranslationServer.translate(order.practice.display_name),
-		describe_work(order),
-		format_deadline(order.deadline, current_day),
-		status,
-	]
+	return tags
 
 
 ## Was zu tun ist, z. B. „Zirkonkrone · Zahn 36 · A2 · Abdruck“.

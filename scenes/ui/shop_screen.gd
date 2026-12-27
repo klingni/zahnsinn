@@ -6,10 +6,7 @@ signal next_day_requested
 
 const CONTENT: ContentData = preload("res://data/content.tres")
 const ROW_SEPARATION: int = 12
-const DESCRIPTION_FONT_SIZE: int = 15
-const HEADER_FONT_SIZE: int = 19
 const BUTTON_MIN_WIDTH: float = 200.0
-const HEADER_COLOR: Color = Color(1, 0.92, 0.6)
 
 @onready var _money: Label = %Money
 @onready var _tabs: TabContainer = %Tabs
@@ -92,7 +89,11 @@ func _make_row(title_text: String, description_text: String, button: Button) -> 
 		texts.add_child(_make_description(description_text))
 	row.add_child(texts)
 	row.add_child(button)
-	return row
+	var card: PanelContainer = PanelContainer.new()
+	card.theme_type_variation = &"Card"
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_child(row)
+	return card
 
 
 func _make_button(text: String) -> Button:
@@ -106,8 +107,7 @@ func _make_button(text: String) -> Button:
 func _make_header(text: String) -> Label:
 	var label: Label = Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", HEADER_FONT_SIZE)
-	label.add_theme_color_override("font_color", HEADER_COLOR)
+	label.theme_type_variation = &"AccentLabel"
 	return label
 
 
@@ -116,7 +116,7 @@ func _make_description(text: String) -> Label:
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.x = 1.0
-	label.add_theme_font_size_override("font_size", DESCRIPTION_FONT_SIZE)
+	label.theme_type_variation = &"SmallLabel"
 	return label
 
 

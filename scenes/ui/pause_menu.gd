@@ -11,6 +11,7 @@ const POP_SCALE: float = 0.92
 const POP_SECONDS: float = 0.22
 
 @onready var _center: Control = %Center
+@onready var _controls: HFlowContainer = %Controls
 @onready var _slip_day: Label = %SlipDay
 @onready var _slip_time: Label = %SlipTime
 @onready var _slip_money: Label = %SlipMoney
@@ -30,6 +31,7 @@ const POP_SECONDS: float = 0.22
 
 func _ready() -> void:
 	visible = false
+	KeyHint.fill_overview(_controls, tr("PAUSE_CONTROLS"))
 	_resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	_quit_button.pressed.connect(func() -> void: get_tree().quit())
 	_main_menu_button.pressed.connect(func() -> void: main_menu_requested.emit())

@@ -9,10 +9,11 @@ const CONTENT: ContentData = preload("res://data/content.tres")
 const ARROW_HEIGHT: float = 2.45
 const BOB_AMPLITUDE: float = 0.1
 const BOB_SPEED: float = 3.0
-const ARROW_COLOR: Color = Color(1.0, 0.82, 0.1)
+const ARROW_COLOR: Color = Color(1.0, 0.77, 0.3)
+const ARROW_EDGE_COLOR: Color = Color(0.95, 0.5, 0.52)
 const PANEL_WIDTH: float = 420.0
 ## Lage des Hinweises: links unter der HUD-Leiste (rechts oben stehen die Meldungen).
-const PANEL_TOP: float = 56.0
+const PANEL_TOP: float = 64.0
 const PANEL_LEFT: float = 10.0
 
 var _progress: TutorialProgress
@@ -110,28 +111,14 @@ func _build_arrow() -> void:
 	_arrow = Node3D.new()
 	_arrow.top_level = true
 	add_child(_arrow)
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = ARROW_COLOR
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var tip: MeshInstance3D = MeshInstance3D.new()
-	var cone: CylinderMesh = CylinderMesh.new()
-	cone.top_radius = 0.18
-	cone.bottom_radius = 0.0
-	cone.height = 0.3
-	cone.radial_segments = 8
-	cone.material = material
-	tip.mesh = cone
-	_arrow.add_child(tip)
-	var shaft: MeshInstance3D = MeshInstance3D.new()
-	var shaft_mesh: CylinderMesh = CylinderMesh.new()
-	shaft_mesh.top_radius = 0.06
-	shaft_mesh.bottom_radius = 0.06
-	shaft_mesh.height = 0.3
-	shaft_mesh.radial_segments = 8
-	shaft_mesh.material = material
-	shaft.mesh = shaft_mesh
-	shaft.position = Vector3(0.0, 0.3, 0.0)
-	_arrow.add_child(shaft)
+	var builder: SoftMeshBuilder = SoftMeshBuilder.new()
+	builder.lathe(PackedVector2Array([Vector2(0, -0.16), Vector2(0.03, -0.145), Vector2(0.19, 0.08), Vector2(0.185, 0.115),
+		Vector2(0.16, 0.13), Vector2(0, 0.13)]), Transform3D.IDENTITY, ARROW_COLOR, SoftMeshBuilder.GLOSS)
+	builder.cylinder(0.075, 0.075, 0.26, 0.03, Transform3D(Basis.IDENTITY, Vector3(0, 0.12, 0)), ARROW_COLOR, SoftMeshBuilder.GLOSS)
+	builder.cylinder(0.085, 0.085, 0.05, 0.02, Transform3D(Basis.IDENTITY, Vector3(0, 0.27, 0)), ARROW_EDGE_COLOR, SoftMeshBuilder.GLOSS)
+	var arrow_mesh: MeshInstance3D = MeshInstance3D.new()
+	arrow_mesh.mesh = builder.commit()
+	_arrow.add_child(arrow_mesh)
 	_arrow.visible = false
 
 
@@ -152,7 +139,7 @@ func _build_panel() -> void:
 	var content: VBoxContainer = VBoxContainer.new()
 	margin.add_child(content)
 	_title = Label.new()
-	_title.add_theme_color_override("font_color", ARROW_COLOR)
+	_title.theme_type_variation = &"AccentLabel"
 	content.add_child(_title)
 	_text = Label.new()
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -160,7 +147,6 @@ func _build_panel() -> void:
 	content.add_child(_text)
 	var hint: Label = Label.new()
 	hint.text = "TUTORIAL_SKIP_HINT"
-	hint.add_theme_font_size_override("font_size", 13)
-	hint.modulate = Color(1, 1, 1, 0.6)
+	hint.theme_type_variation = &"HintLabel"
 	content.add_child(hint)
 	_layer.visible = false

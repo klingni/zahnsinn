@@ -21,9 +21,10 @@ const MARGIN: float = 24.0
 const USE_RADIUS: float = 64.0
 const SMALL_RADIUS: float = 38.0
 const TOP_BUTTON_RADIUS: float = 30.0
-const FILL: Color = Color(0.1, 0.12, 0.15, 0.45)
-const FILL_PRESSED: Color = Color(0.95, 0.8, 0.2, 0.6)
-const OUTLINE: Color = Color(1, 1, 1, 0.55)
+const FILL: Color = Color(0.1, 0.22, 0.26, 0.6)
+const FILL_PRESSED: Color = Color(0.98, 0.78, 0.36, 0.75)
+const FILL_TARGET: Color = Color(0.31, 0.72, 0.62, 0.8)
+const OUTLINE: Color = Color(1.0, 0.98, 0.93, 0.7)
 const FONT_SIZE: int = 15
 const PORTRAIT_FONT_SIZE: int = 26
 
@@ -215,7 +216,7 @@ func _draw() -> void:
 		var pressed: bool = _pressed_buttons.values().has(action)
 		var fill: Color = FILL_PRESSED if pressed else FILL
 		if action == &"interact" and _has_target and not pressed:
-			fill = Color(0.2, 0.55, 0.3, 0.6)
+			fill = FILL_TARGET
 		draw_circle(center, radius, fill)
 		draw_arc(center, radius, 0.0, TAU, 32, OUTLINE, 2.0, true)
 		var label: String = tr(buttons[action][2])

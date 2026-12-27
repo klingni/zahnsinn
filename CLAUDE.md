@@ -114,8 +114,9 @@ HUD (Uhrzeit, Tag, Geld, Ruf, Hand-Inhalt, Interaktionshinweis), Auftragstafel a
 
 ## Grafik
 
-- **Low-Poly.** Zunächst nur Platzhalter aus Godot-Primitiven (Boxen, Zylinder) mit einfarbigen Materialien und deutlicher Farbcodierung je Station.
-- Später: eigene Low-Poly-Modelle oder CC0-Assets (z. B. Kenney). Externe Assets immer mit Lizenz in `CREDITS.md` vermerken.
+- **Rund, warm und fröhlich.** Weiche Low-Poly-Modelle mit Eckpunktfarben aus dem Baukasten `SoftMeshBuilder`; Generatoren in `tools/` (`build_soft_models.gd`, `build_textures.py`). Farbwelt: Mint, Creme, Zahnfleischrosa, Honigholz, Petrol.
+- Oberfläche über das Projekt-Theme `scenes/ui/soft_theme.tres` (Typvariationen wie `MainButton`, `Card`, `HudPill`) statt einzelner Farb-Überschreibungen.
+- Eigene Modelle bevorzugt, sonst CC0-Assets (z. B. Kenney). Externe Assets immer mit Lizenz in `CREDITS.md` vermerken.
 - Performance-Ziel: flüssig im Browser auf einem durchschnittlichen Laptop.
 
 ## Code-Regeln

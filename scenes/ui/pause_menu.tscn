@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
-[ext_resource type="Theme" path="res://scenes/ui/soft_theme.tres" id="3_theme"]
 [ext_resource type="Shader" path="res://scenes/ui/blur.gdshader" id="4_blur"]
 [ext_resource type="Texture2D" path="res://textures/ui/icon_play.svg" id="icon_play"]
 [ext_resource type="Texture2D" path="res://textures/ui/icon_settings.svg" id="icon_settings"]
@@ -40,7 +39,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("3_theme")
 
 [node name="Board" type="PanelContainer" parent="Center"]
 layout_mode = 2
@@ -159,13 +157,13 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SlipValue"
 
-[node name="Controls" type="Label" parent="Center/Board/Sheet/Columns/Info"]
+[node name="Controls" type="HFlowContainer" parent="Center/Board/Sheet/Columns/Info"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme_type_variation = &"HintLabel"
-horizontal_alignment = 1
-autowrap_mode = 3
-text = "PAUSE_CONTROLS"
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+alignment = 1
 
 [node name="SaveHint" type="Label" parent="Center/Board/Sheet/Columns/Info"]
 custom_minimum_size = Vector2(300, 0)

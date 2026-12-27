@@ -1,8 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="2_icon"]
+[ext_resource type="Script" path="res://scenes/ui/logo.gd" id="2_logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="3_settings"]
+[ext_resource type="PackedScene" path="res://scenes/lab/lab.tscn" id="4_lab"]
+[ext_resource type="Script" path="res://scripts/components/swaying_camera.gd" id="5_camera"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_play.svg" id="play"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_settings.svg" id="settings"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_quit.svg" id="quit"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_skip.svg" id="skip"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -13,14 +19,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.11, 0.29, 0.37, 1)
+[node name="Lab" parent="." instance=ExtResource("4_lab")]
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(-0.8442, -0.0529, 0.5334, 0.0000, 0.9951, 0.0987, -0.5360, 0.0833, -0.8401, -0.3500, 1.6200, 1.7500)
+current = true
+fov = 62.0
+script = ExtResource("5_camera")
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -31,73 +36,75 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Content" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(420, 0)
+custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 
-[node name="Icon" type="TextureRect" parent="Center/Content"]
-custom_minimum_size = Vector2(0, 128)
+[node name="Logo" type="Control" parent="Center/Content"]
+custom_minimum_size = Vector2(620, 150)
 layout_mode = 2
-texture = ExtResource("2_icon")
-expand_mode = 1
-stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("2_logo")
 
-[node name="Title" type="Label" parent="Center/Content"]
+[node name="Panel" type="PanelContainer" parent="Center/Content"]
+custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
-horizontal_alignment = 1
-text = "START_TITLE"
+size_flags_horizontal = 4
+theme_type_variation = &"Sheet"
 
-[node name="Subtitle" type="Label" parent="Center/Content"]
+[node name="Buttons" type="VBoxContainer" parent="Center/Content/Panel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_constants/separation = 12
+
+[node name="Subtitle" type="Label" parent="Center/Content/Panel/Buttons"]
+layout_mode = 2
+theme_type_variation = &"AccentLabel"
 horizontal_alignment = 1
 text = "START_SUBTITLE"
 
-[node name="Spacer" type="Control" parent="Center/Content"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-
-[node name="ContinueButton" type="Button" parent="Center/Content"]
+[node name="ContinueButton" type="Button" parent="Center/Content/Panel/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
+theme_type_variation = &"MainButton"
 text = "MENU_CONTINUE"
+icon = ExtResource("play")
 
-[node name="NewGameButton" type="Button" parent="Center/Content"]
+[node name="NewGameButton" type="Button" parent="Center/Content/Panel/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "MENU_NEW_GAME"
+icon = ExtResource("skip")
 
-[node name="TutorialToggle" type="CheckButton" parent="Center/Content"]
+[node name="TutorialToggle" type="CheckButton" parent="Center/Content/Panel/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
 button_pressed = true
 text = "MENU_TUTORIAL"
 
-[node name="NewGameHint" type="Label" parent="Center/Content"]
+[node name="NewGameHint" type="Label" parent="Center/Content/Panel/Buttons"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"HintLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 text = "MENU_NEW_GAME_HINT"
 
-[node name="SettingsButton" type="Button" parent="Center/Content"]
+[node name="SettingsButton" type="Button" parent="Center/Content/Panel/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "MENU_SETTINGS"
+icon = ExtResource("settings")
 
-[node name="QuitButton" type="Button" parent="Center/Content"]
+[node name="QuitButton" type="Button" parent="Center/Content/Panel/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "MENU_QUIT"
+icon = ExtResource("quit")
 
 [node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]
 unique_name_in_owner = true

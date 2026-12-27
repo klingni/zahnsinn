@@ -24,7 +24,7 @@ func _ready() -> void:
 	visible = false
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var dim: ColorRect = ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.85)
+	dim.color = Color(0.07, 0.2, 0.23, 0.75)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var center: CenterContainer = CenterContainer.new()
@@ -41,7 +41,7 @@ func _ready() -> void:
 	margin.add_child(content)
 	var title: Label = Label.new()
 	title.text = "SETTINGS_TITLE"
-	title.add_theme_font_size_override("font_size", 24)
+	title.theme_type_variation = &"DialogTitle"
 	content.add_child(title)
 	_rows = GridContainer.new()
 	_rows.columns = 2
@@ -71,6 +71,7 @@ func _ready() -> void:
 	_language.item_selected.connect(_on_language_selected)
 	_rows.add_child(_language)
 	_close_button = Button.new()
+	_close_button.theme_type_variation = &"MainButton"
 	_close_button.text = "SETTINGS_CLOSE"
 	_close_button.pressed.connect(close)
 	content.add_child(_close_button)

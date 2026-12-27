@@ -6,7 +6,8 @@ extends RefCounted
 const SIDE_SEPARATION: int = 10
 const ROW_SEPARATION: int = 20
 const BIG_FONT_SIZE: int = 26
-const BUTTON_HEIGHT: float = 42.0
+const BUTTON_HEIGHT: float = 46.0
+const MAT_PADDING: int = 8
 
 
 static func row(parent: Control) -> HBoxContainer:
@@ -21,8 +22,20 @@ static func row(parent: Control) -> HBoxContainer:
 static func canvas(parent: Control, canvas_size: Vector2, painter: Callable) -> Control:
 	var area: Control = Control.new()
 	area.custom_minimum_size = canvas_size
+	area.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	area.draw.connect(painter)
-	parent.add_child(area)
+	# Dunkle Arbeitsmatte unter der Zeichnung, damit helle Teile gut zu sehen sind
+	var frame: MarginContainer = MarginContainer.new()
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var mat: Panel = Panel.new()
+	mat.theme_type_variation = &"MinigameMat"
+	frame.add_child(mat)
+	var padding: MarginContainer = MarginContainer.new()
+	for edge: String in ["left", "right", "top", "bottom"]:
+		padding.add_theme_constant_override("margin_" + edge, MAT_PADDING)
+	padding.add_child(area)
+	frame.add_child(padding)
+	parent.add_child(frame)
 	return area
 
 
@@ -44,6 +57,7 @@ static func text(parent: Control, value: String) -> Label:
 
 static func big_text(parent: Control) -> Label:
 	var label: Label = text(parent, "")
+	label.theme_type_variation = &"SlipValue"
 	label.add_theme_font_size_override("font_size", BIG_FONT_SIZE)
 	return label
 

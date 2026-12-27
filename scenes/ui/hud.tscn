@@ -1,101 +1,227 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://textures/ui/hud_calendar.svg" id="calendar"]
+[ext_resource type="Texture2D" path="res://textures/ui/hud_clock.svg" id="clock"]
+[ext_resource type="Texture2D" path="res://textures/ui/hud_coin.svg" id="coin"]
+[ext_resource type="Texture2D" path="res://textures/ui/hud_star.svg" id="star"]
+[ext_resource type="Texture2D" path="res://textures/ui/hud_tray.svg" id="tray"]
+
+[sub_resource type="StyleBoxFlat" id="dot"]
+bg_color = Color(1, 0.98, 0.93, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1, 0.22, 0.26, 0.7)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_script")
 
-[node name="TopBar" type="PanelContainer" parent="."]
+[node name="TopBar" type="HBoxContainer" parent="."]
 offset_left = 12.0
 offset_top = 12.0
 mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="Margin" type="MarginContainer" parent="TopBar"]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 6
-
-[node name="Row" type="HBoxContainer" parent="TopBar/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="DayLabel" type="Label" parent="TopBar/Margin/Row"]
+[node name="DayPill" type="PanelContainer" parent="TopBar"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="Row" type="HBoxContainer" parent="TopBar/DayPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="TextureRect" parent="TopBar/DayPill/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("calendar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DayLabel" type="Label" parent="TopBar/DayPill/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudValue"
 text = "Tag 1"
 
-[node name="TimeLabel" type="Label" parent="TopBar/Margin/Row"]
+[node name="TimePill" type="PanelContainer" parent="TopBar"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="Row" type="HBoxContainer" parent="TopBar/TimePill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="TextureRect" parent="TopBar/TimePill/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("clock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeLabel" type="Label" parent="TopBar/TimePill/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudValue"
 text = "07:00"
 
-[node name="MoneyLabel" type="Label" parent="TopBar/Margin/Row"]
+[node name="MoneyPill" type="PanelContainer" parent="TopBar"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="Row" type="HBoxContainer" parent="TopBar/MoneyPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="TextureRect" parent="TopBar/MoneyPill/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="TopBar/MoneyPill/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudValue"
 text = "0 €"
 
-[node name="ReputationLabel" type="Label" parent="TopBar/Margin/Row"]
+[node name="ReputationPill" type="PanelContainer" parent="TopBar"]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="Row" type="HBoxContainer" parent="TopBar/ReputationPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Icon" type="TextureRect" parent="TopBar/ReputationPill/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReputationLabel" type="Label" parent="TopBar/ReputationPill/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudValue"
 text = "Ruf 50"
 
-[node name="Crosshair" type="ColorRect" parent="."]
+[node name="Crosshair" type="Panel" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 3.0
-offset_bottom = 3.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 mouse_filter = 2
-color = Color(1, 1, 1, 0.85)
+theme_override_styles/panel = SubResource("dot")
 
-[node name="PromptBox" type="VBoxContainer" parent="."]
+[node name="PromptBox" type="CenterContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = 28.0
-offset_right = 320.0
-offset_bottom = 140.0
+offset_left = -340.0
+offset_top = 34.0
+offset_right = 340.0
+offset_bottom = 34.0
+grow_vertical = 1
 mouse_filter = 2
-theme_override_constants/separation = 2
 
-[node name="PromptTitle" type="Label" parent="PromptBox"]
+[node name="PromptPanel" type="PanelContainer" parent="PromptBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
-horizontal_alignment = 1
+mouse_filter = 2
+theme_type_variation = &"HudPill"
 
-[node name="PromptText" type="Label" parent="PromptBox"]
+[node name="Lines" type="VBoxContainer" parent="PromptBox/PromptPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="PromptTitle" type="Label" parent="PromptBox/PromptPanel/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_type_variation = &"HudTitle"
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="PromptInfo" type="Label" parent="PromptBox"]
+[node name="ActionRow" type="HBoxContainer" parent="PromptBox/PromptPanel/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 16
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PromptText" type="Label" parent="PromptBox/PromptPanel/Lines/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudValue"
 horizontal_alignment = 1
 
-[node name="HandLabel" type="Label" parent="."]
+[node name="InfoRow" type="HBoxContainer" parent="PromptBox/PromptPanel/Lines"]
 unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="PromptInfo" type="Label" parent="PromptBox/PromptPanel/Lines/InfoRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudHint"
+
+[node name="HandPill" type="PanelContainer" parent="."]
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -44.0
-offset_right = 900.0
-offset_bottom = -14.0
+offset_left = 12.0
+offset_top = -52.0
+offset_bottom = -12.0
+grow_vertical = 0
 mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="Row" type="HBoxContainer" parent="HandPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="HandPill/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("tray")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HandLabel" type="Label" parent="HandPill/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
 text = "Hände frei"
 
 [node name="Notifications" type="VBoxContainer" parent="."]

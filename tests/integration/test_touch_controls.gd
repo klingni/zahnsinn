@@ -77,6 +77,25 @@ func test_walk_and_look_at_the_same_time() -> void:
 	finger(1, look, false)
 
 
+## Im Browser liefert Godot bei mehreren Fingern falsche Abstände in `relative`.
+func test_wrong_relative_from_browser_does_not_make_camera_jump() -> void:
+	var stick: Vector2 = Vector2(150, touch().size.y - 150)
+	var look: Vector2 = Vector2(touch().size.x * 0.6, touch().size.y * 0.4)
+	finger(0, stick, true)
+	finger(1, look, true)
+	var before: Vector2 = Vector2(player.rotation.y, player._head.rotation.x)
+	for i: int in range(1, 11):
+		swipe(0, stick + Vector2(0, -i), stick - look)
+		swipe(1, look, look - stick)
+	assert_almost_eq(player.rotation.y, before.x, 0.0001, "Blickfinger ruht, also ruht die Kamera")
+	assert_almost_eq(player._head.rotation.x, before.y, 0.0001)
+	swipe(1, look + Vector2(-20, 0), look - stick)
+	var expected: float = 20.0 * player.mouse_sensitivity * Settings.mouse_sensitivity * TouchControls.LOOK_FACTOR
+	assert_almost_eq(angle_difference(before.x, player.rotation.y), expected, 0.0001)
+	finger(0, stick, false)
+	finger(1, look, false)
+
+
 func test_orders_button_opens_order_list() -> void:
 	var panel: Control = game.get_node("UI/OrdersPanel") as Control
 	var center: Vector2 = touch()._get_buttons()[&"open_orders"][0]

@@ -33,6 +33,10 @@ const PORTRAIT_FONT_SIZE: int = 26
 
 var joystick: TouchJoystick = TouchJoystick.new(JOYSTICK_RADIUS)
 var _roles: Dictionary[int, Role] = {}
+## Letzte Position je Finger. `InputEventScreenDrag.relative` ist im Browser
+## unbrauchbar, sobald mehrere Finger aufliegen: Godot verrechnet dort die
+## Positionen verschiedener Finger miteinander, die Kamera würde springen.
+var _last_positions: Dictionary[int, Vector2] = {}
 ## Finger → gedrückter Knopf (Aktionsname).
 var _pressed_buttons: Dictionary[int, StringName] = {}
 var _has_target: bool = false
@@ -121,19 +125,22 @@ func _input(event: InputEvent) -> void:
 		return
 	var drag: InputEventScreenDrag = event as InputEventScreenDrag
 	if drag != null and _roles.has(drag.index):
+		var relative: Vector2 = drag.position - _last_positions.get(drag.index, drag.position)
+		_last_positions[drag.index] = drag.position
 		match _roles[drag.index]:
 			Role.JOYSTICK:
 				joystick.drag(drag.position)
 				queue_redraw()
 			Role.LOOK:
 				if _bench_active:
-					EventBus.bench_dragged.emit(drag.relative)
+					EventBus.bench_dragged.emit(relative)
 				else:
-					player.look(drag.relative, LOOK_FACTOR)
+					player.look(relative, LOOK_FACTOR)
 		get_viewport().set_input_as_handled()
 
 
 func _on_touch_down(index: int, position: Vector2) -> void:
+	_last_positions[index] = position
 	var action: StringName = _button_at(position)
 	if action != &"":
 		_roles[index] = Role.BUTTON
@@ -148,6 +155,7 @@ func _on_touch_down(index: int, position: Vector2) -> void:
 
 
 func _on_touch_up(index: int) -> void:
+	_last_positions.erase(index)
 	if not _roles.has(index):
 		return
 	match _roles[index]:
@@ -165,6 +173,7 @@ func _release_all() -> void:
 		_send_action(_pressed_buttons[index], false)
 	_pressed_buttons.clear()
 	_roles.clear()
+	_last_positions.clear()
 	joystick.release()
 	_apply_movement()
 	queue_redraw()

@@ -219,7 +219,7 @@ STATION_PLASTER_ACTION,Abdruck ausgießen
 STATION_PLASTER_INFO,"Gips ist nicht gleich Gips: Für das Sägemodell nimmt man Superhartgips (Typ 4, sehr fest und maßgenau), für den Gegenkiefer reicht Hartgips (Typ 3). Pulver und Wasser werden genau abgewogen – beim Superhartgips etwa 20–22 ml auf 100 g, beim Hartgips etwa 30 ml. Zu viel Wasser macht den Gips weich, zu wenig lässt Lücken. Kurz von Hand vorspateln, dann 30–45 Sekunden im Vakuum rühren, damit keine Luftblasen bleiben. Auf dem Rüttler läuft der Gips von einer Seite langsam in den Abdruck – eine Blase im präparierten Stumpf macht das Modell unbrauchbar. Danach bindet der Gips etwa eine Dreiviertelstunde ab."
 STATION_MODEL_NAME,Modellplatz mit Sägetisch
 STATION_MODEL_ACTION,Segmente sägen und Stümpfe freilegen
-STATION_MODEL_INFO,"Im Zeiser-System sitzen unter jedem Segment zwei Pins in der Zeiser-Platte – sie werden schon vor dem Ausgießen gesetzt. Nach dem Abbinden sägt der Zahntechniker die Segmente bis zur Platte durch, sodass sich der Stumpf einzeln herausnehmen und genau wieder einsetzen lässt. Dann legt er die Präparationsgrenze frei: Unterhalb des Randes wird der Gips vorsichtig weggefräst, damit die Grenze für den Scan sauber sichtbar ist – ohne sie zu verletzen."
+STATION_MODEL_INFO,"Unter jedem Segment sitzen zwei Pins in einer Sockelplatte – sie werden schon vor dem Ausgießen gesetzt. Nach dem Abbinden sägt der Zahntechniker die Segmente bis zur Platte durch, sodass sich der Stumpf einzeln herausnehmen und genau wieder einsetzen lässt. Dann legt er die Präparationsgrenze frei: Unterhalb des Randes wird der Gips vorsichtig weggefräst, damit die Grenze für den Scan sauber sichtbar ist – ohne sie zu verletzen."
 STATION_LAB_SCANNER_NAME,Laborscanner „Blitzblick“
 STATION_LAB_SCANNER_ACTION,Modell einscannen
 STATION_LAB_SCANNER_INFO,"Im Laborscanner wird das Modell von allen Seiten mit Licht abgetastet. Bei Sägemodellen scannt man den Stumpf zusätzlich einzeln, damit die Präparationsgrenze ganz genau erfasst wird. Heraus kommt derselbe Datensatz, den ein Intraoralscanner liefern würde – ab hier geht es digital weiter."
@@ -311,7 +311,7 @@ STATION_DISINFECTION_ACTION,Abdruck desinfizieren
 STATION_DISINFECTION_INFO,"Ein Abdruck kommt direkt aus einem Patientenmund – mit Speichel und manchmal Blut. Deshalb wird er im Labor zuerst abgespült und in eine Desinfektionslösung getaucht. Die Einwirkzeit steht auf der Lösung; erst danach wird der Abdruck wieder abgespült, trocken geblasen und ausgegossen. So schützt sich das Labor vor Keimen."
 STATION_TRIMMER_NAME,Nasstrimmer „Trimm-dich 2000“
 STATION_TRIMMER_ACTION,Modelle trimmen
-STATION_TRIMMER_INFO,"Der Nasstrimmer ist eine große Schleifscheibe mit Wasserspülung. Daran bekommen die Gipsmodelle ihre Form: Überstände kommen weg, die Außenkontur wird sauber – ohne in die Zähne oder die Umschlagfalte zu schleifen. Beim Sägemodell im Zeiser-System wird nur die Außenkontur getrimmt, denn die Unterseite bildet die Zeiser-Platte. Das Wasser bindet den Gipsstaub – trotzdem ist der Trimmer der lauteste Platz im Labor."
+STATION_TRIMMER_INFO,"Der Nasstrimmer ist eine große Schleifscheibe mit Wasserspülung. Daran bekommen die Gipsmodelle ihre Form: Überstände kommen weg, die Außenkontur wird sauber – ohne in die Zähne oder die Umschlagfalte zu schleifen. Beim Sägemodell wird nur die Außenkontur getrimmt, denn die Unterseite bildet die Sockelplatte. Das Wasser bindet den Gipsstaub – trotzdem ist der Trimmer der lauteste Platz im Labor."
 MATERIAL_HARD_STONE_NAME,Hartgips „Blauer Klaus“
 MSG_STEP_FAILED,Das ist misslungen – bitte noch einmal.
 MSG_CAST_DIE_BUBBLE,Blase im Stumpf! Das Modell ist unbrauchbar – Abdruck noch einmal ausgießen.
@@ -354,7 +354,7 @@ MINIGAME_TRIM_CHAIN_INSTRUCTIONS,
 MINIGAME_LABEL_DIE_MODEL,Sägemodell (Superhartgips)
 MINIGAME_LABEL_ANTAGONIST,Gegenkiefer (Hartgips)
 MINIGAME_LABEL_ANTAGONIST_PLAIN,Gegenkiefer
-MINIGAME_LABEL_DIE_CONTOUR,Sägemodell (Zeiser)
+MINIGAME_LABEL_DIE_CONTOUR,Sägemodell
 MINIGAME_LABEL_BOTH_JAWS,Ober- und Unterkiefer (Hartgips)
 MINIGAME_LABEL_UPPER,Oberkiefer
 MINIGAME_LABEL_LOWER,Unterkiefer

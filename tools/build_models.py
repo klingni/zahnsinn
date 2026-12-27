@@ -295,32 +295,6 @@ def shipping():
     return m
 
 
-def plaster():
-    m = Model("PlasterModel")
-    bench(m, 1.2, 0.7, 0.9, (0.75, 0.75, 0.72))
-    # Rüttler mit Gummiauflage
-    m.box((0.26, 0.08, 0.22), (0.12, 0.94, -0.12), (0.4, 0.42, 0.45))
-    m.box((0.24, 0.02, 0.2), (0.12, 0.99, -0.12), (0.35, 0.55, 0.85))
-    # Vakuum-Anmischgerät
-    m.box((0.16, 0.06, 0.16), (0.42, 0.93, -0.15), (0.4, 0.4, 0.42))
-    m.cyl(0.05, 0.05, 0.3, (0.42, 1.11, -0.2), (0.45, 0.45, 0.48))
-    m.cyl(0.06, 0.05, 0.1, (0.42, 1.01, -0.1), WHITE, segments=12)
-    # Gipssäcke (Superhartgips gelb, Hartgips blau), Wasserhahn
-    m.box((0.16, 0.2, 0.1), (-0.52, 1.0, -0.24), (0.85, 0.8, 0.7), (0, 0, 4))
-    m.box((0.1, 0.06, 0.005), (-0.52, 1.02, -0.188), (0.85, 0.7, 0.3))
-    m.box((0.14, 0.18, 0.09), (-0.36, 0.99, -0.27), (0.85, 0.8, 0.7), (0, 0, -3))
-    m.box((0.09, 0.05, 0.005), (-0.36, 1.0, -0.224), (0.35, 0.55, 0.85))
-    m.cyl(0.015, 0.015, 0.25, (-0.18, 1.02, -0.3), METAL)
-    m.cyl(0.012, 0.012, 0.12, (-0.18, 1.14, -0.24), METAL, (90, 0, 0))
-    # Digitale Waage mit Anzeige, Messzylinder
-    m.box((0.2, 0.03, 0.18), (-0.32, 0.915, 0.08), (0.85, 0.86, 0.88))
-    m.box((0.08, 0.025, 0.005), (-0.32, 0.92, 0.172), (0.15, 0.25, 0.2), emission=(0.3, 0.8, 0.4))
-    m.cyl(0.07, 0.06, 0.06, (-0.32, 0.96, 0.07), WHITE, segments=12)
-    m.cyl(0.025, 0.025, 0.2, (-0.08, 1.0, 0.0), (0.85, 0.92, 0.98), alpha=0.6)
-    m.cyl(0.023, 0.023, 0.08, (-0.08, 0.94, 0.0), (0.45, 0.7, 0.95), alpha=0.8)
-    return m
-
-
 def disinfection():
     m = Model("DisinfectionModel")
     bench(m, 1.0, 0.7, 0.9, (0.45, 0.75, 0.72))
@@ -495,7 +469,7 @@ def baseboard():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for build in (intake, cad, milling, finishing, sintering, glazing, shipping, plaster, disinfection, trimmer,
+    for build in (intake, cad, milling, finishing, sintering, glazing, shipping, disinfection, trimmer,
                   model_bench,
                   lab_scanner, printer, curing, window, coffee_corner, plant, shelf, clock, bin_model, baseboard):
         build().write()

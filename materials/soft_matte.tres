@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+diffuse_mode = 2
+roughness = 0.85
+metallic_specular = 0.3
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.6

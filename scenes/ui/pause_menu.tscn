@@ -1,7 +1,17 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
+[ext_resource type="Theme" path="res://scenes/ui/soft_theme.tres" id="3_theme"]
+[ext_resource type="Shader" path="res://scenes/ui/blur.gdshader" id="4_blur"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_play.svg" id="icon_play"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_settings.svg" id="icon_settings"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_home.svg" id="icon_home"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_skip.svg" id="icon_skip"]
+[ext_resource type="Texture2D" path="res://textures/ui/icon_quit.svg" id="icon_quit"]
+
+[sub_resource type="ShaderMaterial" id="mat_blur"]
+shader = ExtResource("4_blur")
 
 [node name="PauseMenu" type="Control"]
 process_mode = 3
@@ -20,103 +30,254 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05, 0.08, 0.12, 0.75)
+material = SubResource("mat_blur")
 
 [node name="Center" type="CenterContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 
-[node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(460, 0)
+[node name="Board" type="PanelContainer" parent="Center"]
 layout_mode = 2
+theme_type_variation = &"Board"
 
-[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+[node name="Sheet" type="PanelContainer" parent="Center/Board"]
 layout_mode = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 24
-theme_override_constants/margin_bottom = 20
+theme_type_variation = &"Sheet"
 
-[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin"]
+[node name="Columns" type="HBoxContainer" parent="Center/Board/Sheet"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 32
 
-[node name="Title" type="Label" parent="Center/Panel/Margin/Content"]
-unique_name_in_owner = true
+[node name="Info" type="VBoxContainer" parent="Center/Board/Sheet/Columns"]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 34
+theme_override_constants/separation = 14
+
+[node name="Slip" type="PanelContainer" parent="Center/Board/Sheet/Columns/Info"]
+layout_mode = 2
+theme_type_variation = &"Slip"
+
+[node name="Rows" type="VBoxContainer" parent="Center/Board/Sheet/Columns/Info/Slip"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="SlipTitle" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+theme_type_variation = &"SlipTitle"
+text = "PAUSE_SLIP_TITLE"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Center/Panel/Margin/Content"]
+[node name="Lab" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "PAUSE_SLIP_LAB"
+horizontal_alignment = 1
+
+[node name="DayLine" type="HSeparator" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="DayRow" type="HBoxContainer" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/DayRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PAUSE_SLIP_DAY"
+
+[node name="SlipDay" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/DayRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
-horizontal_alignment = 1
-text = "START_SUBTITLE"
+theme_type_variation = &"SlipValue"
 
-[node name="Controls" type="Label" parent="Center/Panel/Margin/Content"]
+[node name="TimeLine" type="HSeparator" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+
+[node name="TimeRow" type="HBoxContainer" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/TimeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PAUSE_SLIP_TIME"
+
+[node name="SlipTime" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/TimeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SlipValue"
+
+[node name="MoneyLine" type="HSeparator" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="MoneyRow" type="HBoxContainer" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/MoneyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PAUSE_SLIP_MONEY"
+
+[node name="SlipMoney" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/MoneyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SlipValue"
+
+[node name="ReputationLine" type="HSeparator" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="ReputationRow" type="HBoxContainer" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/ReputationRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PAUSE_SLIP_REPUTATION"
+
+[node name="SlipReputation" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/ReputationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SlipValue"
+
+[node name="OrdersLine" type="HSeparator" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="OrdersRow" type="HBoxContainer" parent="Center/Board/Sheet/Columns/Info/Slip/Rows"]
+layout_mode = 2
+
+[node name="Caption" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/OrdersRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PAUSE_SLIP_ORDERS"
+
+[node name="SlipOrders" type="Label" parent="Center/Board/Sheet/Columns/Info/Slip/Rows/OrdersRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SlipValue"
+
+[node name="Controls" type="Label" parent="Center/Board/Sheet/Columns/Info"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"HintLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 text = "PAUSE_CONTROLS"
 
-[node name="ResumeButton" type="Button" parent="Center/Panel/Margin/Content"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
+[node name="SaveHint" type="Label" parent="Center/Board/Sheet/Columns/Info"]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-text = "PAUSE_RESUME"
-
-[node name="TimeScaleRow" type="HBoxContainer" parent="Center/Panel/Margin/Content"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="TimeScaleLabel" type="Label" parent="Center/Panel/Margin/Content/TimeScaleRow"]
-layout_mode = 2
-text = "PAUSE_TIMESCALE"
-
-[node name="TimeScaleOption" type="OptionButton" parent="Center/Panel/Margin/Content/TimeScaleRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="MinigamesToggle" type="CheckButton" parent="Center/Panel/Margin/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "PAUSE_MINIGAMES"
-
-[node name="SettingsButton" type="Button" parent="Center/Panel/Margin/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "MENU_SETTINGS"
-
-[node name="SkipTutorialButton" type="Button" parent="Center/Panel/Margin/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "PAUSE_SKIP_TUTORIAL"
-
-[node name="MainMenuButton" type="Button" parent="Center/Panel/Margin/Content"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "PAUSE_MAIN_MENU"
-
-[node name="SaveHint" type="Label" parent="Center/Panel/Margin/Content"]
-custom_minimum_size = Vector2(400, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"HintLabel"
 horizontal_alignment = 1
 autowrap_mode = 3
 text = "PAUSE_SAVE_HINT"
 
-[node name="QuitButton" type="Button" parent="Center/Panel/Margin/Content"]
+[node name="Content" type="VBoxContainer" parent="Center/Board/Sheet/Columns"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleHolder" type="Control" parent="Center/Board/Sheet/Columns/Content"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Board/Sheet/Columns/Content/TitleHolder"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.05
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_type_variation = &"StampLabel"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Board/Sheet/Columns/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "START_SUBTITLE"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Board/Sheet/Columns/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_type_variation = &"MainButton"
+text = "PAUSE_RESUME"
+icon = ExtResource("icon_play")
+
+[node name="TimeScaleRow" type="HBoxContainer" parent="Center/Board/Sheet/Columns/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimeScaleLabel" type="Label" parent="Center/Board/Sheet/Columns/Content/TimeScaleRow"]
+layout_mode = 2
+text = "PAUSE_TIMESCALE"
+
+[node name="TimeScaleOption" type="OptionButton" parent="Center/Board/Sheet/Columns/Content/TimeScaleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MinigamesToggle" type="CheckButton" parent="Center/Board/Sheet/Columns/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSE_MINIGAMES"
+
+[node name="SettingsButton" type="Button" parent="Center/Board/Sheet/Columns/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MENU_SETTINGS"
+icon = ExtResource("icon_settings")
+
+[node name="SkipTutorialButton" type="Button" parent="Center/Board/Sheet/Columns/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSE_SKIP_TUTORIAL"
+icon = ExtResource("icon_skip")
+
+[node name="MainMenuButton" type="Button" parent="Center/Board/Sheet/Columns/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PAUSE_MAIN_MENU"
+icon = ExtResource("icon_home")
+
+[node name="QuitButton" type="Button" parent="Center/Board/Sheet/Columns/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "PAUSE_QUIT"
+icon = ExtResource("icon_quit")
+
+[node name="ClipHolder" type="Control" parent="Center/Board"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Clip" type="PanelContainer" parent="Center/Board/ClipHolder"]
+layout_mode = 0
+offset_left = -95.0
+offset_top = -56.0
+offset_right = 95.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_type_variation = &"Clip"
+
+[node name="Hole" type="PanelContainer" parent="Center/Board/ClipHolder/Clip"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"ClipHole"
 
 [node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
 unique_name_in_owner = true

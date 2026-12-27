@@ -31,49 +31,55 @@
 [ext_resource type="PackedScene" path="res://scenes/models/clock_model.tscn" id="deco_clock"]
 [ext_resource type="PackedScene" path="res://scenes/models/bin_model.tscn" id="deco_bin"]
 
-[sub_resource type="StandardMaterial3D" id="mat_floor"]
-albedo_color = Color(0.42, 0.47, 0.52, 1)
+[ext_resource type="Material" path="res://materials/floor_tiles.tres" id="mat_floor"]
+[ext_resource type="Material" path="res://materials/wall_panel.tres" id="mat_wall"]
+[ext_resource type="PackedScene" path="res://scenes/models/ceiling_lamp_model.tscn" id="deco_ceiling_lamp"]
+
+[sub_resource type="StandardMaterial3D" id="mat_ceiling"]
+albedo_color = Color(1, 0.97, 0.9, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_ceiling"]
+material = SubResource("mat_ceiling")
+size = Vector3(14.4, 0.1, 10.4)
 
 [sub_resource type="BoxMesh" id="mesh_floor"]
-material = SubResource("mat_floor")
+material = ExtResource("mat_floor")
 size = Vector3(14, 0.2, 10)
 
 [sub_resource type="BoxShape3D" id="shape_floor"]
 size = Vector3(14, 0.2, 10)
 
-[sub_resource type="StandardMaterial3D" id="mat_wall"]
-albedo_color = Color(0.93, 0.92, 0.87, 1)
-
 [sub_resource type="BoxMesh" id="mesh_wall_long"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(14.4, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="shape_wall_long"]
 size = Vector3(14.4, 3, 0.2)
 
 [sub_resource type="BoxMesh" id="mesh_wall_short"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(0.2, 3, 10)
 
 [sub_resource type="BoxShape3D" id="shape_wall_short"]
 size = Vector3(0.2, 3, 10)
 
 [sub_resource type="BoxMesh" id="mesh_wall_south_west"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(10.1, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="shape_wall_south_west"]
 size = Vector3(10.1, 3, 0.2)
 
 [sub_resource type="BoxMesh" id="mesh_wall_south_east"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(2.7, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="shape_wall_south_east"]
 size = Vector3(2.7, 3, 0.2)
 
 [sub_resource type="BoxMesh" id="mesh_lintel"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(1.6, 0.7, 0.2)
 
 [sub_resource type="BoxShape3D" id="shape_lintel"]
@@ -90,21 +96,21 @@ size = Vector3(1.6, 2.3, 0.2)
 size = Vector3(1.6, 2.3, 0.2)
 
 [sub_resource type="BoxMesh" id="mesh_annex_floor"]
-material = SubResource("mat_floor")
+material = ExtResource("mat_floor")
 size = Vector3(6.8, 0.2, 5.8)
 
 [sub_resource type="BoxShape3D" id="shape_annex_floor"]
 size = Vector3(6.8, 0.2, 5.8)
 
 [sub_resource type="BoxMesh" id="mesh_annex_side"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(0.2, 3, 5.6)
 
 [sub_resource type="BoxShape3D" id="shape_annex_side"]
 size = Vector3(0.2, 3, 5.6)
 
 [sub_resource type="BoxMesh" id="mesh_annex_back"]
-material = SubResource("mat_wall")
+material = ExtResource("mat_wall")
 size = Vector3(6.8, 3, 0.2)
 
 [sub_resource type="BoxShape3D" id="shape_annex_back"]
@@ -139,10 +145,13 @@ size = Vector3(0.4, 1, 0.4)
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.55, 0.7, 0.8, 1)
+background_color = Color(0.62, 0.82, 0.93, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.85, 0.87, 0.9, 1)
-ambient_light_energy = 0.7
+ambient_light_color = Color(0.86, 0.84, 0.95, 1)
+ambient_light_energy = 0.56
+tonemap_mode = 2
+tonemap_exposure = 1.0
+tonemap_white = 2.5
 
 [node name="Lab" type="Node3D"]
 
@@ -150,10 +159,100 @@ ambient_light_energy = 0.7
 environment = SubResource("env")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 6, 0)
+transform = Transform3D(0.94, -0.262, 0.219, 0, 0.642, 0.767, -0.342, -0.721, 0.603, 0, 6, 0)
 script = ExtResource("34_dimmer")
-light_energy = 0.8
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 0.25
 shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 2.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 16.0
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_ceiling")
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Lamp1" parent="Lamps" instance=ExtResource("deco_ceiling_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3, -2.2)
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+script = ExtResource("34_dimmer")
+casts_shadow = false
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.32
+light_specular = 0.6
+omni_range = 5.5
+omni_attenuation = 0.9
+
+[node name="Lamp2" parent="Lamps" instance=ExtResource("deco_ceiling_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 3, -2.2)
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+script = ExtResource("34_dimmer")
+casts_shadow = false
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.32
+light_specular = 0.6
+omni_range = 5.5
+omni_attenuation = 0.9
+
+[node name="Lamp3" parent="Lamps" instance=ExtResource("deco_ceiling_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3, -2.2)
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+script = ExtResource("34_dimmer")
+casts_shadow = false
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.32
+light_specular = 0.6
+omni_range = 5.5
+omni_attenuation = 0.9
+
+[node name="Lamp4" parent="Lamps" instance=ExtResource("deco_ceiling_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3, 2.4)
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+script = ExtResource("34_dimmer")
+casts_shadow = false
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.32
+light_specular = 0.6
+omni_range = 5.5
+omni_attenuation = 0.9
+
+[node name="Lamp5" parent="Lamps" instance=ExtResource("deco_ceiling_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 3, 2.4)
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+script = ExtResource("34_dimmer")
+casts_shadow = false
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.32
+light_specular = 0.6
+omni_range = 5.5
+omni_attenuation = 0.9
+
+[node name="Lamp6" parent="Lamps" instance=ExtResource("deco_ceiling_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 3, 2.4)
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+script = ExtResource("34_dimmer")
+casts_shadow = false
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.32
+light_specular = 0.6
+omni_range = 5.5
+omni_attenuation = 0.9
 
 [node name="Floor" type="StaticBody3D" parent="." groups=["navigation_source"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)

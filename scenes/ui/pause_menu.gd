@@ -1,10 +1,21 @@
 class_name PauseMenu
 extends Control
 ## Start- und Pausenmenü: Weiter, Zeitfaktor, Minispiele an/aus, Einstellungen, Beenden.
+## Sieht aus wie ein Klemmbrett; der Laborzettel links zeigt den aktuellen Stand.
 
 signal resume_requested
 signal main_menu_requested
 
+## Kurzes Aufploppen des Klemmbretts beim Öffnen.
+const POP_SCALE: float = 0.92
+const POP_SECONDS: float = 0.22
+
+@onready var _center: Control = %Center
+@onready var _slip_day: Label = %SlipDay
+@onready var _slip_time: Label = %SlipTime
+@onready var _slip_money: Label = %SlipMoney
+@onready var _slip_reputation: Label = %SlipReputation
+@onready var _slip_orders: Label = %SlipOrders
 @onready var _title: Label = %Title
 @onready var _subtitle: Label = %Subtitle
 @onready var _resume_button: Button = %ResumeButton
@@ -44,8 +55,10 @@ func open(is_start_screen: bool, day: int) -> void:
 	_resume_button.text = tr("START_BUTTON") if is_start_screen else tr("PAUSE_RESUME")
 	_time_scale.selected = maxi(TimeManager.TIME_SCALES.find(TimeManager.get_time_scale()), 0)
 	_minigames.set_pressed_no_signal(GameState.minigames_enabled)
+	_fill_slip(day)
 	visible = true
 	_resume_button.grab_focus()
+	_play_pop()
 
 
 func close() -> void:
@@ -55,6 +68,22 @@ func close() -> void:
 
 func is_settings_open() -> bool:
 	return _settings_menu.visible
+
+
+func _fill_slip(day: int) -> void:
+	_slip_day.text = str(day)
+	_slip_time.text = TimeManager.get_time_text()
+	_slip_money.text = tr("HUD_MONEY") % GameState.money
+	_slip_reputation.text = str(GameState.reputation)
+	_slip_orders.text = str(OrderManager.get_open_orders().size())
+
+
+func _play_pop() -> void:
+	_center.pivot_offset = _center.size * 0.5
+	_center.scale = Vector2.ONE * POP_SCALE
+	var tween: Tween = create_tween()
+	tween.tween_property(_center, "scale", Vector2.ONE, POP_SECONDS) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _on_time_scale_selected(index: int) -> void:

@@ -1,6 +1,6 @@
 class_name Worker
 extends Node3D
-## Ein Mitarbeiter als einfache Figur: plant mit `StaffPlanner` die nächste
+## Ein Mitarbeiter als runde Figur (`PersonFigure`): plant mit `StaffPlanner` die nächste
 ## Aufgabe, läuft über das Navigationsnetz zur Station, trägt eine
 ## Arbeitskiste und leistet dort Handarbeit.
 
@@ -27,7 +27,7 @@ var _path_index: int = 0
 var _replan_cooldown: float = 0.0
 var _operating_station: Station
 
-@onready var _body: MeshInstance3D = $Body
+@onready var _figure: PersonFigure = $Figure
 @onready var _name_label: Label3D = $NameLabel
 @onready var _carry: WorkpieceVisual = $CarryAnchor/WorkpieceVisual
 
@@ -38,9 +38,7 @@ func setup(p_member: StaffMember, p_planner: StaffPlanner) -> void:
 
 
 func _ready() -> void:
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = member.employee_type.color
-	_body.material_override = material
+	_figure.build(PersonFigure.Outfit.TECHNICIAN, member.employee_type.color, member.display_name)
 	_name_label.text = tr("STAFF_LABEL") % [member.display_name, tr(member.employee_type.display_name)]
 	_update_carry()
 
@@ -67,6 +65,13 @@ func take_held() -> Workpiece:
 	held = null
 	_update_carry()
 	return workpiece
+
+
+func _process(_delta: float) -> void:
+	var is_active: bool = TimeManager.clock.running
+	_figure.is_walking = is_active and _phase == Phase.WALKING
+	_figure.is_working = is_active and _phase == Phase.OPERATING
+	_figure.is_carrying = held != null
 
 
 func _physics_process(delta: float) -> void:

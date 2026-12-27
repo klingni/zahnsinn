@@ -11,5 +11,5 @@ salary_per_day = 200
 allowed_stations = Array[StringName]([])
 work_speed = 1.25
 quality_penalty_per_craft_step = 0
-color = Color(0.65, 0.2, 0.25, 1)
+color = Color(0.9, 0.42, 0.45, 1)
 name_pool = PackedStringArray("Gisela", "Bernd", "Ursula", "Klaus-Dieter")

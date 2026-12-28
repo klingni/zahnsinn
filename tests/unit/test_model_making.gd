@@ -88,8 +88,8 @@ func test_analog_crown_route_order() -> void:
 	var states: Array[Workpiece.State] = []
 	for step: StationData in CROWN.get_route(true):
 		states.append(step.output_state)
-	assert_eq(states.slice(0, 6), [
-		Workpiece.State.IMPRESSION, Workpiece.State.DISINFECTED, Workpiece.State.CAST,
+	assert_eq(states.slice(0, 7), [
+		Workpiece.State.IMPRESSION, Workpiece.State.DISINFECTED, Workpiece.State.PINNED, Workpiece.State.CAST,
 		Workpiece.State.TRIMMED, Workpiece.State.DIE_MODEL, Workpiece.State.SCAN,
 	] as Array[Workpiece.State])
 

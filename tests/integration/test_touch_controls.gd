@@ -120,6 +120,7 @@ func test_bench_buttons_and_swipe_for_dosing() -> void:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	station("PlasterStation").interact(player)
 	var water: PlasterMixMinigame = minigame_host().get_game() as PlasterMixMinigame
 	assert_true(touch().is_active(), "Knöpfe bleiben beim Arbeiten sichtbar")

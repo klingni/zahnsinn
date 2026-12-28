@@ -159,3 +159,12 @@ static func tint(node: MeshInstance3D, color: Color) -> void:
 		material.roughness = 0.45
 		node.material_override = material
 	material.albedo_color = color
+
+
+## Farbe von Pulver- oder Staubteilchen ändern.
+static func tint_particles(particles: CPUParticles3D, color: Color) -> void:
+	var material: StandardMaterial3D = particles.material_override as StandardMaterial3D
+	if material == null:
+		material = StandardMaterial3D.new()
+		particles.material_override = material
+	material.albedo_color = color

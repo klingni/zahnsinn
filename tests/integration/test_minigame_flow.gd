@@ -1,6 +1,7 @@
 extends GameSceneTest
 ## Minispiele an den Stationen und Fräserverschleiß.
 
+const PIN_CHAIN: MinigameData = preload("res://data/minigames/pin_crown.tres")
 const PLASTER_CHAIN: MinigameData = preload("res://data/minigames/plaster_crown.tres")
 const HARD_STONE: GypsumData = preload("res://data/materials/hard_stone.tres")
 const DIE_STONE: GypsumData = preload("res://data/materials/die_stone.tres")
@@ -13,6 +14,7 @@ func _start_plaster() -> Station:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	var plaster: Station = station("PlasterStation")
 	plaster.interact(player)
 	return plaster
@@ -72,7 +74,7 @@ func test_bubble_in_die_means_pouring_again() -> void:
 	pour.finish_pour()
 	assert_false(host.is_open())
 	assert_true(player.is_holding(), "Abdruck bleibt in der Hand")
-	assert_eq(player.held.state, Workpiece.State.DISINFECTED)
+	assert_eq(player.held.state, Workpiece.State.PINNED)
 	assert_eq(plaster.processor.jobs.size(), 0)
 	assert_eq(money_before - GameState.money, DIE_STONE.cost_per_unit + HARD_STONE.cost_per_unit, "Gips ist verbraucht")
 
@@ -89,7 +91,10 @@ func test_disabled_minigames_give_average_result_and_need_handwork() -> void:
 	var plaster: Station = _start_plaster()
 	assert_false(minigame_host().is_open())
 	var job: StationJob = plaster.processor.jobs[0]
-	assert_eq(job.workpiece.quality, Workpiece.QUALITY_MAX - MinigameRules.get_penalty(PLASTER_CHAIN.default_score, PLASTER_CHAIN.max_quality_penalty))
+	var expected: int = 0
+	for chain: MinigameData in [PIN_CHAIN, PLASTER_CHAIN]:
+		expected += MinigameRules.get_penalty(chain.default_score, chain.max_quality_penalty)
+	assert_eq(job.workpiece.quality, Workpiece.QUALITY_MAX - expected, "Pinnen und Ausgießen mit mittlerem Ergebnis")
 	assert_true(job.is_in_manual_phase(), "Ohne Minispiel wird wie gewohnt gearbeitet")
 	GameState.minigames_enabled = true
 
@@ -98,6 +103,7 @@ func test_trimmer_chain_trims_both_models() -> void:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	process_held_at(station("PlasterStation"))
 	var trimmer: Station = station("TrimmerStation")
 	trimmer.interact(player)

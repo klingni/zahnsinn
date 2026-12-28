@@ -34,6 +34,8 @@ enum State {
 	DISINFECTED,
 	## Gipsmodell getrimmt
 	TRIMMED,
+	## Sockelplatte passend zur Abformung gebohrt und gepinnt, bereit zum Ausgießen
+	PINNED,
 }
 
 const QUALITY_MIN: int = 0

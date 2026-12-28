@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/models/meshes/model_tools_model.res" id="1_pqjnh"]
+
+[node name="ModelToolsModel" type="Node3D" unique_id=801770657]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=924352682]
+mesh = ExtResource("1_pqjnh")

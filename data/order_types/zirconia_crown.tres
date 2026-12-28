@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://data/stations/plaster.tres" id="21_analog"]
 [ext_resource type="Resource" path="res://data/stations/model.tres" id="22_analog"]
 [ext_resource type="Resource" path="res://data/stations/lab_scanner.tres" id="23_analog"]
+[ext_resource type="Resource" path="res://data/stations/model_pin.tres" id="24_analog"]
 
 [resource]
 script = ExtResource("1_3h7ga")
@@ -30,7 +31,7 @@ shade_weights = Dictionary[String, int]({
 "B2": 10
 })
 steps = Array[ExtResource("2_s7jcj")]([ExtResource("3_02p0l"), ExtResource("4_3ibsl"), ExtResource("5_qlkxa"), ExtResource("6_rtaa8"), ExtResource("7_1bdgp"), ExtResource("8_wjwfl"), ExtResource("9_ihnnb")])
-analog_steps = Array[ExtResource("2_s7jcj")]([ExtResource("20_analog"), ExtResource("3_1bdgp"), ExtResource("21_analog"), ExtResource("5_wjwfl"), ExtResource("22_analog"), ExtResource("23_analog")])
+analog_steps = Array[ExtResource("2_s7jcj")]([ExtResource("20_analog"), ExtResource("3_1bdgp"), ExtResource("24_analog"), ExtResource("21_analog"), ExtResource("5_wjwfl"), ExtResource("22_analog"), ExtResource("23_analog")])
 analog_surcharge = 30
 teeth = Array[int]([14, 15, 16, 17, 24, 25, 26, 27, 34, 35, 36, 37, 44, 45, 46, 47])
 shade_in_lab_chance = 0.15

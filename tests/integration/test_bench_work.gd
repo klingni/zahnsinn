@@ -21,6 +21,7 @@ func _open_water() -> PlasterMixMinigame:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	station("PlasterStation").interact(player)
 	return minigame_host().get_game() as PlasterMixMinigame
 
@@ -226,6 +227,7 @@ func test_trimming_presses_only_while_held() -> void:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	process_held_at(station("PlasterStation"))
 	station("TrimmerStation").interact(player)
 	var trim: TrimMinigame = minigame_host().get_game() as TrimMinigame

@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/resources/material_data.gd" id="1_cp0i1"]
 [ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_model"]
-[ext_resource type="AudioStream" path="res://audio/loop_grinder.wav" id="snd_loop_grinder"]
+[ext_resource type="AudioStream" path="res://audio/loop_saw.wav" id="snd_loop_saw"]
+[ext_resource type="Resource" path="res://data/minigames/saw_crown.tres" id="4_game"]
 
 [resource]
 script = ExtResource("1_model")
@@ -15,4 +16,5 @@ output_state = 10
 manual_minutes = 20.0
 is_craft_step = true
 needs_power = false
-manual_sound = ExtResource("snd_loop_grinder")
+minigame = ExtResource("4_game")
+manual_sound = ExtResource("snd_loop_saw")

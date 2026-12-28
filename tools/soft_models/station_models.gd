@@ -330,6 +330,16 @@ static func model_bench() -> SoftMeshBuilder:
 	var b: SoftMeshBuilder = SoftMeshBuilder.new()
 	var h: float = SoftParts.BENCH_HEIGHT
 	SoftParts.bench(b, 1.2, CARAMEL)
+	# Fertiges Sägemodell
+	SoftParts.jaw_model(b, _at(-0.22, h, -0.24, Vector3(0, -10, 0)), SoftParts.STONE)
+	SoftParts.lamp(b, _at(0.46, h, -0.23), CARAMEL, 0.42, 0.24)
+	return b
+
+
+## Lose Geräte am Modellplatz; beim Arbeiten in 3D ersetzt sie das Minispiel.
+static func model_tools() -> SoftMeshBuilder:
+	var b: SoftMeshBuilder = SoftMeshBuilder.new()
+	var h: float = SoftParts.BENCH_HEIGHT
 	# Sägetisch mit Bügelsäge
 	b.contact(Vector2(0.26, 0.2), 0.04, Vector3(0.12, h + 0.003, -0.02), 0.35)
 	b.box(Vector3(0.3, 0.05, 0.24), 0.02, _at(0.12, h + 0.025, -0.02), SoftParts.STEEL, SoftParts.GLOSS)
@@ -349,10 +359,8 @@ static func model_bench() -> SoftMeshBuilder:
 	b.cylinder(0.018, 0.024, 0.06, 0.006, drill * _at(0, 0.17, 0.04), SoftParts.STEEL, SoftParts.GLOSS, 10)
 	b.cylinder(0.003, 0.005, 0.06, 0.001, drill * _at(0, 0.115, 0.04), SoftParts.BRASS, SoftParts.GLOSS, 6)
 	b.cylinder(0.035, 0.035, 0.012, 0.004, drill * _at(0, 0.045, 0.04), SoftParts.WHITE, SoftParts.MATTE, 12)
-	# Fertige Sägemodelle, Handstück zum Freilegen
-	SoftParts.jaw_model(b, _at(-0.22, h, -0.24, Vector3(0, -10, 0)), SoftParts.STONE)
+	# Handstück zum Freilegen
 	b.cylinder(0.012, 0.017, 0.15, 0.006, _at(0.4, h + 0.018, 0.2, Vector3(0, 25, 90)), SoftParts.STEEL, SoftParts.GLOSS, 10)
-	SoftParts.lamp(b, _at(0.46, h, -0.23), CARAMEL, 0.42, 0.24)
 	return b
 
 

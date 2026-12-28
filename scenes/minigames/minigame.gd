@@ -27,6 +27,8 @@ const CONTEXT_FAILED_MESSAGE: String = "failed_message"
 const CONTEXT_STATION: String = "station"
 const CONTEXT_BENCH_VIEW: String = "bench_view"
 const CONTEXT_STAGE_TEXT: String = "stage_text"
+## Gebohrte Pinlöcher auf der Sockelplatte (`Array[Vector2]`, für das Setzen der Pins).
+const CONTEXT_PIN_HOLES: String = "pin_holes"
 ## Restliche Verarbeitungszeit des angemischten Gipses (Gerätesekunden).
 const CONTEXT_WORKING_SECONDS: String = "working_seconds"
 

@@ -139,6 +139,45 @@ func tube(path: PackedVector3Array, radius: float, at: Transform3D, color: Color
 		ball(Vector3.ONE * radius, at * Transform3D(Basis.IDENTITY, path[end]), color, kind, maxi(sides - 2, 6), shade)
 
 
+## Kantiges Profil entlang eines waagerechten Pfades ziehen (z. B. Gipssockel
+## auf dem Zahnbogen), mit geraden Schnittflächen an den Enden. `profile`: x =
+## Abstand nach außen des Zahnbogens, y = Höhe; konvex, gegen den Uhrzeigersinn.
+func sweep(path: PackedVector3Array, profile: PackedVector2Array, at: Transform3D, color: Color,
+		kind: StringName = MATTE, shade: float = DEFAULT_SHADE) -> void:
+	var last: int = path.size() - 1
+	var outward: Array[Vector3] = []
+	var low: float = INF
+	var high: float = -INF
+	for i: int in path.size():
+		var along: Vector3 = path[mini(i + 1, last)] - path[maxi(i - 1, 0)]
+		outward.append(Vector3.UP.cross(along).normalized())
+	for point: Vector2 in profile:
+		low = minf(low, path[0].y + point.y)
+		high = maxf(high, path[0].y + point.y)
+	for edge: int in profile.size():
+		var from: Vector2 = profile[edge]
+		var to: Vector2 = profile[(edge + 1) % profile.size()]
+		var facing: Vector2 = Vector2(to.y - from.y, from.x - to.x).normalized()
+		var points: Array[Vector3] = []
+		var normals: Array[Vector3] = []
+		for corner: Vector2 in [from, to]:
+			for i: int in path.size():
+				points.append(path[i] + outward[i] * corner.x + Vector3.UP * corner.y)
+				normals.append(outward[i] * facing.x + Vector3.UP * facing.y)
+		_grid(points, normals, path.size(), 2, at, color, kind, shade, low, high)
+	for end: int in [0, last]:
+		var normal: Vector3 = (path[0] - path[1] if end == 0 else path[last] - path[last - 1]).normalized()
+		var points: Array[Vector3] = []
+		var normals: Array[Vector3] = []
+		for row: int in 2:
+			for corner: int in profile.size() - 1:
+				# Fächer vom ersten Profilpunkt aus
+				var point: Vector2 = profile[0] if row == 0 else profile[corner + 1]
+				points.append(path[end] + outward[end] * point.x + Vector3.UP * point.y)
+				normals.append(normal)
+		_grid(points, normals, profile.size() - 1, 2, at, color, kind, shade, low, high)
+
+
 ## Weicher Kontaktschatten auf einer waagerechten Fläche (y = Höhe).
 func contact(size: Vector2, soft: float, at: Vector3, strength: float = 0.4) -> void:
 	var tool: SurfaceTool = _get_surface(CONTACT)

@@ -22,6 +22,10 @@ func test_impression_becomes_scan() -> void:
 	assert_true(player.is_holding(), "Erst desinfizieren, dann ausgießen")
 	process_held_at(station("DisinfectionStation"))
 	assert_eq(player.held.state, Workpiece.State.DISINFECTED)
+	station("PlasterStation").interact(player)
+	assert_true(player.is_holding(), "Beim Sägemodell kommt das Pinnen vor dem Ausgießen")
+	process_held_at(station("ModelStation"))
+	assert_eq(player.held.state, Workpiece.State.PINNED)
 	process_held_at(station("PlasterStation"))
 	assert_eq(player.held.state, Workpiece.State.CAST)
 	assert_eq(money_before - GameState.money, STONE.cost_per_unit + HARD_STONE.cost_per_unit,
@@ -42,6 +46,7 @@ func test_plaster_sets_without_operator() -> void:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	var plaster: Station = station("PlasterStation")
 	var step: StationData = plaster.processor.get_step_for(player.held)
 	plaster.interact(player)
@@ -91,5 +96,5 @@ func test_old_save_job_adapts_to_new_route() -> void:
 	workpiece.state = Workpiece.State.IMPRESSION
 	var plaster: Station = station("PlasterStation")
 	plaster.load_save_data({"jobs": [{"workpiece": SaveCodec.workpiece_to_dict(workpiece), "finished": false}]}, CONTENT)
-	assert_eq(plaster.processor.jobs[0].workpiece.state, Workpiece.State.DISINFECTED,
+	assert_eq(plaster.processor.jobs[0].workpiece.state, Workpiece.State.PINNED,
 		"Ein Abdruck aus einem alten Spielstand liegt schon am Gipsplatz")

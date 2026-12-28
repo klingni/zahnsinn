@@ -281,6 +281,29 @@ def powder_loop():
     return seamless(out)
 
 
+def drill_loop():
+    """Kleiner Bohrer bzw. Handstück: hohes Surren mit etwas Rauschen."""
+    lp = LowPass(6500)
+    out = []
+    for i in range(samples(2.0)):
+        t = i / RATE
+        whirr = 0.35 * sine(620, t) + 0.22 * sine(1240, t) + 0.12 * sine(2480, t)
+        out.append(whirr * (0.85 + 0.15 * sine(9, t)) + 0.22 * lp(noise()))
+    return seamless(out)
+
+
+def saw_loop():
+    """Handsäge in Gips: Rauschen, das im Hub hin und her an- und abschwillt."""
+    lp = LowPass(3600)
+    low = LowPass(500)
+    out = []
+    for i in range(samples(2.0)):
+        t = i / RATE
+        n = lp(noise())
+        out.append((n - low(n)) * (0.12 + 0.88 * abs(sine(1.5, t))))
+    return seamless(out)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     write("click", click(), volume=0.5)
@@ -305,6 +328,8 @@ def main():
     write("loop_scanner", scanner_loop(), loop=True, volume=0.4)
     write("loop_water", water_loop(), loop=True, volume=0.5)
     write("loop_powder", powder_loop(), loop=True, volume=0.25)
+    write("loop_drill", drill_loop(), loop=True, volume=0.35)
+    write("loop_saw", saw_loop(), loop=True, volume=0.45)
 
 
 if __name__ == "__main__":

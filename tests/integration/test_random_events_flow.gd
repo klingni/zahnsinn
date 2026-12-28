@@ -36,6 +36,7 @@ func test_plaster_sets_during_power_outage() -> void:
 	add_waiting_order("A2", false, null, true)
 	take_scan()
 	process_held_at(station("DisinfectionStation"))
+	process_held_at(station("ModelStation"))
 	var plaster: Station = station("PlasterStation")
 	plaster.interact(player)
 	finish_minigame()

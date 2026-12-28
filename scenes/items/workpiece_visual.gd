@@ -27,6 +27,8 @@ const TRAY_COLOR: Color = Color(0.78, 0.82, 0.86)
 const IMPRESSION_COLOR: Color = Color(0.98, 0.66, 0.72)
 ## Superhartgips (Klasse IV) ist oft goldbraun oder elfenbeinfarben.
 const STONE_COLOR: Color = Color(0.95, 0.78, 0.48)
+const PLATE_COLOR: Color = Color(0.36, 0.63, 0.66)
+const PIN_COLOR: Color = Color(0.95, 0.75, 0.32)
 const MODEL_SIZE: Vector3 = Vector3(0.13, 0.034, 0.1)
 const DIE_GAP: float = 0.008
 const SPLINT_RADIUS: float = 0.011
@@ -119,6 +121,9 @@ static func _build_content(b: SoftMeshBuilder, state: Workpiece.State, color: Co
 			_add_crown(b, _at(0, 0, 0), color, 1.0, true)
 		Workpiece.State.IMPRESSION, Workpiece.State.DISINFECTED:
 			_add_impression(b)
+		Workpiece.State.PINNED:
+			_add_impression(b)
+			_add_pinned_plate(b)
 		Workpiece.State.CAST, Workpiece.State.TRIMMED:
 			_add_model(b, false)
 		Workpiece.State.DIE_MODEL:
@@ -174,6 +179,15 @@ static func _add_impression(b: SoftMeshBuilder) -> void:
 		b.ball(Vector3(0.0085, 0.002, 0.0075), _at(spot.x, 0.031, spot.z), IMPRESSION_COLOR.darkened(0.3), SoftMeshBuilder.MATTE, 8, 0.0)
 
 
+## Gepinnte Sockelplatte, schräg an die Abformung gelehnt.
+static func _add_pinned_plate(b: SoftMeshBuilder) -> void:
+	var plate: Transform3D = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-58.0)), Vector3(0, 0.045, 0.052))
+	b.box(Vector3(0.11, 0.007, 0.062), 0.003, plate, PLATE_COLOR, SoftMeshBuilder.GLOSS, 1)
+	for column: int in 3:
+		for side: float in [-1.0, 1.0]:
+			b.cylinder(0.0022, 0.0022, 0.014, 0.0006, plate * _at((column - 1) * 0.036 + side * 0.007, 0.003, 0), PIN_COLOR, SoftMeshBuilder.GLOSS, 8, 0.0)
+
+
 ## Gipsmodell; als Sägemodell in Segmente mit herausnehmbarem Stumpf geteilt.
 static func _add_model(b: SoftMeshBuilder, sawn: bool) -> void:
 	if not sawn:
@@ -183,7 +197,7 @@ static func _add_model(b: SoftMeshBuilder, sawn: bool) -> void:
 			b.ball(Vector3(0.0095, 0.013, 0.009), _at(spot.x, MODEL_SIZE.y, spot.z), STONE_COLOR.lightened(0.25), SoftMeshBuilder.MATTE, 8, 0.0)
 		return
 	var segment: Vector3 = Vector3((MODEL_SIZE.x - 2.0 * DIE_GAP) / 3.0, MODEL_SIZE.y, MODEL_SIZE.z * 0.7)
-	b.box(Vector3(MODEL_SIZE.x + 0.01, 0.01, segment.z + 0.014), 0.004, _at(0, 0.005, 0), TRAY_COLOR, SoftMeshBuilder.GLOSS, 1)
+	b.box(Vector3(MODEL_SIZE.x + 0.01, 0.01, segment.z + 0.014), 0.004, _at(0, 0.005, 0), PLATE_COLOR, SoftMeshBuilder.GLOSS, 1)
 	for i: int in 3:
 		# Der mittlere Stumpf steht etwas höher – er ist herausnehmbar.
 		var lift: float = 0.01 + (DIE_GAP if i == 1 else 0.0)

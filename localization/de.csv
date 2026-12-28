@@ -386,3 +386,43 @@ VERSION_LABEL,Version %s
 VERSION_CURRENT,Version %s · aktuell
 VERSION_OUTDATED,Version %s · veraltet (neu: %s)
 VERSION_UPDATE_HINT,Spiel ganz schließen und neu öffnen
+STATE_PINNED,Abdruck (Platte gepinnt)
+STATION_MODEL_PIN_ACTION,Sockelplatte bohren und Pins setzen
+MINIGAME_PIN_DRILL_TITLE,Pinlöcher bohren
+MINIGAME_PIN_SET_TITLE,Pins setzen
+MINIGAME_PIN_CHAIN_TITLE,Sockelplatte pinnen
+MINIGAME_SAW_TITLE,Segmente sägen
+MINIGAME_MARGIN_TITLE,Präparationsgrenze freilegen
+MINIGAME_SAW_CHAIN_TITLE,Sägemodell herstellen
+BENCH_DRILL_GOAL,"Zwei Löcher je Segment, mittig unter den Zähnen · gebohrt: %d von %d"
+BENCH_DRILL_PRESS,[E] halten: bohren
+BENCH_DRILL_AIM,Gelben Ring unter den roten Lichtpunkt schieben
+BENCH_DRILL_RELEASE,Loch fertig – loslassen und weiterschieben
+BENCH_DRILL_DONE,Alle Löcher gebohrt!
+BENCH_DRILL_MOVE_MOUSE,Maus: Platte verschieben
+BENCH_DRILL_MOVE_TOUCH,Wischen: Platte verschieben
+BENCH_PIN_GOAL,Jeder Pin muss fest in seinem Loch sitzen · gesetzt: %d von %d
+BENCH_PIN_PRESS,[E] halten: Pin eindrücken
+BENCH_PIN_SLIP,Daneben! Loslassen und neu ansetzen
+BENCH_PIN_DONE,Alle Pins sitzen!
+BENCH_PIN_MOVE_MOUSE,Maus: Pin genau über das Loch halten
+BENCH_PIN_MOVE_TOUCH,Wischen: Pin genau über das Loch halten
+BENCH_CONFIRM_CUT,[F] Schnitt fertig
+TOUCH_CUT_DONE,Fertig
+BENCH_SAW_GOAL,Schnitt %d von %d: neben dem Stumpf bis zur Sockelplatte sägen
+BENCH_SAW_START,[E] halten: ansetzen und sägen
+BENCH_SAW_AIM_MOUSE,Maus links/rechts: Säge mittig zwischen die Zähne
+BENCH_SAW_AIM_TOUCH,Links/rechts wischen: Säge mittig zwischen die Zähne
+BENCH_SAW_CUT,[E] halten: sägen
+BENCH_SAW_PACE_MOUSE,Maus vor und zurück: schneller
+BENCH_SAW_PACE_TOUCH,Dabei auf und ab wischen: schneller
+BENCH_SAW_PLATE,"Platte erreicht – aufhören, Schnitt fertig!"
+BENCH_SAW_TURN,Modell für den zweiten Schnitt drehen …
+BENCH_SAW_LIFT,Der Stumpf lässt sich herausnehmen!
+BENCH_MARGIN_GOAL,"Gips unter der Grenze rundum wegfräsen, ohne sie zu verletzen · frei: %s"
+BENCH_MARGIN_PRESS,[E] halten: fräsen
+BENCH_MARGIN_DAMAGE,[E] Zu tief! Die Grenze ist verletzt
+BENCH_MARGIN_DONE,Grenze liegt rundum frei – fertig!
+BENCH_MARGIN_TURN_MOUSE,Maus links/rechts oder [A]/[D]: Stumpf drehen
+BENCH_MARGIN_TURN_TOUCH,Links/rechts wischen: Stumpf drehen
+BENCH_POUR_PLATE,Gepinnte Sockelplatte aufsetzen

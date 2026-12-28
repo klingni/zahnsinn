@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StationData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/station_data.gd" id="1_model"]
+[ext_resource type="AudioStream" path="res://audio/loop_drill.wav" id="2_sound"]
+[ext_resource type="Resource" path="res://data/minigames/pin_crown.tres" id="3_game"]
+
+[resource]
+script = ExtResource("1_model")
+id = &"model"
+display_name = "STATION_MODEL_NAME"
+insert_action = "STATION_MODEL_PIN_ACTION"
+info_text = "STATION_MODEL_INFO"
+input_state = 14
+output_state = 16
+manual_minutes = 10.0
+needs_power = false
+minigame = ExtResource("3_game")
+manual_sound = ExtResource("2_sound")

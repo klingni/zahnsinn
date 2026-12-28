@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_save(StationModels.plaster_tools(), "PlasterToolsModel")
 	_save(StationModels.trimmer(), "TrimmerModel")
 	_save(StationModels.model_bench(), "ModelModel")
+	_save(StationModels.model_tools(), "ModelToolsModel")
 	_save(StationModels.lab_scanner(), "LabScannerModel")
 	_save(StationModels.printer(), "PrinterModel")
 	_save(StationModels.curing(), "CuringModel")

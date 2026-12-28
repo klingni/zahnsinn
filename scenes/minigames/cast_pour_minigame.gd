@@ -6,7 +6,8 @@ extends BenchMinigame
 ## der Gips fließt. Eine Blase im Stumpf macht das Modell unbrauchbar.
 
 const CAVITY_COUNT: int = 5
-const DIE_INDEX: int = 2
+## Der präparierte Molar liegt am Ende des Zahnbogens (wie im Sägemodell).
+const DIE_INDEX: int = 4
 ## Gipsmenge je Spatelportion (Einheiten der Simulation).
 const PORTION: float = 12.5
 ## Zufluss (Einheiten/s) bei ganz gekipptem Spatel.
@@ -25,6 +26,11 @@ const WORKING_SPEED: float = 6.0
 ## Auch wer beim Rühren trödelt, kann noch anfangen zu gießen.
 const MIN_WORKING_SECONDS: float = 60.0
 const END_SECONDS: float = 0.9
+## Zum Schluss kommt beim Sägemodell die gepinnte Sockelplatte auf den Gips.
+const PLATE_SECONDS: float = 1.5
+const PLATE_LOWER_SECONDS: float = 0.8
+const PLATE_START_Y: float = 0.2
+const PLATE_END_Y: float = PlasterProps.TRAY_RIM_Y + 0.017
 
 const TRAY_POSITION: Vector3 = Vector3(0.18, 1.107, -0.14)
 const CUP_POSITION: Vector3 = Vector3(0.405, BENCH_HEIGHT, 0.03)
@@ -60,6 +66,7 @@ var _bubbles: Array[MeshInstance3D] = []
 var _spatula: Node3D
 var _lump: MeshInstance3D
 var _stream: MeshInstance3D
+var _plate: Node3D
 
 
 func _start() -> void:
@@ -151,6 +158,8 @@ func _process(delta: float) -> void:
 	if _done:
 		return
 	if simulation.is_full() or _working_seconds <= 0.0:
+		if simulation.is_full() and simulation.die_index >= 0 and not simulation.has_die_bubble():
+			_lower_plate()
 		_end_left -= delta
 		if _end_left <= 0.0:
 			finish_pour()
@@ -202,6 +211,21 @@ func _refill() -> void:
 	tween.tween_callback(func() -> void: _is_refilling = false)
 
 
+## Gepinnte Sockelplatte mit den Pins nach unten in den weichen Gips setzen.
+func _lower_plate() -> void:
+	if _plate != null:
+		return
+	_end_left = PLATE_SECONDS
+	_spatula.visible = false
+	_plate = SawProps.pinned_plate()
+	_plate.rotation.z = PI
+	_plate.position.y = PLATE_START_Y
+	_tray.add_child(_plate)
+	var tween: Tween = _plate.create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_plate, "position:y", PLATE_END_Y, PLATE_LOWER_SECONDS)
+
+
 ## Gießen beenden und bewerten (auch für Tests).
 func finish_pour() -> void:
 	context[CONTEXT_WORKING_SECONDS] = _working_seconds
@@ -216,7 +240,7 @@ func _update_hint() -> void:
 	var vibration_key: String = "MINIGAME_POUR_VIB_" + String(PourSimulation.Vibration.keys()[simulation.vibration])
 	overlay.set_task(str(context.get(CONTEXT_STAGE_TEXT, "")), tr("BENCH_POUR_GOAL") % [tr(vibration_key), left / 60, left % 60])
 	if simulation.is_full():
-		overlay.set_action(tr("BENCH_POUR_FULL"))
+		overlay.set_action(tr("BENCH_POUR_FULL") if _plate == null else tr("BENCH_POUR_PLATE"))
 	elif _working_seconds <= 0.0:
 		overlay.set_action(tr("BENCH_POUR_SET"))
 	elif is_too_fast():

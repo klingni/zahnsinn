@@ -219,11 +219,14 @@ func _get_buttons() -> Dictionary[StringName, Array]:
 	var use_center: Vector2 = Vector2(area.x - MARGIN - USE_RADIUS, area.y - MARGIN - USE_RADIUS)
 	var gap: float = USE_RADIUS + SMALL_RADIUS + 12.0
 	if _bench_active:
-		return {
+		var bench: Dictionary[StringName, Array] = {
 			&"interact": [use_center, USE_RADIUS, "TOUCH_USE"],
-			&"bench_confirm": [use_center + Vector2(10.0, -gap), SMALL_RADIUS, _bench_confirm_key],
 			&"drop": [Vector2(MARGIN + SMALL_RADIUS, area.y - MARGIN - SMALL_RADIUS), SMALL_RADIUS, "TOUCH_LEAVE"],
 		}
+		# Manche Handgriffe enden von selbst
+		if not _bench_confirm_key.is_empty():
+			bench[&"bench_confirm"] = [use_center + Vector2(10.0, -gap), SMALL_RADIUS, _bench_confirm_key]
+		return bench
 	return {
 		&"interact": [use_center, USE_RADIUS, "TOUCH_USE"],
 		&"drop": [use_center + Vector2(-gap, 18.0), SMALL_RADIUS, "TOUCH_DROP"],

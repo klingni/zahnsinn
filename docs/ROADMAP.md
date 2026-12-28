@@ -105,9 +105,9 @@ Analoger Weg Schritt für Schritt, fachlich abgestimmt (Zeiser-System, Superhart
   - [x] Anmischen (einstreuen, einsumpfen, vorspateln, Vakuum), Ausgießen in Portionen, Trimmen mit beiden Händen
 
 ### 6b – Zeiser-Sägemodell
-- [ ] Pinbohrgerät: Löcher in die Zeiser-Platte bohren, 2 Pins pro Segment (vor dem Ausgießen)
-- [ ] Segmente bis zur Platte sägen
-- [ ] Präparationsgrenze freilegen (ohne Anzeichnen, ohne Stumpflack)
+- [x] Pinbohrgerät: Löcher in die Zeiser-Platte bohren, 2 Pins pro Segment (vor dem Ausgießen)
+- [x] Segmente bis zur Platte sägen
+- [x] Präparationsgrenze freilegen (ohne Anzeichnen, ohne Stumpflack)
 
 ### 6c – Artikulator
 - [ ] Modelle mit Zeiser-Platten und Bissregistrat einartikulieren, danach scannen

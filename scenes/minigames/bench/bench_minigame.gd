@@ -79,6 +79,12 @@ func set_confirm(text_key: String, touch_key: String) -> void:
 	EventBus.bench_confirm_changed.emit(touch_key)
 
 
+## Handgriffe, die von selbst enden, brauchen keine zweite Taste.
+func hide_confirm() -> void:
+	overlay.set_confirm("")
+	EventBus.bench_confirm_changed.emit("")
+
+
 ## Arbeitsgeräusch vorbereiten (läuft nur, solange `set_loop_playing(true)` gilt).
 func add_loop_sound(stream: AudioStream) -> void:
 	if _loop == null:

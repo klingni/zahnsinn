@@ -386,3 +386,43 @@ VERSION_LABEL,Version %s
 VERSION_CURRENT,Version %s · up to date
 VERSION_OUTDATED,Version %s · outdated (latest: %s)
 VERSION_UPDATE_HINT,Close the game completely and reopen it
+STATE_PINNED,Impression (plate pinned)
+STATION_MODEL_PIN_ACTION,Drill base plate and set pins
+MINIGAME_PIN_DRILL_TITLE,Drill pin holes
+MINIGAME_PIN_SET_TITLE,Set pins
+MINIGAME_PIN_CHAIN_TITLE,Pin the base plate
+MINIGAME_SAW_TITLE,Saw segments
+MINIGAME_MARGIN_TITLE,Expose the preparation margin
+MINIGAME_SAW_CHAIN_TITLE,Make the sectioned model
+BENCH_DRILL_GOAL,"Two holes per segment, centred under the teeth · drilled: %d of %d"
+BENCH_DRILL_PRESS,[E] hold: drill
+BENCH_DRILL_AIM,Move a yellow ring under the red light dot
+BENCH_DRILL_RELEASE,Hole done – release and move on
+BENCH_DRILL_DONE,All holes drilled!
+BENCH_DRILL_MOVE_MOUSE,Mouse: move the plate
+BENCH_DRILL_MOVE_TOUCH,Swipe: move the plate
+BENCH_PIN_GOAL,Every pin has to sit firmly in its hole · set: %d of %d
+BENCH_PIN_PRESS,[E] hold: press the pin in
+BENCH_PIN_SLIP,Missed! Release and try again
+BENCH_PIN_DONE,All pins are seated!
+BENCH_PIN_MOVE_MOUSE,Mouse: hold the pin right above the hole
+BENCH_PIN_MOVE_TOUCH,Swipe: hold the pin right above the hole
+BENCH_CONFIRM_CUT,[F] Cut finished
+TOUCH_CUT_DONE,Done
+BENCH_SAW_GOAL,Cut %d of %d: saw next to the die down to the base plate
+BENCH_SAW_START,[E] hold: position and saw
+BENCH_SAW_AIM_MOUSE,Mouse left/right: centre the saw between the teeth
+BENCH_SAW_AIM_TOUCH,Swipe left/right: centre the saw between the teeth
+BENCH_SAW_CUT,[E] hold: saw
+BENCH_SAW_PACE_MOUSE,Mouse back and forth: faster
+BENCH_SAW_PACE_TOUCH,Swipe up and down as well: faster
+BENCH_SAW_PLATE,"Plate reached – stop, cut finished!"
+BENCH_SAW_TURN,Turning the model for the second cut …
+BENCH_SAW_LIFT,The die can be taken out!
+BENCH_MARGIN_GOAL,Trim the stone below the margin all around without damaging it · exposed: %s
+BENCH_MARGIN_PRESS,[E] hold: trim
+BENCH_MARGIN_DAMAGE,[E] Too deep! The margin is damaged
+BENCH_MARGIN_DONE,The margin is exposed all around – done!
+BENCH_MARGIN_TURN_MOUSE,Mouse left/right or [A]/[D]: turn the die
+BENCH_MARGIN_TURN_TOUCH,Swipe left/right: turn the die
+BENCH_POUR_PLATE,Seating the pinned base plate

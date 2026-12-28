@@ -16,6 +16,7 @@ var _action_cap: PanelContainer
 var _action: Label
 var _hint: Label
 var _confirm: Label
+var _confirm_pill: Control
 
 
 func _init() -> void:
@@ -68,9 +69,10 @@ func set_action(action: String, hint: String = "") -> void:
 	_hint.visible = not hint.is_empty()
 
 
-## Beschriftung der Abschluss-Taste („[F] Deckel drauf“).
+## Beschriftung der Abschluss-Taste („[F] Deckel drauf“), leer = ausblenden.
 func set_confirm(text: String) -> void:
 	if _confirm != null:
+		_confirm_pill.visible = not text.is_empty()
 		_confirm.text = KeyHint.split(text)[1]
 
 
@@ -121,3 +123,4 @@ func _add_keys() -> void:
 		label.text = parts[1]
 		if _confirm == null:
 			_confirm = label
+			_confirm_pill = pill

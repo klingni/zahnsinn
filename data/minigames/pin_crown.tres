@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/minigame_data.gd" id="1_mg"]
+[ext_resource type="Script" path="res://scripts/resources/minigame_stage_data.gd" id="2_stage"]
+[ext_resource type="Resource" path="res://data/minigames/pin_drill.tres" id="3_a"]
+[ext_resource type="Resource" path="res://data/minigames/pin_set.tres" id="4_b"]
+
+[sub_resource type="Resource" id="stage_a"]
+script = ExtResource("2_stage")
+minigame = ExtResource("3_a")
+
+[sub_resource type="Resource" id="stage_b"]
+script = ExtResource("2_stage")
+minigame = ExtResource("4_b")
+
+[resource]
+script = ExtResource("1_mg")
+id = &"pin_crown"
+title = "MINIGAME_PIN_CHAIN_TITLE"
+stages = Array[ExtResource("2_stage")]([SubResource("stage_a"), SubResource("stage_b")])
+max_quality_penalty = 8

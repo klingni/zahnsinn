@@ -5,6 +5,10 @@ extends GameSceneTest
 const STEP_MINUTES: float = 5.0
 const MAX_STEPS: int = 200
 
+const PATH_END_TOLERANCE: float = 0.3
+## Höchstens so lange auf die neue Wegekarte warten.
+const NAVIGATION_WAIT_SECONDS: float = 5.0
+
 
 func coordinator() -> StaffCoordinator:
 	return game.get_node("Staff") as StaffCoordinator
@@ -161,12 +165,17 @@ func test_navigation_reaches_stations_and_annex() -> void:
 	GameState.money = 100000
 	GameState.buy_upgrade(CONTENT.find_upgrade(&"annex"))
 	GameState.buy_upgrade(CONTENT.find_upgrade(&"annex_glazing"))
-	await wait_physics_frames(4)
 	var map: RID = game.get_node("Lab").get_world_3d().navigation_map
 	var start: Vector3 = (game.get_node("Lab/StaffSpawn") as Node3D).global_position
+	# Godot übernimmt die neue Karte im Hintergrund; wie lange das dauert, hängt vom Rechner ab.
+	var annex_target: Vector3 = station("GlazingStation2").get_operator_position()
+	await wait_until(func() -> bool:
+		var annex_path: PackedVector3Array = NavigationServer3D.map_get_path(map, start, annex_target, true)
+		return not annex_path.is_empty() and annex_path[annex_path.size() - 1].distance_to(annex_target) < PATH_END_TOLERANCE
+	, NAVIGATION_WAIT_SECONDS)
 	for station_name: String in ["GlazingStation", "MillingStation", "GlazingStation2"]:
 		var target: Vector3 = station(station_name).get_operator_position()
 		var path: PackedVector3Array = NavigationServer3D.map_get_path(map, start, target, true)
 		assert_false(path.is_empty(), "Weg zu %s" % station_name)
 		if not path.is_empty():
-			assert_lt(path[path.size() - 1].distance_to(target), 0.3, "Weg endet an %s" % station_name)
+			assert_lt(path[path.size() - 1].distance_to(target), PATH_END_TOLERANCE, "Weg endet an %s" % station_name)

@@ -58,6 +58,10 @@ godot --headless -s addons/gut/gut_cmdln.gd -gexit
 
 Export-Presets für Web, Linux und Windows sind in `export_presets.cfg` angelegt. Die Ausgaben landen unter `build/`.
 
+### Versionsnummer
+
+Unten rechts im Hauptmenü und im Pausenmenü steht die Versionsnummer, z. B. `0.6.53`. Die ersten beiden Zahlen (Etappe) stehen in `project.godot`, die letzte ist die Anzahl der Commits und wird beim Veröffentlichen automatisch eingetragen (`tools/stamp_version.sh`). Lokal steht dort `dev`. Im Browser vergleicht das Spiel seine Nummer mit `version.json` auf dem Server und meldet, wenn noch eine alte Fassung aus dem Zwischenspeicher läuft.
+
 ```bash
 godot --headless --export-release "Web" build/web/index.html
 ```

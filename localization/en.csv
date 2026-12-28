@@ -382,3 +382,7 @@ BENCH_TRIM_GOAL,Trim down to the green line – not past the red one
 BENCH_TRIM_PRESS,[E] hold: press against the disc
 BENCH_TRIM_TURN_MOUSE,Mouse left/right or [A]/[D]: turn the model
 BENCH_TRIM_TURN_TOUCH,Swipe left/right: turn the model
+VERSION_LABEL,Version %s
+VERSION_CURRENT,Version %s · up to date
+VERSION_OUTDATED,Version %s · outdated (latest: %s)
+VERSION_UPDATE_HINT,Close the game completely and reopen it

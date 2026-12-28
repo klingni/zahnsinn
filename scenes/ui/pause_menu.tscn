@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/version_badge.tscn" id="version_badge"]
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
 [ext_resource type="Shader" path="res://scenes/ui/blur.gdshader" id="4_blur"]
@@ -276,6 +277,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 theme_type_variation = &"ClipHole"
+
+[node name="VersionBadge" parent="." instance=ExtResource("version_badge")]
+layout_mode = 1
 
 [node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
 unique_name_in_owner = true

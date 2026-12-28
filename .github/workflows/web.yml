@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # alle Commits, daraus entsteht die Baunummer
 
       - name: Godot und Web-Templates aus dem Cache holen
         id: cache-godot
@@ -65,8 +67,12 @@ jobs:
       - name: Web exportieren
         run: |
           mkdir -p build/web
+          VERSION="$(tools/stamp_version.sh)"
+          echo "Version ${VERSION}"
           ~/godot/godot --headless --export-release "Web" build/web/index.html
           test -f build/web/index.html
+          # Damit vergleicht das Spiel, ob es noch aus dem Zwischenspeicher läuft.
+          echo "{\"version\":\"${VERSION}\"}" > build/web/version.json
 
       - name: Pages-Artefakt hochladen
         uses: actions/upload-pages-artifact@v5

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/version_badge.tscn" id="version_badge"]
 [ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_script"]
 [ext_resource type="Script" path="res://scenes/ui/logo.gd" id="2_logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="3_settings"]
@@ -105,6 +106,9 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "MENU_QUIT"
 icon = ExtResource("quit")
+
+[node name="VersionBadge" parent="." instance=ExtResource("version_badge")]
+layout_mode = 1
 
 [node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]
 unique_name_in_owner = true

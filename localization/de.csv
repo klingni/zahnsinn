@@ -382,3 +382,7 @@ BENCH_TRIM_GOAL,Überstände bis zur grünen Linie weg – nicht über die rote
 BENCH_TRIM_PRESS,[E] halten: an die Scheibe drücken
 BENCH_TRIM_TURN_MOUSE,Maus links/rechts oder [A]/[D]: Modell drehen
 BENCH_TRIM_TURN_TOUCH,Links/rechts wischen: Modell drehen
+VERSION_LABEL,Version %s
+VERSION_CURRENT,Version %s · aktuell
+VERSION_OUTDATED,Version %s · veraltet (neu: %s)
+VERSION_UPDATE_HINT,Spiel ganz schließen und neu öffnen
